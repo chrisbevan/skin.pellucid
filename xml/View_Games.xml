@@ -94,68 +94,7 @@ Skin strings / settings used:
 		</control>
 	</include>
 
-	<!--shared card pieces-->
-	<include name="gameCard">
-		<param name="width"/>
-		<param name="height"/>
-		<param name="artdiffuse" default="99FFFFFF"/>
-		<param name="bordersize" default="0"/>
-		<definition>
-			<control type="image">
-				<posx>0</posx>
-				<posy>0</posy>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[height]</height>
-				<aspectratio>stretch</aspectratio>
-				<texture diffuse="masks/latestLandscape.png">colors/black.png</texture>
-			</control>
-			<control type="image">
-				<posx>0</posx>
-				<posy>0</posy>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[height]</height>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture diffuse="masks/latestLandscape.png">$VAR[gameCardArt]</texture>
-				<bordertexture infill="false" diffuse="masks/latestLandscape.png">colors/white.png</bordertexture>
-				<bordersize>$PARAM[bordersize]</bordersize>
-				<colordiffuse>$PARAM[artdiffuse]</colordiffuse>
-			</control>
-			<!--no art at all: title in the card-->
-			<control type="textbox">
-				<visible>String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(thumb))</visible>
-				<posx>0</posx>
-				<posy>0</posy>
-				<width>$PARAM[width]</width>
-				<height>$PARAM[height]</height>
-				<align>center</align>
-				<aligny>center</aligny>
-				<font>menuTitle</font>
-				<textcolor>textActive</textcolor>
-				<shadowcolor>bb000000</shadowcolor>
-				<label>$INFO[ListItem.Label]</label>
-			</control>
-		</definition>
-	</include>
-	<include name="gameCardLabel">
-		<param name="posy"/>
-		<param name="width"/>
-		<definition>
-			<control type="label">
-				<visible>!controlgroup(9000).hasfocus</visible>
-				<posx>12</posx>
-				<posy>$PARAM[posy]</posy>
-				<width>$PARAM[width]</width>
-				<height>2-row</height>
-				<aligny>center</aligny>
-				<font>thumbTitle</font>
-				<textcolor>textActive</textcolor>
-				<scroll>false</scroll>
-				<label>[B]$INFO[ListItem.Label][/B][CR][COLOR textDisabled]$INFO[ListItem.Property(platform)][/COLOR]</label>
-			</control>
-		</definition>
-	</include>
-
-	<include name="games">
+<include name="games">
 		<control type="group">
 			<visible>Window.IsActive(games)</visible>
 			<!--background: fanart of the focused game-->
@@ -166,7 +105,7 @@ Skin strings / settings used:
 					<texture fallback="colors/black.png">$VAR[gameBackground]</texture>
 					<colordiffuse>FF555555</colordiffuse>
 					<aspectratio>scale</aspectratio>
-					<fadetime>anim-std</fadetime>
+					<fadetime>anim-slow</fadetime>
 				</control>
 				<control type="image">
 					<include>dimensionsFullscreen</include>
@@ -178,12 +117,12 @@ Skin strings / settings used:
 			<!--quick links-->
 			<control type="group" id="9301">
 				<animation type="Conditional" condition="!controlgroup(9301).hasfocus">
-					<effect type="slide" start="0,0" end="0,-300" time="anim-close" tween="cubic" easing="out"/>
-					<effect type="fade" start="100" end="0" time="anim-close"/>
+					<effect type="slide" start="0,0" end="0,-300" time="anim-close" tween="sine" easing="inout"/>
+					<effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
 				</animation>
 				<animation type="Conditional" condition="controlgroup(9301).hasfocus">
-					<effect type="slide" start="0,-200" end="0,0" time="anim-std" delay="anim-delay" tween="cubic" easing="out"/>
-					<effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay"/>
+					<effect type="slide" start="0,-200" end="0,0" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
+					<effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
 				</animation>
 
 				<!--quick link selector-->
@@ -225,7 +164,7 @@ Skin strings / settings used:
 						<control type="button" id="4100">
 							<description>Recently played</description>
 							<animation type="Conditional" condition="!String.IsEmpty(Skin.String(gameQuickLink)) + !String.IsEqual(Skin.String(gameQuickLink),recent_played)">
-								<effect type="fade" start="100" end="33" time="anim-std"/>
+								<effect type="fade" start="100" end="33" time="anim-std" tween="sine" easing="inout"/>
 							</animation>
 							<label>31260</label>
 							<width>3-col</width>
@@ -240,7 +179,7 @@ Skin strings / settings used:
 						<control type="button" id="4101">
 							<description>Recently added</description>
 							<animation type="Conditional" condition="!String.IsEqual(Skin.String(gameQuickLink),recent_added)">
-								<effect type="fade" start="100" end="33" time="anim-std"/>
+								<effect type="fade" start="100" end="33" time="anim-std" tween="sine" easing="inout"/>
 							</animation>
 							<label>31261</label>
 							<width>3-col</width>
@@ -255,7 +194,7 @@ Skin strings / settings used:
 						<control type="button" id="4102">
 							<description>Favourites</description>
 							<animation type="Conditional" condition="!String.IsEqual(Skin.String(gameQuickLink),favourites)">
-								<effect type="fade" start="100" end="33" time="anim-std"/>
+								<effect type="fade" start="100" end="33" time="anim-std" tween="sine" easing="inout"/>
 							</animation>
 							<label>31262</label>
 							<width>3-col</width>
@@ -346,13 +285,16 @@ Skin strings / settings used:
 					<onleft>9000</onleft>
 					<onback>9000</onback>
 					<orientation>horizontal</orientation>
-					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<scrolltime tween="sine" easing="out">400</scrolltime>
 					<itemlayout width="586" height="5-col-gutter">
-						<include content="gameCard">
+						<include content="landscapeCard">
+							<param name="art" value="$VAR[gameCardArt]"/>
+							<param name="noart" value="String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(thumb))"/>
 							<param name="width" value="552"/>
 							<param name="height" value="311"/>
 						</include>
-						<include content="gameCardLabel">
+						<include content="landscapeCardLabel">
+							<param name="line2" value="$INFO[ListItem.Property(platform)]"/>
 							<param name="posy" value="312"/>
 							<param name="width" value="524"/>
 						</include>
@@ -360,13 +302,17 @@ Skin strings / settings used:
 					<focusedlayout width="586" height="5-col-gutter">
 						<control type="group">
 							<include>focusThumb</include>
-							<include content="gameCard">
+							<include content="landscapeCard">
+							<param name="art" value="$VAR[gameCardArt]"/>
+							<param name="noart" value="String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(thumb))"/>
 								<param name="width" value="552"/>
 								<param name="height" value="311"/>
 								<param name="artdiffuse" value="FFFFFFFF"/>
 								<param name="bordersize" value="6"/>
 							</include>
-							<include content="gameCardLabel">
+							<include content="landscapeCardLabel">
+							<param name="line2" value="$INFO[ListItem.Property(platform)]"/>
+								<param name="scroll" value="true"/>
 								<param name="posy" value="312"/>
 								<param name="width" value="524"/>
 							</include>
@@ -379,7 +325,7 @@ Skin strings / settings used:
 			<!--all games-->
 			<control type="group" id="9304">
 				<animation type="Conditional" condition="controlgroup(9304).hasfocus | controlgroup(8000).hasfocus | controlgroup(9000).hasfocus">
-					<effect type="slide" start="0,0" end="0,-576" time="anim-std" tween="cubic" easing="out"/>
+					<effect type="slide" start="0,0" end="0,-576" time="anim-std" tween="sine" easing="inout"/>
 				</animation>
 				<control type="label">
 					<visible>!controlgroup(9000).hasfocus</visible>
@@ -414,13 +360,16 @@ Skin strings / settings used:
 					<onup>9303</onup>
 					<onback>9303</onback>
 					<pagecontrol>60</pagecontrol>
-					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<scrolltime tween="sine" easing="out">400</scrolltime>
 					<itemlayout width="444" height="310">
-						<include content="gameCard">
+						<include content="landscapeCard">
+							<param name="art" value="$VAR[gameCardArt]"/>
+							<param name="noart" value="String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(thumb))"/>
 							<param name="width" value="408"/>
 							<param name="height" value="230"/>
 						</include>
-						<include content="gameCardLabel">
+						<include content="landscapeCardLabel">
+							<param name="line2" value="$INFO[ListItem.Property(platform)]"/>
 							<param name="posy" value="232"/>
 							<param name="width" value="384"/>
 						</include>
@@ -428,13 +377,17 @@ Skin strings / settings used:
 					<focusedlayout width="444" height="310">
 						<control type="group">
 							<include>focusThumb</include>
-							<include content="gameCard">
+							<include content="landscapeCard">
+							<param name="art" value="$VAR[gameCardArt]"/>
+							<param name="noart" value="String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(thumb))"/>
 								<param name="width" value="408"/>
 								<param name="height" value="230"/>
 								<param name="artdiffuse" value="FFFFFFFF"/>
 								<param name="bordersize" value="6"/>
 							</include>
-							<include content="gameCardLabel">
+							<include content="landscapeCardLabel">
+							<param name="line2" value="$INFO[ListItem.Property(platform)]"/>
+								<param name="scroll" value="true"/>
 								<param name="posy" value="232"/>
 								<param name="width" value="384"/>
 							</include>

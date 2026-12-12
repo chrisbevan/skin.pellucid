@@ -10,19 +10,19 @@
 	            <texture fallback="colors/black.png">$INFO[container(9998).listitem.art(fanart)]</texture>
 	            <colordiffuse>FF555555</colordiffuse>
 	            <aspectratio>scale</aspectratio>
-				<fadetime>anim-std</fadetime>
+				<fadetime>anim-slow</fadetime>
 	        </control>
         	<control type="group" id="9125">
 				<visible>$EXP[isMusicAlbum] + !$EXP[isMusicArtistCatalogue] + !Skin.HasSetting(disableRecentAlbums)</visible>
 			
                 <animation type="Conditional" condition="!controlgroup(9125).hasfocus">
-	                <effect type="slide" start="0,0" end="0,-200" time="anim-close" tween="cubic" easing="out"/>
-					<effect type="fade" start="100" end="0" time="anim-close"/>
+	                <effect type="slide" start="0,0" end="0,-200" time="anim-close" tween="sine" easing="inout"/>
+					<effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
 	            </animation>
              
                 <animation type="Conditional" condition="controlgroup(9125).hasfocus">
-	                <effect type="slide" start="0,-200" end="0,0" time="anim-std" delay="anim-delay" tween="cubic" easing="out"/>
-	                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay"/>
+	                <effect type="slide" start="0,-200" end="0,0" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
+	                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
 	            </animation>
 				<!--quick link selector-->
                 <control type="group">
@@ -59,7 +59,7 @@
                         </control>            
                         <control type="button" id="4000">
                             <animation type="Conditional" condition="!String.IsEqual(skin.string(musicQuickLinkValue),special://skin/extras/playlists/recentAlbums.xsp)">
-            					<effect type="fade" start="100" end="33" time="anim-std"/>
+            					<effect type="fade" start="100" end="33" time="anim-std" tween="sine" easing="inout"/>
             	            </animation>
                             <label>31180</label>
                             <texturenofocus></texturenofocus>
@@ -73,7 +73,7 @@
                         </control> 
                         <control type="button" id="4001">
                             <animation type="Conditional" condition="!String.IsEqual(skin.string(musicQuickLinkValue),special://skin/extras/playlists/topAlbums.xsp)">
-            					<effect type="fade" start="100" end="33" time="anim-std"/>
+            					<effect type="fade" start="100" end="33" time="anim-std" tween="sine" easing="inout"/>
             	            </animation>
                             <label>31187</label>
                             <texturenofocus></texturenofocus>
@@ -87,7 +87,7 @@
                         </control>
                         <control type="button" id="4002">
                             <animation type="Conditional" condition="!String.IsEqual(skin.string(musicQuickLinkValue),special://skin/extras/playlists/randomAlbums.xsp)">
-            					<effect type="fade" start="100" end="33" time="anim-std"/>
+            					<effect type="fade" start="100" end="33" time="anim-std" tween="sine" easing="inout"/>
             	            </animation>
                             <label>31181</label>
                             <texturenofocus></texturenofocus>
@@ -125,6 +125,7 @@
                             <font>symbolLarge</font>
                             <label></label>
                             <altlabel></altlabel>
+                            <usealttexture>Container.SortDirection(descending)</usealttexture>
                             <onclick>Container.SetSortDirection</onclick>
                             <onclick>Control.setfocus(54,0,absolute)</onclick>
                             <onclick>Control.setfocus(3223)</onclick>
@@ -216,7 +217,7 @@
 			<!--all albums-->
 			<control type="group" id="9124">
 				<animation type="Conditional" condition="controlgroup(9124).hasfocus | controlgroup(8000).hasfocus | controlgroup(9000).hasfocus | Skin.HasSetting(disableRecentAlbums)">
-	                <effect type="slide" start="0,0" end="0,-576" time="anim-std" tween="cubic" easing="out"/>
+	                <effect type="slide" start="0,0" end="0,-576" time="anim-std" tween="sine" easing="inout"/>
 	            </animation>
 				<control type="label">
 	                <visible>!controlgroup(9000).hasfocus + $EXP[isMusicAlbum] + !$EXP[isMusicArtistCatalogue]</visible>
@@ -240,7 +241,7 @@
 	                <onup>9998</onup>
 	                <onback>9998</onback>
 	                <pagecontrol>60</pagecontrol>
-	                <scrolltime tween="cubic" easing="out">300</scrolltime>
+	                <scrolltime tween="sine" easing="out">400</scrolltime>
 	                <itemlayout width="293" height="360">
 						<control type="image">
 							<visible>!ListItem.IsParentFolder</visible>

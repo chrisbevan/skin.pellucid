@@ -82,7 +82,7 @@
                         <aspectratio scalediffuse="false">stretch</aspectratio>
                         <texture fallback="colors/black.png" diffuse="masks/circle.png" border="0">$INFO[Listitem.icon]</texture>
                         <animation type="focus" loop="false" reversible="false">
-                            <effect type="fade" time="anim-fast"/>
+                            <effect type="fade" time="anim-fast" tween="sine" easing="inout"/>
                             
                         </animation>
                     </control>

@@ -44,7 +44,7 @@
                 <ondown>9001</ondown>
                 <onright>61</onright>
                 <pagecontrol>61</pagecontrol>
-                <scrolltime tween="cubic" easing="out">300</scrolltime>
+                <scrolltime tween="sine" easing="out">400</scrolltime>
                 <itemlayout width="144" height="2-row">
                     <control type="image">
                         <posx>6</posx>

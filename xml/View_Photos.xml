@@ -9,7 +9,7 @@
 	            <texture>$INFO[container(50).listitem.art(thumb)]</texture>
 	            <colordiffuse>FF555555</colordiffuse>
 	            <aspectratio>scale</aspectratio>
-				<fadetime>anim-std</fadetime>
+				<fadetime>anim-slow</fadetime>
 	        </control>
 			<control type="image">
 	            <include>dimensionsFullscreen</include>
@@ -39,7 +39,7 @@
             <onleft>9000</onleft>
             <onright>50</onright>
 			<orientation>horizontal</orientation>
-            <scrolltime tween="cubic" easing="out">300</scrolltime>
+            <scrolltime tween="sine" easing="out">400</scrolltime>
             <pagecontrol>60</pagecontrol>
             <itemlayout width="4-col" height="6-row">
                 <control type="image">
@@ -230,7 +230,7 @@
                     <aspectratio scalediffuse="false">stretch</aspectratio>
                     <texture fallback="colors/white.png" diffuse="masks/circle.png" border="0">$INFO[Listitem.thumb]</texture>
                     <animation type="focus" loop="false" reversible="false">
-                        <effect type="fade" time="anim-fast"/>
+                        <effect type="fade" time="anim-fast" tween="sine" easing="inout"/>
                         
                     </animation>
                 </control>

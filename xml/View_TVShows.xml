@@ -10,7 +10,7 @@
     	            <texture fallback="colors/black.png">$INFO[container(9203).listitem.art(fanart)]</texture>
     	            <colordiffuse>FF555555</colordiffuse>
     	            <aspectratio>scale</aspectratio>
-    				<fadetime>anim-std</fadetime>
+    				<fadetime>anim-slow</fadetime>
     	        </control>
                 <control type="image">
     	            <include>dimensionsFullscreen</include>
@@ -23,13 +23,13 @@
 				<visible>$EXP[isTVShow] + !string.contains(container.folderpath,playlists) + !Skin.HasSetting(disableRecentTVShows)</visible>
 				
                 <animation type="Conditional" condition="!controlgroup(9201).hasfocus">
-	                <effect type="slide" start="0,0" end="0,-200" time="anim-close" tween="cubic" easing="out"/>
-					<effect type="fade" start="100" end="0" time="anim-close"/>
+	                <effect type="slide" start="0,0" end="0,-200" time="anim-close" tween="sine" easing="inout"/>
+					<effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
 	            </animation>
                 
                 <animation type="Conditional" condition="controlgroup(9201).hasfocus">
-	                <effect type="slide" start="0,-200" end="0,0" time="anim-std" delay="anim-delay" tween="cubic" easing="out"/>
-	                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay"/>
+	                <effect type="slide" start="0,-200" end="0,0" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
+	                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
 	            </animation>
 				<!--quick link selector-->
                 <control type="group">
@@ -66,7 +66,7 @@
                         </control>            
                         <control type="button" id="4000">
                             <animation type="Conditional" condition="!String.IsEqual(skin.string(tvQuickLinkValue),special://skin/extras/playlists/recentEpisodes.xsp)">
-            					<effect type="fade" start="100" end="33" time="anim-std"/>
+            					<effect type="fade" start="100" end="33" time="anim-std" tween="sine" easing="inout"/>
             	            </animation>
                             <label>31178</label>
                             <texturenofocus></texturenofocus>
@@ -80,7 +80,7 @@
                         </control> 
                         <control type="button" id="4001">
                             <animation type="Conditional" condition="!String.IsEqual(skin.string(tvQuickLinkValue),special://skin/extras/playlists/inprogressTVShows.xsp)">
-            					<effect type="fade" start="100" end="33" time="anim-std"/>
+            					<effect type="fade" start="100" end="33" time="anim-std" tween="sine" easing="inout"/>
             	            </animation>
                             <label>31127</label>
                             <texturenofocus></texturenofocus>
@@ -144,6 +144,7 @@
                             <font>symbolLarge</font>
                             <label></label>
                             <altlabel></altlabel>
+                            <usealttexture>Container.SortDirection(descending)</usealttexture>
                             <onclick>Container.SetSortDirection</onclick>
                             <onclick>Control.setfocus(52,0,absolute)</onclick>
                             <onclick>Control.setfocus(3223)</onclick>
@@ -304,7 +305,7 @@
 		<!--all TVShows-->
 		<control type="group" id="9204">
 			<animation type="Conditional" condition="controlgroup(9204).hasfocus | controlgroup(8000).hasfocus | controlgroup(9000).hasfocus | Skin.HasSetting(disableRecentTVShows)">
-                <effect type="slide" start="0,0" end="0,-576" time="anim-std" tween="cubic" easing="out"/>
+                <effect type="slide" start="0,0" end="0,-576" time="anim-std" tween="sine" easing="inout"/>
             </animation>
 			<control type="label">
 				<visible>!controlgroup(9000).hasfocus + $EXP[isTVShow] + !$EXP[isMovie] + System.Setting(hidewatched)</visible>
@@ -339,7 +340,7 @@
 				<onup>9203</onup>
 				<onback>9203</onback>
 				<pagecontrol>60</pagecontrol>
-				<scrolltime tween="cubic" easing="out">300</scrolltime>
+				<scrolltime tween="sine" easing="out">400</scrolltime>
 				<itemlayout width="296" height="486">
 					<control type="image">
 						<posx>0</posx>

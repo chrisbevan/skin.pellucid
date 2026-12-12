@@ -8,10 +8,10 @@
             <colordiffuse>d5FFFFFF</colordiffuse>
             <aspectratio>stretch</aspectratio>
 			<animation type="Conditional" condition="controlgroup(9000).hasfocus">
-                <effect type="fade" start="0" end="100" time="anim-std"/>
+                <effect type="fade" start="0" end="100" time="anim-std" tween="sine" easing="inout"/>
             </animation>
             <animation type="Conditional" condition="!controlgroup(9000).hasfocus">
-                <effect type="fade" start="100" end="0" time="anim-fast"/>
+                <effect type="fade" start="100" end="0" time="anim-fast" tween="sine" easing="inout"/>
             </animation>
         </control>
         <control type="group" id="9000">
@@ -19,10 +19,10 @@
                 <effect type="fade" start="100" end="0" time="0"/>
             </animation>
             <animation type="Conditional" condition="controlgroup(9000).hasfocus">
-                <effect type="slide" start="-384" end="0" time="anim-std" tween="cubic" easing="out"/>
+                <effect type="slide" start="-384" end="0" time="anim-std" tween="sine" easing="inout"/>
             </animation>
             <animation type="Conditional" condition="!controlgroup(9000).hasfocus">
-                <effect type="slide" start="0" end="-384" time="anim-std" tween="cubic" easing="out"/>
+                <effect type="slide" start="0" end="-384" time="anim-std" tween="sine" easing="inout"/>
             </animation>
             <control type="image">
                 <posx>-200</posx>

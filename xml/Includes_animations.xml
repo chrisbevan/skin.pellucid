@@ -7,77 +7,81 @@
       anim-close  anything leaving the screen
       anim-std    anything arriving or moving
       anim-delay  stagger for content that follows a container
-    Movement uses tween="cubic" easing="out". Ambient loops (kenBurnsey, spinners, pulses) keep their own timing.
+      anim-slow   cross-fades of background art
+    Calm by design: movement and fades use tween="sine" easing="inout" (soft start and stop),
+    focus and scrolling use tween="sine" easing="out" (respond at once, settle softly),
+    and distances stay short. Ambient loops (kenBurnsey, spinners, pulses) keep their own timing.
     -->
-    <constant name="anim-fast">150</constant>
-    <constant name="anim-focus">200</constant>
-    <constant name="anim-close">200</constant>
-    <constant name="anim-std">300</constant>
-    <constant name="anim-delay">150</constant>
+    <constant name="anim-fast">250</constant>
+    <constant name="anim-focus">400</constant>
+    <constant name="anim-close">350</constant>
+    <constant name="anim-std">550</constant>
+    <constant name="anim-delay">200</constant>
+    <constant name="anim-slow">800</constant>
 
     <!--windows-->
     <include name="fadeInOut">
         <animation type="WindowOpen">
-            <effect type="fade" start="0" end="100" time="anim-std"/>
+            <effect type="fade" start="0" end="100" time="anim-std" tween="sine" easing="inout"/>
         </animation>
         <animation type="WindowClose">
-            <effect type="fade" start="100" end="0" time="anim-close"/>
+            <effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
         </animation>
     </include>
     <!--main content of a media window: settles into place-->
     <include name="contentOpen">
         <animation type="WindowOpen">
-            <effect type="fade" start="0" end="100" time="anim-std"/>
-            <effect type="zoom" center="auto" start="104" end="100" time="anim-std" tween="cubic" easing="out"/>
+            <effect type="fade" start="0" end="100" time="anim-std" tween="sine" easing="inout"/>
+            <effect type="zoom" center="auto" start="102" end="100" time="anim-std" tween="sine" easing="inout"/>
         </animation>
         <animation type="WindowClose">
-            <effect type="fade" start="100" end="0" time="anim-close"/>
-            <effect type="zoom" center="auto" start="100" end="98" time="anim-close" tween="cubic" easing="out"/>
+            <effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
+            <effect type="zoom" center="auto" start="100" end="99" time="anim-close" tween="sine" easing="inout"/>
         </animation>
     </include>
     <!--list that appears when its content type becomes visible (effects only, used inside an animation)-->
     <include name="listSlideIn">
-        <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay"/>
-        <effect type="slide" start="72" end="0" time="anim-std" delay="anim-delay" tween="cubic" easing="out"/>
+        <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
+        <effect type="slide" start="40" end="0" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
     </include>
 
     <!--dialogs-->
     <include name="modalDialogInOut">
         <animation type="WindowOpen">
-            <effect type="fade" start="0" end="100" time="anim-std"/>
-            <effect type="slide" start="144" end="0" time="anim-std" tween="cubic" easing="out"/>
+            <effect type="fade" start="0" end="100" time="anim-std" tween="sine" easing="inout"/>
+            <effect type="slide" start="60" end="0" time="anim-std" tween="sine" easing="inout"/>
         </animation>
         <animation type="WindowClose">
-            <effect type="fade" start="100" end="0" time="anim-close"/>
-            <effect type="slide" start="0" end="-144" time="anim-close" tween="cubic" easing="out"/>
+            <effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
+            <effect type="slide" start="0" end="-60" time="anim-close" tween="sine" easing="inout"/>
         </animation>
     </include>
     <include name="modalDialogInOutVertical">
         <animation type="WindowOpen">
-            <effect type="fade" start="0" end="100" time="anim-std"/>
-            <effect type="slide" start="0,-72" end="0" time="anim-std" tween="cubic" easing="out"/>
+            <effect type="fade" start="0" end="100" time="anim-std" tween="sine" easing="inout"/>
+            <effect type="slide" start="0,-40" end="0" time="anim-std" tween="sine" easing="inout"/>
         </animation>
         <animation type="WindowClose">
-            <effect type="fade" start="100" end="0" time="anim-close"/>
-            <effect type="slide" start="0" end="0,72" time="anim-close" tween="cubic" easing="out"/>
+            <effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
+            <effect type="slide" start="0" end="0,40" time="anim-close" tween="sine" easing="inout"/>
         </animation>
     </include>
     <!--zoom the page back slightly while the hub menu or a side panel has focus-->
     <include name="modalDialogContentShift">
         <animation type="Conditional" condition="controlgroup(9000).hasfocus | controlgroup(9002).hasfocus | controlgroup(100).hasfocus">
-            <effect type="zoom" end="96" time="anim-std" center="auto" tween="cubic" easing="out"/>
+            <effect type="zoom" end="97" time="anim-std" center="auto" tween="sine" easing="inout"/>
         </animation>
     </include>
 
     <!--focus-->
     <include name="focusThumb">
         <animation type="Focus" reversible="false">
-            <effect type="zoom" start="100" end="106" center="auto" time="anim-focus" tween="cubic" easing="out"/>
+            <effect type="zoom" start="100" end="104" center="auto" time="anim-focus" tween="sine" easing="out"/>
         </animation>
     </include>
     <include name="spinFocusIcon">
         <animation type="Focus" reversible="false">
-            <effect type="fade" start="50" end="100" time="anim-fast"/>
+            <effect type="fade" start="50" end="100" time="anim-focus" tween="sine" easing="out"/>
         </animation>
     </include>
 

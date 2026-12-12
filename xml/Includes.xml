@@ -72,7 +72,7 @@
             <include>dimensionsFullscreen</include>
             <texture>$INFO[container(99999).listitem.filenameandpath,,]</texture>
             <colordiffuse>66ffffff</colordiffuse>
-            <fadetime>anim-std</fadetime>
+            <fadetime>anim-slow</fadetime>
             <aspectratio>stretch</aspectratio>
 			<include>kenBurnsey</include>
         </control>
@@ -95,8 +95,8 @@
             <posx>0</posx>
             <posy>0</posy>
             <control type="group">
-                <animation effect="fade" time="anim-std" tween="cubic" start="0" end="100" reversible="false" condition="!String.IsEmpty(Container(5000).ListItem.Label)">Conditional</animation>
-                <animation effect="fade" time="anim-fast" tween="cubic" start="100" end="0" reversible="false" condition="String.IsEmpty(Container(5000).ListItem.Label)">Conditional</animation>
+                <animation effect="fade" time="anim-std" tween="sine" easing="inout" start="0" end="100" reversible="false" condition="!String.IsEmpty(Container(5000).ListItem.Label)">Conditional</animation>
+                <animation effect="fade" time="anim-fast" tween="sine" easing="inout" start="100" end="0" reversible="false" condition="String.IsEmpty(Container(5000).ListItem.Label)">Conditional</animation>
             </control>
             <control type="panel" id="5000">
                 <posx>col-5-begin</posx>
@@ -236,6 +236,70 @@
             </control>
         </control>
     </include>
+    <!--landscape card used by the games and artist grids: dark base, art, focus border, title fallback-->
+    <include name="landscapeCard">
+        <param name="width"/>
+        <param name="height"/>
+        <param name="art"/>
+        <param name="noart"/>
+        <param name="artdiffuse" default="99FFFFFF"/>
+        <param name="bordersize" default="0"/>
+        <definition>
+            <control type="image">
+                <posx>0</posx>
+                <posy>0</posy>
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <aspectratio>stretch</aspectratio>
+                <texture diffuse="masks/latestLandscape.png">colors/black.png</texture>
+            </control>
+            <control type="image">
+                <posx>0</posx>
+                <posy>0</posy>
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <aspectratio aligny="top" scalediffuse="false">scale</aspectratio>
+                <fadetime>anim-std</fadetime>
+                <texture diffuse="masks/latestLandscape.png">$PARAM[art]</texture>
+                <bordertexture infill="false" diffuse="masks/latestLandscape.png">colors/white.png</bordertexture>
+                <bordersize>$PARAM[bordersize]</bordersize>
+                <colordiffuse>$PARAM[artdiffuse]</colordiffuse>
+            </control>
+            <control type="textbox">
+                <visible>$PARAM[noart]</visible>
+                <posx>0</posx>
+                <posy>0</posy>
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>menuTitle</font>
+                <textcolor>textDisabled</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+        </definition>
+    </include>
+    <!--title and a second line under a card-->
+    <include name="landscapeCardLabel">
+        <param name="posy"/>
+        <param name="width"/>
+        <param name="line2"/>
+        <param name="scroll" default="false"/>
+        <definition>
+            <control type="label">
+                <visible>!controlgroup(9000).hasfocus</visible>
+                <posx>12</posx>
+                <posy>$PARAM[posy]</posy>
+                <width>$PARAM[width]</width>
+                <height>2-row</height>
+                <aligny>center</aligny>
+                <font>thumbTitle</font>
+                <textcolor>textActive</textcolor>
+                <scroll>$PARAM[scroll]</scroll>
+                <label>[B]$INFO[ListItem.Label][/B][CR][COLOR textDisabled]$PARAM[line2][/COLOR]</label>
+            </control>
+        </definition>
+    </include>
     <!--busy indicator-->
     <include name="loadingIndicator">
         <control type="group">
@@ -244,9 +308,9 @@
                 <texture>colors/black.png</texture>
                 <include>dimensionsFullscreen</include>
                 <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
-                <animation effect="fade" start="100" end="0" time="anim-std" condition="Window.IsVisible(fullscreenvideo)">Conditional</animation>
-                <animation effect="fade" end="100" time="anim-std">WindowOpen</animation>
-                <animation effect="fade" start="100" end="0" time="anim-close">WindowClose</animation>
+                <animation effect="fade" start="100" end="0" time="anim-std" condition="Window.IsVisible(fullscreenvideo)" tween="sine" easing="inout">Conditional</animation>
+                <animation effect="fade" end="100" time="anim-std" tween="sine" easing="inout">WindowOpen</animation>
+                <animation effect="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout">WindowClose</animation>
             </control>     
             <control type="image">
                 <depth>DepthMax</depth>
@@ -257,7 +321,7 @@
                 <aspectratio>keep</aspectratio>
                 <animation effect="rotate" end="-45" center="auto" time="200" delay="600" loop="true" reversible="false" condition="true">Conditional</animation>
                 <texture colordiffuse="44ffffff">spinner.png</texture>
-                <animation effect="fade" end="100" time="anim-std" delay="anim-delay">WindowOpen</animation>
+                <animation effect="fade" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout">WindowOpen</animation>
             </control>
             <control type="image">
                 <depth>DepthMax</depth>
@@ -268,7 +332,7 @@
                 <aspectratio>keep</aspectratio>
                 <animation effect="rotate" end="45" center="auto" time="200" delay="600" loop="true" reversible="false" condition="true">Conditional</animation>
                 <texture flipx="true" colordiffuse="11ffffff">spinner.png</texture>
-                <animation effect="fade" end="100" time="anim-std" delay="anim-delay">WindowOpen</animation>
+                <animation effect="fade" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout">WindowOpen</animation>
             </control>
         </control>
     </include>

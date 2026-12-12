@@ -13,7 +13,7 @@
             </control>
             <control type="group" id="8000">
                 <visible>Control.IsVisible(61)</visible>
-                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8000).hasfocus">conditional</animation>
+                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8000).hasfocus" tween="sine" easing="inout">conditional</animation>
                 <control type="scrollbar" id="61">
                     <posx>54r</posx>
                     <posy>row-5-begin</posy>

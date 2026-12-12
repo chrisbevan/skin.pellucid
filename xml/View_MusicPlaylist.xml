@@ -9,13 +9,13 @@
 				<posx>col-1-begin</posx>
 				<posy>row-7-begin</posy>
 				<animation type="conditional" condition="control.hasfocus(2100) | control.hasfocus(2101) | control.hasfocus(2102)">
-					<effect type="slide" start="0,0" end="0,-146" time="anim-std" tween="cubic" easing="out"/>
+					<effect type="slide" start="0,0" end="0,-146" time="anim-std" tween="sine" easing="inout"/>
 				</animation>
 				<animation type="conditional" condition="true">
 					<effect type="fade" end="90" time="0"/>
 				</animation>
 				<animation type="conditional" condition="control.hasfocus(59) | control.hasfocus(60)">
-					<effect type="slide" start="0,0" end="0,-1210" time="anim-std" tween="cubic" easing="out"/>
+					<effect type="slide" start="0,0" end="0,-1210" time="anim-std" tween="sine" easing="inout"/>
 				</animation>
 				<!--cover art-->
 				<control type="image">
@@ -171,7 +171,7 @@
                     <ondown>59</ondown>
                     <onback>3123</onback>
                     <pagecontrol>60</pagecontrol>
-                    <scrolltime tween="cubic" easing="out">300</scrolltime>
+                    <scrolltime tween="sine" easing="out">400</scrolltime>
                     <itemlayout width="23-col" height="2-row">
         				<control type="image">
         					<posx>0</posx>

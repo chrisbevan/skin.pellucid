@@ -109,7 +109,7 @@
                             <aspectratio>stretch</aspectratio>
                             <texture fallback="colors/white.png" border="0">$INFO[ListItem.Property(Icon)]</texture>
                             <animation type="focus" loop="false" reversible="false">
-                                <effect type="fade" time="anim-fast"/>
+                                <effect type="fade" time="anim-fast" tween="sine" easing="inout"/>
                                 
                             </animation>
                         </control>

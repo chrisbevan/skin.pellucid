@@ -15,7 +15,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
             <texture fallback="colors/black.png">$INFO[Container(200).ListItem.Art(fanart)]</texture>
             <colordiffuse>FF555555</colordiffuse>
             <aspectratio>scale</aspectratio>
-            <fadetime>anim-std</fadetime>
+            <fadetime>anim-slow</fadetime>
         </control>
         <control type="image">
             <include>dimensionsFullscreen</include>
@@ -97,7 +97,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                     <height>20-row</height>
                     <focusposition>4</focusposition>
                     <movement>2</movement>
-                    <scrolltime tween="cubic" easing="out">300</scrolltime>
+                    <scrolltime tween="sine" easing="out">400</scrolltime>
                     <onup>100</onup>
                     <ondown>100</ondown>
                     <onleft>1</onleft>
@@ -160,7 +160,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                 <onleft>100</onleft>
                 <onup>200</onup>
                 <ondown>200</ondown>
-                <scrolltime tween="cubic" easing="out">300</scrolltime>
+                <scrolltime tween="sine" easing="out">400</scrolltime>
                 <itemlayout width="12-col" height="2-row">
                     <control type="image">
                         <posx>0</posx>
@@ -238,11 +238,11 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                 </focusedlayout>
             </control>
 
-            <!--artwork of the focused result: poster for video, square cover for albums, landscape for games-->
+            <!--artwork of the focused result: poster for video, square cover for albums and artists, landscape for games-->
             <control type="group">
                 <posx>col-17-begin</posx>
                 <posy>row-7-begin</posy>
-                <animation effect="fade" start="100" end="0" time="anim-fast" condition="Integer.IsEqual(Container(200).NumItems,0)">conditional</animation>
+                <animation effect="fade" start="100" end="0" time="anim-fast" condition="Integer.IsEqual(Container(200).NumItems,0)" tween="sine" easing="inout">conditional</animation>
                 <control type="image">
                     <visible>String.IsEqual(Window.Property(media),movies) | String.IsEqual(Window.Property(media),tvshows)</visible>
                     <posx>0</posx>
@@ -250,17 +250,17 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                     <width>7-col</width>
                     <height>756</height>
                     <aspectratio>stretch</aspectratio>
-                    <fadetime>anim-fast</fadetime>
+                    <fadetime>anim-slow</fadetime>
                     <texture diffuse="masks/poster.png">$INFO[Container(200).ListItem.Art(poster)]</texture>
                 </control>
                 <control type="image">
-                    <visible>String.IsEqual(Window.Property(media),albums)</visible>
+                    <visible>String.IsEqual(Window.Property(media),albums) | String.IsEqual(Window.Property(media),artists)</visible>
                     <posx>0</posx>
                     <posy>0</posy>
                     <width>7-col</width>
                     <height>7-col</height>
                     <aspectratio>stretch</aspectratio>
-                    <fadetime>anim-fast</fadetime>
+                    <fadetime>anim-slow</fadetime>
                     <texture diffuse="masks/albumThumb.png">$INFO[Container(200).ListItem.Art(thumb)]</texture>
                 </control>
                 <control type="image">
@@ -270,7 +270,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                     <width>7-col</width>
                     <height>284</height>
                     <aspectratio>scale</aspectratio>
-                    <fadetime>anim-fast</fadetime>
+                    <fadetime>anim-slow</fadetime>
                     <texture diffuse="masks/latestLandscape.png">$INFO[Container(200).ListItem.Art(landscape)]</texture>
                 </control>
             </control>

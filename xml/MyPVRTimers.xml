@@ -2,7 +2,7 @@
 <window>
     <defaultcontrol always="false">9999</defaultcontrol>
     <animation type="windowClose">
-        <effect type="fade" start="100" end="0" time="anim-close"/>
+        <effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
     </animation>
 	<views>50</views>
     <controls>
@@ -11,7 +11,7 @@
         <control type="group">
 	        <!--window fader-->
             <animation type="conditional" condition="window.next(0) | window.next(1)">
-                <effect type="fade" start="100" end="0" time="anim-std"/>
+                <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
             </animation>
             <!--shift page for certain modal dialogs-->
             <include>modalDialogContentShift</include>
@@ -101,7 +101,7 @@
                         </control>
                         <control type="group">
                             <animation type="focus" loop="false" reversible="false">
-                                <effect type="fade" time="anim-fast"/>
+                                <effect type="fade" time="anim-fast" tween="sine" easing="inout"/>
                                 
                             </animation>
                             <control type="image">
@@ -163,7 +163,7 @@
 			<!--page scrollbar-->
             <control type="group" id="9400">
                 <visible>Control.IsVisible(60)</visible>
-                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(9400).hasfocus">conditional</animation>
+                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(9400).hasfocus" tween="sine" easing="inout">conditional</animation>
                 <control type="scrollbar" id="60">
                     <posx>54r</posx>
                     <posy>row-6-begin</posy>

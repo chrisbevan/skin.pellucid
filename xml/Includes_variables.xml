@@ -44,6 +44,7 @@
     <!--Quick Find header-->
     <variable name="quickFindMedia">
         <value condition="String.IsEqual(Window.Property(media),tvshows)">$LOCALIZE[20343]</value>
+        <value condition="String.IsEqual(Window.Property(media),artists)">$LOCALIZE[133]</value>
         <value condition="String.IsEqual(Window.Property(media),albums)">$LOCALIZE[132]</value>
         <value condition="String.IsEqual(Window.Property(media),games)">$LOCALIZE[31232]</value>
         <value>$LOCALIZE[342]</value>

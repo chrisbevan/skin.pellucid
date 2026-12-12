@@ -4,7 +4,7 @@
 	<defaultcontrol always="true">9999</defaultcontrol>
 	<onload condition="!Player.HasAudio">PlayerControl(stop)</onload>
 	<animation type="windowClose">
-		<effect type="fade" start="100" end="0" time="anim-close"/>
+		<effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
 	</animation>
 	<controls>
 		<include>globalBackground</include>

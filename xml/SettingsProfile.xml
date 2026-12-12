@@ -10,8 +10,8 @@
             <!--animations-->
             <include>modalDialogInOutVertical</include>
             <animation type="conditional" condition="window.isactive(profilesettings)">
-                <effect type="fade" start="100" end="0" time="anim-std"/>
-                <effect type="rotatey" start="0" end="90" center="960" time="anim-std" tween="cubic" easing="out"/>
+                <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
+                <effect type="rotatey" start="0" end="90" center="960" time="anim-std" tween="sine" easing="inout"/>
             </animation>
 			<control type="image">
                 <posx>-12</posx>

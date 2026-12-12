@@ -2,7 +2,7 @@
 <window>
 	<defaultcontrol always="true">8000</defaultcontrol>
 	<animation type="windowClose">
-		<effect type="fade" start="100" end="0" time="anim-close" delay="anim-delay"/>
+		<effect type="fade" start="100" end="0" time="anim-close" delay="anim-delay" tween="sine" easing="inout"/>
 	</animation>
 	<controls>
 		<!--fanart / coverart if available-->
@@ -40,10 +40,10 @@
 					<height>12-col</height>
 					<aspectratio align="center" aligny="top">stretch</aspectratio>
 					<texture fallback="DefaultAlbumCover.png">$INFO[Listitem.thumb]</texture>
-					<animation effect="rotateY" end="-7" center="auto,auto" time="anim-std" tween="cubic" easing="out">windowOpen</animation>
+					<animation effect="rotateY" end="-7" center="auto,auto" time="anim-std" tween="sine" easing="inout">windowOpen</animation>
 					<animation type="windowClose">
-						<effect type="rotateY" start="-7" end="0" center="auto,auto" time="anim-close" tween="cubic" easing="out"/>
-						<effect type="slide" start="0" end="-1100" time="anim-close" tween="cubic" easing="out"/>
+						<effect type="rotateY" start="-7" end="0" center="auto,auto" time="anim-close" tween="sine" easing="inout"/>
+						<effect type="slide" start="0" end="-1100" time="anim-close" tween="sine" easing="inout"/>
 					</animation>
 				</control>
 				<control type="image">
@@ -54,11 +54,11 @@
 					<aspectratio align="center" aligny="top">scale</aspectratio>
 					<texture fallback="colors/black.png" diffuse="masks/thumbFader.png" flipy="true">$INFO[Listitem.thumb]</texture>
 					<animation type="windowOpen">
-						<effect type="rotateY" end="-7" center="auto,auto" time="anim-std" tween="cubic" easing="out"/>
+						<effect type="rotateY" end="-7" center="auto,auto" time="anim-std" tween="sine" easing="inout"/>
 					</animation>
 					<animation type="windowClose">
-						<effect type="rotateY" start="-7" end="0" center="auto,auto" time="anim-close" tween="cubic" easing="out"/>
-						<effect type="slide" start="0" end="-1100" time="anim-close" tween="cubic" easing="out"/>
+						<effect type="rotateY" start="-7" end="0" center="auto,auto" time="anim-close" tween="sine" easing="inout"/>
+						<effect type="slide" start="0" end="-1100" time="anim-close" tween="sine" easing="inout"/>
 					</animation>
 				</control>
 			</control>

@@ -7,8 +7,8 @@
             <posx>0</posx>
             <posy>row-14-begin</posy>
             <!--animations-->
-            <animation effect="slide" start="0,500" end="0,0" time="anim-std" tween="cubic" easing="out">Windowopen</animation>
-            <animation effect="slide" start="0,0" end="0,500" time="anim-close" tween="cubic" easing="out">Windowclose</animation>
+            <animation effect="slide" start="0,500" end="0,0" time="anim-std" tween="sine" easing="inout">Windowopen</animation>
+            <animation effect="slide" start="0,0" end="0,500" time="anim-close" tween="sine" easing="inout">Windowclose</animation>
             <!--background-->
             <control type="image">
                 <posx>0</posx>

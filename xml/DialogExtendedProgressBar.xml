@@ -13,7 +13,7 @@
             <control type="group">
                 <!--animations-->
                 <animation type="Windowopen">
-                    <effect type="slide" start="1000,0" end="0,0" time="anim-std" tween="cubic" easing="out"/>
+                    <effect type="slide" start="1000,0" end="0,0" time="anim-std" tween="sine" easing="inout"/>
                 </animation>
                 <control type="image">
                     <posx>0</posx>

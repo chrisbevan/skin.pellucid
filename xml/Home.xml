@@ -23,7 +23,7 @@
 	       </control>
 			<control type="multiimage">
                 <visible>!player.hasvideo</visible>
-				<animation effect="fade" start="0" end="100" time="anim-std">WindowOpen</animation>
+				<animation effect="fade" start="0" end="100" time="anim-std" tween="sine" easing="inout">WindowOpen</animation>
 				<include>dimensionsFullscreen</include>
 				<imagepath>$VAR[homeBackgroundLocation]</imagepath>
 				<timeperimage>45000</timeperimage>
@@ -53,7 +53,7 @@
 			<!--main menu-->
 			<control type="panel" id="9000">
 				<animation type="conditional" condition="control.hasfocus(9999)" reversible="true">
-					<effect type="fade" start="100" end="0" time="anim-std" delay="0"/>
+					<effect type="fade" start="100" end="0" time="anim-std" delay="0" tween="sine" easing="inout"/>
 				</animation>
 				<posx>col-7-begin</posx>
 				<animation condition="string.isEqual(Container(9000).NumItems,1)" effect="slide" end="432,0" time="0">conditional</animation>
@@ -181,10 +181,10 @@
 				<posx>col-1-begin</posx>
 				<posy>row-8-begin</posy>
 				<animation type="conditional" condition="control.hasfocus(9999) + !player.hasaudio" reversible="true">
-					<effect type="slide" start="0,0" end="0,538" time="anim-std" delay="0" tween="cubic" easing="out"/>
+					<effect type="slide" start="0,0" end="0,538" time="anim-std" delay="0" tween="sine" easing="inout"/>
 				</animation>
 				<animation type="conditional" condition="control.hasfocus(9999) + player.hasaudio" reversible="true">
-					<effect type="slide" start="0,0" end="0,484" time="anim-std" delay="0" tween="cubic" easing="out"/>
+					<effect type="slide" start="0,0" end="0,484" time="anim-std" delay="0" tween="sine" easing="inout"/>
 				</animation>
 				<control type="label">
 					<posx>0</posx>

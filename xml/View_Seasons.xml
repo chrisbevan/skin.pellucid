@@ -17,7 +17,7 @@
             </control>
             <control type="group">
                 <animation type="conditional" condition="control.hasfocus(9001)">
-                    <effect type="fade" start="100" end="0" time="anim-std"/>
+                    <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
                 </animation>
                 <!--title-->
                 <control type="group">
@@ -25,7 +25,7 @@
 		                <effect type="fade" start="100" end="0" time="0"/>
 		            </animation>
 					<animation type="conditional" condition="control.isvisible(58)">
-		                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay"/>
+		                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
 		            </animation>
                     <visible>!String.Contains(Container.folderpath,plugin)</visible>
                     <posx>col-1-begin</posx>
@@ -59,7 +59,7 @@
 		                <effect type="fade" start="100" end="0" time="0"/>
 		            </animation>
 					<animation type="conditional" condition="control.isvisible(58)">
-		                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay"/>
+		                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
 		            </animation>
                     <visible>$EXP[isSeason] + !String.Contains(container.folderpath,smb://)</visible>
                     <posx>84</posx>
