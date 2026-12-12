@@ -6,7 +6,7 @@
     <onload condition="String.IsEmpty(Skin.String(tvQuickLinkValue))">Skin.SetString(tvQuickLinkValue,special://skin/extras/playlists/recentEpisodes.xsp)</onload>
     <onload condition="String.IsEmpty(Skin.String(movieQuickLinkValue))">Skin.SetString(movieQuickLinkValue,special://skin/extras/playlists/recentMovies.xsp)</onload>
     <include>fadeInOut</include>
-	<views>55,51,52,53,58</views>
+	<views>51,52,53,58,55</views>
     <controls>
         <include>globalBackground</include>
         <!--page container group-->
