@@ -18,11 +18,10 @@
     <include file="View_Artists.xml"/>
     <include file="View_Albums.xml"/>
     <include file="View_Songs.xml"/>
+    <include file="View_Games.xml"/>
     <include file="View_MusicFiles.xml"/>
     <include file="View_MusicPlaylist.xml"/>
     <include file="View_ArtistAlbums.xml"/>
-	<include file="View_Games.xml"/>
-    <include file="View_GamePlatforms.xml"/>
     <include file="Includes_menus.xml"/>
     <include file="Includes_mediaShowcase.xml"/>
     <include file="Includes_dialogSelect.xml"/>
@@ -44,13 +43,12 @@
 	<expression name="isMusicSong">container.content(songs) + [String.Contains(Container.folderpath,musicdb://) | String.Contains(Container.folderpath,spotify)]</expression>
 	<expression name="isMusicPlaylist">container.content(songs) + [String.Contains(Container.folderpath,.xsp) | String.Contains(Container.foldername,PartyMode) | String.Contains(Container.folderpath,playlistmusic://)]</expression>
 
+    <expression name="isGame"></expression>
+
+
 	<!--photos-->
 	<expression name="isPhotoAlbum">container.content(images)</expression>
 	
-	<!--games-->
-	<expression name="isGamePlatform">String.Contains(Container.FolderPath,plugin://plugin.program.akl/sources)</expression>
-	<expression name="isGame">String.Contains(Container.FolderPath,plugin://plugin.program.akl/source/) | String.Contains(Container.FolderPath,plugin://plugin.program.akl/collection/virtual/vcategory)</expression>
-    
 
 	<!--weather-->
 	<expression name="hasWeather">!String.IsEmpty(Window(Weather).Property(WeatherProvider)) + !String.String.IsEmpty(weather.temperature) + !String.String.IsEmpty(weather.conditions)</expression>

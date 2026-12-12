@@ -3,7 +3,7 @@
     <defaultcontrol always="true">9999</defaultcontrol>
     <onload></onload>
     <include>fadeInOut</include>
-	<views>50</views>
+	<views>51</views>
     <controls>
         <!--page container group-->
         <control type="group">
@@ -12,86 +12,9 @@
             <include>modalDialogContentShift</include>
             <!--Main content listing-->
             <control type="group" id="9999">
+                <include>contentOpen</include>
                 <!--source content-->
-                <control type="group">
-                    <include>contentOpen</include>
-                    <control type="panel" id="50">
-			            <posx>col-1-begin</posx>
-			            <posy>row-5-begin</posy>
-			            <width>24-col</width>
-			            <height>23-row</height>
-			            <onleft>9000</onleft>
-			            <onright>60</onright>
-			            <ondown>50</ondown>
-			            <onup>50</onup>
-			            <pagecontrol>60</pagecontrol>
-			            <itemlayout width="24-col" height="2-row">
-                            <control type="image">
-                                <posx>0</posx>
-                                <posy>0</posy>
-                                <width>69</width>
-                                <height>69</height>
-                                <aspectratio scalediffuse="false">stretch</aspectratio>
-                                <texture diffuse="masks/iconEndCapLeft.png" border="0">colors/black.png</texture>
-            					<colordiffuse>d0000000</colordiffuse>
-                            </control>
-                            <control type="image">
-                                <posx>1-col</posx>
-                                <posy>0</posy>
-                                <width>23-col</width>
-                                <height>71</height>
-                                <aspectratio>stretch</aspectratio>
-                                <texture>masks/tvChannel.png</texture>
-                                <colordiffuse>d0000000</colordiffuse>
-                            </control>
-			                <control type="label">
-			                    <posx>1-col-indent</posx>
-			                    <posy>0</posy>
-			                    <width>11-col-gutter</width>
-			                    <height>2-row</height>
-			                    <aligny>center</aligny>
-			                    <font>itemTitle</font>
-			                    <textcolor>textActive</textcolor>
-			                    <shadowcolor></shadowcolor>
-			                    <label>$INFO[ListItem.Label]</label>
-			                </control>
-			            </itemlayout>
-			            <focusedlayout width="24-col" height="2-row">
-                            <control type="image">
-                                <posx>0</posx>
-                                <posy>0</posy>
-                                <width>1-col</width>
-                                <height>69</height>
-                                <aspectratio scalediffuse="false">stretch</aspectratio>
-                                <texture diffuse="masks/iconEndCapLeft.png" border="0">colors/white.png</texture>
-                                <animation type="focus" loop="false" reversible="false">
-                                    <effect type="fade" start="100" end="50" time="0"/>
-                                </animation>
-                                <colordiffuse>highlight</colordiffuse>
-                            </control>
-                            <control type="image">
-                                <posx>1-col</posx>
-                                <posy>0</posy>
-                                <width>23-col</width>
-                                <height>71</height>
-                                <aspectratio>stretch</aspectratio>
-            					<texture border="0">masks/tvChannel.png</texture>
-            					<colordiffuse>highlight</colordiffuse>
-                            </control>
-			                <control type="label">
-			                    <posx>1-col-indent</posx>
-			                    <posy>0</posy>
-			                    <width>11-col-gutter</width>
-			                    <height>2-row</height>
-			                    <aligny>center</aligny>
-			                    <font>itemTitle</font>
-			                    <textcolor>textActive</textcolor>
-			                    <shadowcolor></shadowcolor>
-			                    <label>$INFO[ListItem.Label]</label>
-			                </control>
-			            </focusedlayout>
-			        </control>
-                </control>
+                <include>games</include>
             </control>
             <!--page scrollbar-->
             <control type="group" id="8000">
