@@ -10,7 +10,7 @@
     	            <texture fallback="colors/black.png">$INFO[container(9103).listitem.art(fanart)]</texture>
     	            <colordiffuse>FF555555</colordiffuse>
     	            <aspectratio>scale</aspectratio>
-    				<fadetime>250</fadetime>
+    				<fadetime>anim-std</fadetime>
     	        </control>
                 <control type="image">
     	            <include>dimensionsFullscreen</include>
@@ -23,13 +23,13 @@
 				<visible>$EXP[isMovie] + !string.contains(container.folderpath,playlists) + !Skin.HasSetting(disableRecentMovies)</visible>
 				
                 <animation type="Conditional" condition="!controlgroup(9101).hasfocus">
-	                <effect type="slide" start="0,0" end="0,-300" time="200"/>
-					<effect type="fade" start="100" end="0" time="200"/>
+	                <effect type="slide" start="0,0" end="0,-300" time="anim-close" tween="cubic" easing="out"/>
+					<effect type="fade" start="100" end="0" time="anim-close"/>
 	            </animation>
           
                 <animation type="Conditional" condition="controlgroup(9101).hasfocus">
-	                <effect type="slide" start="0,-200" end="0,0" time="200" delay="400"/>
-	                <effect type="fade" start="0" end="100" time="200" delay="350"/>
+	                <effect type="slide" start="0,-200" end="0,0" time="anim-std" delay="anim-delay" tween="cubic" easing="out"/>
+	                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay"/>
 	            </animation>
                 
 				<!--quick link selector-->
@@ -67,7 +67,7 @@
                         </control>            
                         <control type="button" id="4000">
                             <animation type="Conditional" condition="!String.IsEqual(skin.string(movieQuickLinkValue),special://skin/extras/playlists/recentMovies.xsp)">
-            					<effect type="fade" start="100" end="33" time="200"/>
+            					<effect type="fade" start="100" end="33" time="anim-std"/>
             	            </animation>
                             <label>31176</label>
                             <texturenofocus></texturenofocus>
@@ -81,7 +81,7 @@
                         </control> 
                         <control type="button" id="4001">
                             <animation type="Conditional" condition="!String.IsEqual(skin.string(movieQuickLinkValue),special://skin/extras/playlists/inprogressMovies.xsp)">
-            					<effect type="fade" start="100" end="33" time="200"/>
+            					<effect type="fade" start="100" end="33" time="anim-std"/>
             	            </animation>
                             <label>31127</label>
                             <texturenofocus></texturenofocus>
@@ -95,29 +95,27 @@
                         <control type="button" id="3224">
                             <visible>System.Setting(hidewatched)</visible>
                             <description>Watched Toggle</description>
-                            <label>Unwatched Only:   </label>
+                            <label>$LOCALIZE[31271]:</label>
                             <width>4-col</width>
                             <font>thumbTitle</font>
                             <align>center</align>
                             <textoffsetx>24</textoffsetx>
-                            <label></label>
                             <texturenofocus></texturenofocus>
                             <texturefocus>UIControls/button.png</texturefocus>
-                            <label2>[COLOR highlight]On[/COLOR]</label2>
+                            <label2>[COLOR highlight]$LOCALIZE[31015][/COLOR]</label2>
                             <onclick>sendclick(14)</onclick>
                         </control>
                         <control type="button" id="3225">
                             <visible>!System.Setting(hidewatched)</visible>
                             <description>Watched Toggle</description>
-                            <label>Unwatched Only:    </label>
+                            <label>$LOCALIZE[31271]:</label>
                             <width>4-col</width>
                             <font>thumbTitle</font>
                             <align>center</align>
                             <textoffsetx>24</textoffsetx>
-                            <label></label>
                             <texturenofocus></texturenofocus>
                             <texturefocus>UIControls/button.png</texturefocus>
-                            <label2>[COLOR highlight]Off[/COLOR]</label2>
+                            <label2>[COLOR highlight]$LOCALIZE[31272][/COLOR]</label2>
                             <onclick>sendclick(14)</onclick>
                         </control>
                         <control type="button" id="3222">
@@ -284,7 +282,7 @@
 			<!--all movies-->
 			<control type="group" id="9104">
 				<animation type="Conditional" condition="controlgroup(9104).hasfocus | controlgroup(8000).hasfocus | controlgroup(9000).hasfocus">
-	                <effect type="slide" start="0,0" end="0,-576" tween="sine" time="400"/>
+	                <effect type="slide" start="0,0" end="0,-576" time="anim-std" tween="cubic" easing="out"/>
 	            </animation>
 				<control type="label">
 					<visible>!controlgroup(9000).hasfocus + !$EXP[isTVShow] + $EXP[isMovie] + System.Setting(hidewatched)</visible>
@@ -295,7 +293,7 @@
 	                <aligny>center</aligny>
 	                <font>menuTitle</font>
 	                <textcolor>textActive</textcolor>
-	                <label>Unwatched Movies</label>
+	                <label>$LOCALIZE[31273]</label>
 	            </control>
 				<control type="label">
 					<visible>!controlgroup(9000).hasfocus + !$EXP[isTVShow] + $EXP[isMovie] + !System.Setting(hidewatched)</visible>
@@ -319,7 +317,7 @@
 					<onup>9103</onup>
 					<onback>9103</onback>
 					<pagecontrol>60</pagecontrol>
-					<scrolltime tween="sine">250</scrolltime>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
 					<itemlayout width="296" height="486">
 						<control type="image">
 							<posx>0</posx>

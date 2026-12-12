@@ -1,0 +1,15 @@
+[3.2.0]
+- Targets Kodi 20 (Nexus): xbmc.gui 5.16.0; added favourites browser and colour picker windows
+- Restored windows that were missing: pictures, weather, PVR timers/search, favourites dialog, bookmarks, profiles/login, picture info, guide search
+- Games hub rebuilt on the movies pattern; content from plugin.program.mygames (recently played, recently added, favourites, all games, search)
+- Quick Find fixed and extended to games
+- One motion scale for all animations (Includes_animations.xml); quicker reveals, no delayed lists, no spinning focus icons
+- Info dialogs: each content type is its own include, so control ids are unique and the first button always takes focus; music info buttons now Play and Artist/Album information
+- Power menu: Exit, Suspend, Power off and Reboot (shown when available); "Prioritise exit" setting now works
+- Home no longer stops music or clears the queue; only the background video it started
+- Plugin video listings (movies/TV from add-ons) now show in the list view
+- Quick links remember the last choice
+- Radio buttons show on/off toggles
+- Menus no longer require the profile to be named "Master user"
+- Hard-coded English moved to strings.po; only English (en_gb) ships
+- Removed: unused includes, variables, fonts, font files, images, strings, commented-out code, AKL support

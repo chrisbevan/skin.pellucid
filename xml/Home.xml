@@ -2,12 +2,14 @@
 <window id="0">
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<include>fadeInOut</include>
-    <onload>Playlist.Clear</onload>
-    <onload condition="!String.IsEmpty(Skin.String(homeBackgroundVideos)) + System.AddonIsEnabled(script.randomvideo)">Runscript(script.randomvideo,dir=$INFO[Skin.String(homeBackgroundVideos)])</onload>
+    <!--background video: only when nothing else is playing, and remember that we started it-->
+    <onload condition="!String.IsEmpty(Skin.String(homeBackgroundVideos)) + System.AddonIsEnabled(script.randomvideo) + !Player.HasMedia">SetProperty(pellucid.bgvideo,1,home)</onload>
+    <onload condition="!String.IsEmpty(Skin.String(homeBackgroundVideos)) + System.AddonIsEnabled(script.randomvideo) + !Player.HasMedia">Runscript(script.randomvideo,dir=$INFO[Skin.String(homeBackgroundVideos)])</onload>
 	<onload>AlarmClock(hidemenu,setfocus(9999),00:20,true)</onload>
 	<onunload>CancelAlarm(hidemenu,true)</onunload>
-    <onunload>Playercontrol(stop)</onunload>
-    <onunload>Playlist.Clear</onunload>
+    <onunload condition="String.IsEqual(Window(home).Property(pellucid.bgvideo),1)">PlayerControl(stop)</onunload>
+    <onunload condition="String.IsEqual(Window(home).Property(pellucid.bgvideo),1)">Playlist.Clear</onunload>
+    <onunload>ClearProperty(pellucid.bgvideo,home)</onunload>
 	<controls>
 		<include>globalBackground</include>
         
@@ -21,7 +23,7 @@
 	       </control>
 			<control type="multiimage">
                 <visible>!player.hasvideo</visible>
-				<animation effect="fade" start="0" end="100" time="1000">WindowOpen</animation>
+				<animation effect="fade" start="0" end="100" time="anim-std">WindowOpen</animation>
 				<include>dimensionsFullscreen</include>
 				<imagepath>$VAR[homeBackgroundLocation]</imagepath>
 				<timeperimage>45000</timeperimage>
@@ -51,7 +53,7 @@
 			<!--main menu-->
 			<control type="panel" id="9000">
 				<animation type="conditional" condition="control.hasfocus(9999)" reversible="true">
-					<effect type="fade" start="100" end="0" time="500" delay="0"/>
+					<effect type="fade" start="100" end="0" time="anim-std" delay="0"/>
 				</animation>
 				<posx>col-7-begin</posx>
 				<animation condition="string.isEqual(Container(9000).NumItems,1)" effect="slide" end="432,0" time="0">conditional</animation>
@@ -179,10 +181,10 @@
 				<posx>col-1-begin</posx>
 				<posy>row-8-begin</posy>
 				<animation type="conditional" condition="control.hasfocus(9999) + !player.hasaudio" reversible="true">
-					<effect type="slide" start="0,0" end="0,538" time="200" delay="0"/>
+					<effect type="slide" start="0,0" end="0,538" time="anim-std" delay="0" tween="cubic" easing="out"/>
 				</animation>
 				<animation type="conditional" condition="control.hasfocus(9999) + player.hasaudio" reversible="true">
-					<effect type="slide" start="0,0" end="0,484" time="200" delay="0"/>
+					<effect type="slide" start="0,0" end="0,484" time="anim-std" delay="0" tween="cubic" easing="out"/>
 				</animation>
 				<control type="label">
 					<posx>0</posx>

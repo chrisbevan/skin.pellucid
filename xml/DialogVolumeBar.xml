@@ -8,7 +8,7 @@
             <include condition="window.isactive(Notification)">progressPosition2</include>
             <visible>!player.passthrough</visible>
             <animation type="Windowclose">
-                <effect type="fade" start="100" end="0" time="400" tween="sine"/>
+                <effect type="fade" start="100" end="0" time="anim-close" tween="sine"/>
             </animation>
             <control type="group">
                 <control type="image">

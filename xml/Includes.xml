@@ -5,7 +5,6 @@
     <include file="Includes_variables.xml"/>
     <include file="Includes_animations.xml"/>
     <include file="Includes_hubMenu.xml"/>
-    <include file="Includes_hubOptionsItems.xml"/>
     <include file="View_FileList.xml"/>
     <include file="View_LiveTVChannels.xml"/>
     <include file="View_Seasons.xml"/>
@@ -25,15 +24,15 @@
     <include file="Includes_menus.xml"/>
     <include file="Includes_mediaShowcase.xml"/>
     <include file="Includes_dialogSelect.xml"/>
+    <include file="Includes_infoDialogs.xml"/>
 
     <!--view type conditions-->
-    <expression name="isVideoList">!String.Contains(container.folderpath,special://profile/playlists/video) + !String.Contains(container.folderpath,videodb://) + !String.Contains(container.folderpath,plugin://) | container.content(files) | String.IsEmpty(container.content) | container.content(addons) | container.content(videos) | container.content(episodes)</expression>
+    <expression name="isVideoList">!String.Contains(container.folderpath,special://profile/playlists/video) + !String.Contains(container.folderpath,videodb://) | String.Contains(container.folderpath,plugin://) | container.content(files) | String.IsEmpty(container.content) | container.content(addons) | container.content(videos) | container.content(episodes)</expression>
     <expression name="isMovie">container.content(movies) + [String.Contains(container.folderpath,videodb://) | String.Contains(container.folderpath,special://profile/playlists/video)]</expression>
 
     <expression name="isTVShow">container.content(tvshows) + [String.Contains(container.folderpath,videodb://) | String.Contains(container.folderpath,special://profile/playlists/video)]</expression>
     <expression name="isSeason">container.content(seasons) + String.Contains(container.folderpath,videodb://)</expression>
     <expression name="isEpisode">container.content(episodes) + !String.Contains(Container.folderpath,plugin)</expression>
-    <expression name="isMusicVideo">container.content(musicvideos) + !String.Contains(Container.folderpath,plugin)</expression>
 
 	<expression name="isMusicList">!String.Contains(container.folderpath,musicdb://) | String.Contains(container.foldername,Files) | container.content(files) | container.content(addons) | [container.content(playlists) + !String.Contains(Container.folderpath,special://profile/playlists)] | String.Contains(Container.folderpath,plugin://)</expression>
 	<expression name="isMusicArtist">container.content(artists) + [String.Contains(container.folderpath,musicdb://) | String.Contains(Container.folderpath,special://profile/playlists)]</expression>
@@ -43,18 +42,9 @@
 	<expression name="isMusicSong">container.content(songs) + [String.Contains(Container.folderpath,musicdb://) | String.Contains(Container.folderpath,spotify)]</expression>
 	<expression name="isMusicPlaylist">container.content(songs) + [String.Contains(Container.folderpath,.xsp) | String.Contains(Container.foldername,PartyMode) | String.Contains(Container.folderpath,playlistmusic://)]</expression>
 
-    <expression name="isGame"></expression>
-
 
 	<!--photos-->
 	<expression name="isPhotoAlbum">container.content(images)</expression>
-	
-
-	<!--weather-->
-	<expression name="hasWeather">!String.IsEmpty(Window(Weather).Property(WeatherProvider)) + !String.String.IsEmpty(weather.temperature) + !String.String.IsEmpty(weather.conditions)</expression>
-
-    <!--generic file list-->
-	<expression name="isFileList">container.content(files)</expression>
     
     <!--item fanart-->
     <include name="itemFanart">
@@ -82,7 +72,7 @@
             <include>dimensionsFullscreen</include>
             <texture>$INFO[container(99999).listitem.filenameandpath,,]</texture>
             <colordiffuse>66ffffff</colordiffuse>
-            <fadetime>500</fadetime>
+            <fadetime>anim-std</fadetime>
             <aspectratio>stretch</aspectratio>
 			<include>kenBurnsey</include>
         </control>
@@ -101,12 +91,12 @@
     <!--keyboard autocomplete-->
     <include name="AutoComplete">
             <control type="group">
-            <visible>!String.String.IsEmpty(Control.GetLabel(312).index(1)) + !Control.IsVisible(313)</visible>
+            <visible>!String.IsEmpty(Control.GetLabel(312).index(1)) + !Control.IsVisible(313)</visible>
             <posx>0</posx>
             <posy>0</posy>
             <control type="group">
-                <animation effect="fade" time="300" tween="cubic" start="0" end="100" reversible="false" condition="!String.String.IsEmpty(Container(5000).ListItem.Label)">Conditional</animation>
-                <animation effect="fade" time="150" tween="cubic" start="100" end="0" reversible="false" condition="String.String.IsEmpty(Container(5000).ListItem.Label)">Conditional</animation>
+                <animation effect="fade" time="anim-std" tween="cubic" start="0" end="100" reversible="false" condition="!String.IsEmpty(Container(5000).ListItem.Label)">Conditional</animation>
+                <animation effect="fade" time="anim-fast" tween="cubic" start="100" end="0" reversible="false" condition="String.IsEmpty(Container(5000).ListItem.Label)">Conditional</animation>
             </control>
             <control type="panel" id="5000">
                 <posx>col-5-begin</posx>
@@ -116,7 +106,6 @@
                 <onleft>5000</onleft>
                 <onright>5000</onright>
                 <ondown>312</ondown>
-                <onback>noop</onback>
                 <orientation>horizontal</orientation>
                 <itemlayout height="2-row" width="4-col">
                     <control type="label">
@@ -223,6 +212,30 @@
 	        </control>
 		</control>
 	</include>
+    <!--small video window shown over menus while a video plays (MyPics, FileManager)-->
+    <include name="miniVideoPlayer">
+        <control type="group">
+            <visible>!Skin.HasSetting(stopVideoOnMenu) + Player.HasVideo + !VideoPlayer.IsFullscreen + !SlideShow.IsActive</visible>
+            <posx>col-20-begin</posx>
+            <posy>12</posy>
+            <control type="image">
+                <posx>0</posx>
+                <posy>0</posy>
+                <width>444</width>
+                <height>255</height>
+                <aspectratio>stretch</aspectratio>
+                <texture>colors/black.png</texture>
+                <bordertexture border="6" colordiffuse="overlay">colors/black.png</bordertexture>
+                <bordersize>6</bordersize>
+            </control>
+            <control type="videowindow">
+                <posx>6</posx>
+                <posy>6</posy>
+                <width>6-col</width>
+                <height>243</height>
+            </control>
+        </control>
+    </include>
     <!--busy indicator-->
     <include name="loadingIndicator">
         <control type="group">
@@ -231,9 +244,9 @@
                 <texture>colors/black.png</texture>
                 <include>dimensionsFullscreen</include>
                 <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
-                <animation effect="fade" start="100" end="0" time="240" condition="Window.IsVisible(fullscreenvideo)">Conditional</animation>
-                <animation effect="fade" end="100" time="560">WindowOpen</animation>
-                <animation effect="fade" start="100" end="0" time="240">WindowClose</animation>
+                <animation effect="fade" start="100" end="0" time="anim-std" condition="Window.IsVisible(fullscreenvideo)">Conditional</animation>
+                <animation effect="fade" end="100" time="anim-std">WindowOpen</animation>
+                <animation effect="fade" start="100" end="0" time="anim-close">WindowClose</animation>
             </control>     
             <control type="image">
                 <depth>DepthMax</depth>
@@ -244,7 +257,7 @@
                 <aspectratio>keep</aspectratio>
                 <animation effect="rotate" end="-45" center="auto" time="200" delay="600" loop="true" reversible="false" condition="true">Conditional</animation>
                 <texture colordiffuse="44ffffff">spinner.png</texture>
-                <animation effect="fade" end="100" time="300" delay="200">WindowOpen</animation>
+                <animation effect="fade" end="100" time="anim-std" delay="anim-delay">WindowOpen</animation>
             </control>
             <control type="image">
                 <depth>DepthMax</depth>
@@ -255,7 +268,7 @@
                 <aspectratio>keep</aspectratio>
                 <animation effect="rotate" end="45" center="auto" time="200" delay="600" loop="true" reversible="false" condition="true">Conditional</animation>
                 <texture flipx="true" colordiffuse="11ffffff">spinner.png</texture>
-                <animation effect="fade" end="100" time="300" delay="200">WindowOpen</animation>
+                <animation effect="fade" end="100" time="anim-std" delay="anim-delay">WindowOpen</animation>
             </control>
         </control>
     </include>

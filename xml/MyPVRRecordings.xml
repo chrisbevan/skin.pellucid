@@ -2,9 +2,8 @@
 <window>
     <defaultcontrol always="false">9999</defaultcontrol>
     <onload condition="!Player.HasAudio">PlayerControl(stop)</onload>
-    <onload>Skin.SetString(recentitems,video)</onload>
     <animation type="windowClose">
-        <effect type="fade" start="100" end="0" time="300"/>
+        <effect type="fade" start="100" end="0" time="anim-close"/>
     </animation>
 	<views>50</views>
     <controls>
@@ -13,7 +12,7 @@
         <control type="group">
             <!--window fader-->
             <animation type="conditional" condition="window.next(0) | window.next(1)">
-                <effect type="fade" start="100" end="0" time="300"/>
+                <effect type="fade" start="100" end="0" time="anim-std"/>
             </animation>
             <!--shift page for certain modal dialogs-->
             <include>modalDialogContentShift</include>
@@ -150,7 +149,7 @@
             <!--page scrollbar-->
             <control type="group" id="9400">
                 <visible>Control.IsVisible(60)</visible>
-                <animation effect="fade" start="100" end="0" time="100" condition="!controlgroup(9400).hasfocus">conditional</animation>
+                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(9400).hasfocus">conditional</animation>
                 <control type="scrollbar" id="60">
                     <posx>54r</posx>
                     <posy>row-6-begin</posy>

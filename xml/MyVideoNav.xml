@@ -2,12 +2,11 @@
 <window>
     <defaultcontrol always="true">9999</defaultcontrol>
     <onload condition="!Player.HasAudio">PlayerControl(stop)</onload>
-    <onload>Skin.SetString(recentitems,video)</onload>
-    <onload>Sin.SetString(tvQuickLinkValue,Skin.SetString(tvQuickLinkValue,special://skin/extras/playlists/recentEpisodes.xsp))</onload>
-    <onload>Skin.SetString(movieQuickLinkValue,special://skin/extras/playlists/recentMovies.xsp)</onload>
-	<onload condition="String.Contains(container.folderpath,plugin://)">Container.SetViewMode(54)</onload>
+    <!--quick links keep the last choice; set a default only the first time-->
+    <onload condition="String.IsEmpty(Skin.String(tvQuickLinkValue))">Skin.SetString(tvQuickLinkValue,special://skin/extras/playlists/recentEpisodes.xsp)</onload>
+    <onload condition="String.IsEmpty(Skin.String(movieQuickLinkValue))">Skin.SetString(movieQuickLinkValue,special://skin/extras/playlists/recentMovies.xsp)</onload>
     <include>fadeInOut</include>
-	<views>50,51,52,53,54,55,58,59</views>
+	<views>55,51,52,53,58</views>
     <controls>
         <include>globalBackground</include>
         <!--page container group-->
@@ -30,7 +29,7 @@
             <control type="group" id="8000">
 				<control type="group">
                 	<visible>Control.IsVisible(60)</visible>
-	                <animation effect="fade" start="100" end="0" time="100" condition="!controlgroup(8000).hasfocus">conditional</animation>
+	                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8000).hasfocus">conditional</animation>
 	                <control type="scrollbar" id="60">
 	                    <posx>54r</posx>
 	                    <posy>row-8-begin</posy>
@@ -41,7 +40,7 @@
 				</control>
 				<control type="group">
 	                <visible>Control.IsVisible(61)</visible>
-	                <animation effect="fade" start="100" end="0" time="100" condition="!controlgroup(8000).hasfocus">conditional</animation>
+	                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8000).hasfocus">conditional</animation>
 	                <control type="scrollbar" id="61">
 	                    <posx>54r</posx>
 	                    <posy>row-8-begin</posy>

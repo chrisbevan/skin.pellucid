@@ -10,28 +10,10 @@
             <linespacing>0.8</linespacing>
         </font>
         <font>
-            <name>veryLargeLight</name>
-            <filename>roboto/light.ttf</filename>
-            <size>96</size>
-            <linespacing>0.8</linespacing>
-        </font>
-        <font>
             <name>large</name>
             <filename>roboto/regular.ttf</filename>
             <size>60</size>
             <linespacing>1.0</linespacing>
-        </font>
-        <font>
-            <name>largeBlack</name>
-            <filename>roboto/black.ttf</filename>
-            <size>60</size>
-            <linespacing>0.8</linespacing>
-        </font>
-        <font>
-            <name>largeStrong</name>
-            <filename>roboto/bold.ttf</filename>
-            <size>60</size>
-            <linespacing>0.8</linespacing>
         </font>
         <font>
             <name>largeLight</name>
@@ -40,45 +22,15 @@
             <linespacing>0.9</linespacing>
         </font>
         <font>
-            <name>medium</name>
-            <filename>roboto/regular.ttf</filename>
-            <size>48</size>
-            <linespacing>1.0</linespacing>
-        </font>
-        <font>
             <name>mediumStrong</name>
             <filename>roboto/bold.ttf</filename>
             <size>48</size>
             <linespacing>1</linespacing>
         </font>
         <font>
-            <name>mediumLight</name>
-            <filename>roboto/light.ttf</filename>
-            <size>48</size>
-            <linespacing>0.9</linespacing>
-        </font>
-        <font>
             <name>regular</name>
             <filename>roboto/regular.ttf</filename>
             <size>36</size>
-            <linespacing>0.9</linespacing>
-        </font>
-        <font>
-            <name>regularStrong</name>
-            <filename>roboto/bold.ttf</filename>
-            <size>36</size>
-            <linespacing>0.9</linespacing>
-        </font>
-        <font>
-            <name>regularLight</name>
-            <filename>roboto/light.ttf</filename>
-            <size>36</size>
-            <linespacing>1.0</linespacing>
-        </font>
-        <font>
-            <name>small</name>
-            <filename>roboto/regular.ttf</filename>
-            <size>30</size>
             <linespacing>0.9</linespacing>
         </font>
         <font>
@@ -99,12 +51,6 @@
             <filename>roboto/medium.ttf</filename>
             <size>30</size>
             <linespacing>1.1</linespacing>
-        </font>
-        <font>
-            <name>textboxExtraLeading</name>
-            <filename>roboto/regular.ttf</filename>
-            <size>30</size>
-            <linespacing>1</linespacing>
         </font>
         <font>
             <name>pageTitle</name>
@@ -151,12 +97,6 @@
             <size>52</size>
             <linespacing>0.8</linespacing>
         </font>
-		<font>
-            <name>mediumTitle</name>
-            <filename>roboto_slab/bold.ttf</filename>
-            <size>44</size>
-            <linespacing>0.8</linespacing>
-        </font>
         <font>
             <name>itemTitle</name>
             <filename>roboto/bold.ttf</filename>
@@ -174,12 +114,6 @@
             <filename>roboto/bold.ttf</filename>
             <size>24</size>
             <linespacing>1.0</linespacing>
-        </font>
-        <font>
-            <name>itemSubTitleCondensed</name>
-            <filename>roboto/condensedBold.ttf</filename>
-            <size>26</size>
-            <linespacing>0.8</linespacing>
         </font>
         <font>
             <name>menuTitle</name>
@@ -233,12 +167,6 @@
             <name>symbol</name>
             <filename>symbol.ttf</filename>
             <size>20</size>
-            <style/>
-        </font>
-        <font>
-            <name>symbolSmall</name>
-            <filename>symbol.ttf</filename>
-            <size>14</size>
             <style/>
         </font>
         <font>

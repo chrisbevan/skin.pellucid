@@ -109,8 +109,8 @@
                             <aspectratio>stretch</aspectratio>
                             <texture fallback="colors/white.png" border="0">$INFO[ListItem.Property(Icon)]</texture>
                             <animation type="focus" loop="false" reversible="false">
-                                <effect type="fade" time="500"/>
-                                <effect type="rotatey" end="360" center="33" tween="back" easing="out" time="1000"/>
+                                <effect type="fade" time="anim-fast"/>
+                                
                             </animation>
                         </control>
                         <control type="image">

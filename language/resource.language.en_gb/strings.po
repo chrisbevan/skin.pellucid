@@ -88,24 +88,12 @@ msgctxt "#31048"
 msgid "Create Folder"
 msgstr ""
 
-msgctxt "#31051"
-msgid "Disc Menu"
-msgstr ""
-
 msgctxt "#31054"
 msgid "by"
 msgstr ""
 
-msgctxt "#31056"
-msgid "Photo Library"
-msgstr ""
-
 msgctxt "#31057"
 msgid "Create Music Playlist"
-msgstr ""
-
-msgctxt "#31060"
-msgid "PVR"
 msgstr ""
 
 msgctxt "#31061"
@@ -138,10 +126,6 @@ msgstr ""
 
 msgctxt "#31073"
 msgid "Channel Guide"
-msgstr ""
-
-msgctxt "#31076"
-msgid "Change Title"
 msgstr ""
 
 msgctxt "#31078"
@@ -204,10 +188,6 @@ msgctxt "#31103"
 msgid "Control how Kodi is used"
 msgstr ""
 
-msgctxt "#31104"
-msgid "Disable this addon"
-msgstr ""
-
 msgctxt "#31105"
 msgid "Manage your Kodi system"
 msgstr ""
@@ -218,14 +198,6 @@ msgstr ""
 
 msgctxt "#31108"
 msgid "About this Kodi Installation"
-msgstr ""
-
-msgctxt "#31109"
-msgid "Asc"
-msgstr ""
-
-msgctxt "#31110"
-msgid "Desc"
 msgstr ""
 
 msgctxt "#31111"
@@ -248,16 +220,8 @@ msgctxt "#31116"
 msgid "Set home background directory"
 msgstr ""
 
-msgctxt "#31117"
-msgid "Launch addon"
-msgstr ""
-
 msgctxt "#31118"
 msgid "PVR not active"
-msgstr ""
-
-msgctxt "#31121"
-msgid "My Kodi"
 msgstr ""
 
 msgctxt "#31122"
@@ -304,10 +268,6 @@ msgctxt "#31149"
 msgid "Released"
 msgstr ""
 
-msgctxt "#31152"
-msgid "Press OK to cancel"
-msgstr ""
-
 msgctxt "#31153"
 msgid "Playlist saved"
 msgstr ""
@@ -318,30 +278,6 @@ msgstr ""
 
 msgctxt "#31165"
 msgid "TV Recordings"
-msgstr ""
-
-msgctxt "#31169"
-msgid "Rate"
-msgstr ""
-
-msgctxt "#31170"
-msgid "Menus"
-msgstr ""
-
-msgctxt "#31171"
-msgid "Edit home menu"
-msgstr ""
-
-msgctxt "#31172"
-msgid "Edit video section menu"
-msgstr ""
-
-msgctxt "#31173"
-msgid "Edit music section menu"
-msgstr ""
-
-msgctxt "#31174"
-msgid "Edit picture section menu"
 msgstr ""
 
 msgctxt "#31176"
@@ -380,10 +316,6 @@ msgctxt "#31190"
 msgid "All Episodes"
 msgstr ""
 
-msgctxt "#31195"
-msgid "Hide Watched"
-msgstr ""
-
 msgctxt "#31199"
 msgid "Artists in"
 msgstr ""
@@ -394,10 +326,6 @@ msgstr ""
 
 msgctxt "#31205"
 msgid "No further details available."
-msgstr ""
-
-msgctxt "#31206"
-msgid "Kodi System Information"
 msgstr ""
 
 msgctxt "#31209"
@@ -412,10 +340,6 @@ msgctxt "#31212"
 msgid "From"
 msgstr ""
 
-msgctxt "#31213"
-msgid "Showing unwatched titles only"
-msgstr ""
-
 msgctxt "#31215"
 msgid "TV Channels"
 msgstr ""
@@ -424,20 +348,8 @@ msgctxt "#31216"
 msgid "TV Shows"
 msgstr ""
 
-msgctxt "#31218"
-msgid "Enable this addon"
-msgstr ""
-
 msgctxt "#31220"
 msgid "Disable extended fanart"
-msgstr ""
-
-msgctxt "#31221"
-msgid "Play Disc"
-msgstr ""
-
-msgctxt "#31222"
-msgid "Change Channel Group"
 msgstr ""
 
 msgctxt "#31223"
@@ -456,14 +368,6 @@ msgctxt "#31226"
 msgid "LibreElec Settings"
 msgstr ""
 
-msgctxt "#31228"
-msgid "Edit Menu"
-msgstr ""
-
-msgctxt "#31229"
-msgid "Play Music"
-msgstr ""
-
 msgctxt "#31230"
 msgid "Game Settings"
 msgstr ""
@@ -476,20 +380,8 @@ msgctxt "#31232"
 msgid "Games"
 msgstr ""
 
-msgctxt "#31233"
-msgid "Edit game section menu"
-msgstr ""
-
-msgctxt "#31234"
-msgid "Game Addons"
-msgstr ""
-
 msgctxt "#31236"
 msgid "Radio / TV"
-msgstr ""
-
-msgctxt "#31237"
-msgid "Results for"
 msgstr ""
 
 msgctxt "#31238"
@@ -508,20 +400,12 @@ msgctxt "#31245"
 msgid "Finishes"
 msgstr ""
 
-msgctxt "#31248"
-msgid "Queue"
-msgstr ""
-
 msgctxt "#31249"
 msgid "Live TV"
 msgstr ""
 
 msgctxt "#31250"
 msgid "Radio"
-msgstr ""
-
-msgctxt "#31251"
-msgid "Eject Disc"
 msgstr ""
 
 msgctxt "#31252"
@@ -532,14 +416,82 @@ msgctxt "#31253"
 msgid "Unknown"
 msgstr ""
 
-msgctxt "#31254"
-msgid "Go to Artist"
-msgstr ""
-
-msgctxt "#31255"
-msgid "Go to Album"
-msgstr ""
-
 msgctxt "#31256"
 msgid "Unwatched Episodes"
+msgstr ""
+
+msgctxt "#31260"
+msgid "Recently Played"
+msgstr ""
+
+msgctxt "#31261"
+msgid "Recently Added"
+msgstr ""
+
+msgctxt "#31262"
+msgid "Favourites"
+msgstr ""
+
+msgctxt "#31263"
+msgid "All Games"
+msgstr ""
+
+msgctxt "#31264"
+msgid "Title"
+msgstr ""
+
+msgctxt "#31265"
+msgid "Last Played"
+msgstr ""
+
+msgctxt "#31266"
+msgid "Date Added"
+msgstr ""
+
+msgctxt "#31267"
+msgid "ES-DE"
+msgstr ""
+
+msgctxt "#31268"
+msgid "Steam"
+msgstr ""
+
+msgctxt "#31269"
+msgid "Nothing here yet"
+msgstr ""
+
+msgctxt "#31270"
+msgid "game(s)"
+msgstr ""
+
+msgctxt "#31271"
+msgid "Unwatched only"
+msgstr ""
+
+msgctxt "#31272"
+msgid "Off"
+msgstr ""
+
+msgctxt "#31273"
+msgid "Unwatched Movies"
+msgstr ""
+
+msgctxt "#31274"
+msgid "Unwatched TV Shows"
+msgstr ""
+
+msgctxt "#31275"
+msgid "Del"
+msgstr ""
+
+msgctxt "#31276"
+msgid "Set home background directory (videos)"
+msgstr ""
+
+msgctxt "#31277"
+msgid "Reset home background directory (videos)"
+msgstr ""
+
+msgctxt "#31278"
+msgid "Quick find"
 msgstr ""

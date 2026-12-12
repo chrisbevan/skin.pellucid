@@ -7,7 +7,7 @@
         <include condition="!Player.HasVideo">globalBackground</include>
         <control type="group">
             <animation type="conditional" condition="Window.IsVisible(sliderdialog) | window.isvisible(selectdialog) | window.isactive(subtitlesearch)" reversible="false">
-                <effect type="fade" start="100" end="0" time="200"/>
+                <effect type="fade" start="100" end="0" time="anim-std"/>
             </animation>
             <posx>col-7-begin</posx>
             <posy>row-4-begin</posy>
@@ -60,7 +60,7 @@
                 <ondown>5</ondown>
                 <control type="button" id="4501">
                     <animation type="Conditional" condition="!window.isactive(osdsubtitlesettings) + !control.hasfocus(4501)">
-    					<effect type="fade" start="100" end="33" time="200"/>
+    					<effect type="fade" start="100" end="33" time="anim-std"/>
     	            </animation>
                     <label>Subtitles</label>
                     <width>4-col</width>
@@ -73,7 +73,7 @@
                 </control> 
                 <control type="button" id="4502">
                     <animation type="Conditional" condition="!window.isactive(osdaudiosettings) + !control.hasfocus(4502)">
-    					<effect type="fade" start="100" end="33" time="200"/>
+    					<effect type="fade" start="100" end="33" time="anim-std"/>
     	            </animation>
                     <label>Audio</label>
                     <width>4-col</width>
@@ -86,7 +86,7 @@
                 </control> 
                 <control type="button" id="4503">
                     <animation type="Conditional" condition="!window.isactive(osdvideosettings) + !control.hasfocus(4503)">
-    					<effect type="fade" start="100" end="33" time="200"/>
+    					<effect type="fade" start="100" end="33" time="anim-std"/>
     	            </animation>
                     <label>Video</label>
                     <width>4-col</width>

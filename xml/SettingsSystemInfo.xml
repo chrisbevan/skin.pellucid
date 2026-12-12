@@ -24,7 +24,7 @@
 	            <width>12-col</width>
 				<height>2-row</height>
 	            <font>menuTitle2</font>
-	            <label>System Information</label>
+	            <label>$LOCALIZE[10007]</label>
 	            <textcolor>textActive</textcolor>
 	        </control>
 			<!--time-->

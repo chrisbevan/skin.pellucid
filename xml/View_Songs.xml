@@ -52,7 +52,7 @@
 				<effect type="fade" start="100" end="0" time="0"/>
 			</animation>
 			<animation type="conditional" condition="control.isvisible(53)">
-				<effect type="fade" start="0" end="100" time="500" delay="250"/>
+				<effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay"/>
 			</animation>
 			<visible>$EXP[isMusicSong]</visible>
 			<posx>col-10-begin</posx>
@@ -261,7 +261,7 @@
 					<label>$INFO[ListItem.TrackNumber]</label>
 				</control>
 				<control type="image">
-					<animation type="condition" condition="player.playing">
+					<animation type="conditional" condition="player.playing">
 						<effect type="fade" start="100" end="33" time="0"/>
 					</animation>
 					<posx>1-col</posx>
@@ -274,7 +274,7 @@
 					<colordiffuse>highlight</colordiffuse>
 				</control>
 				<control type="image">
-					<animation type="condition" condition="player.playing">
+					<animation type="conditional" condition="player.playing">
 						<effect type="fade" start="100" end="33" time="0"/>
 					</animation>
 					<posx>13-col</posx>

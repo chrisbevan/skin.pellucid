@@ -108,8 +108,7 @@
                     <width>14-col</width>
                     <align>left</align>
                     <textoffsetx>24</textoffsetx>
-                    <label>Set home background directory (images)</label>
-                    <label2>$INFO[Skin.String(homeBackground)]</label2>
+                    <label>31116</label>
                     <onclick>Skin.SetPath(homeBackground)</onclick>
                     <textwidth>8-col</textwidth>
                     <texturefocus colordiffuse="ffffffff">colors/white.png</texturefocus>
@@ -122,7 +121,7 @@
                     <width>14-col</width>
                     <align>left</align>
                     <textoffsetx>24</textoffsetx>
-                    <label>Reset home background directory (images)</label>
+                    <label>31122</label>
                     <onclick>Skin.Reset(homeBackground)</onclick>
                     <textwidth>8-col</textwidth>
                     <texturefocus colordiffuse="ffffffff">colors/white.png</texturefocus>
@@ -135,8 +134,7 @@
                     <width>14-col</width>
                     <align>left</align>
                     <textoffsetx>24</textoffsetx>
-                    <label>Set home background directory (videos)</label>
-                    <label2>$INFO[Skin.String(homeBackgroundVideo)]</label2>
+                    <label>31276</label>
                     <onclick>Skin.SetPath(homeBackgroundVideos)</onclick>
                     <textwidth>8-col</textwidth>
                     <texturefocus colordiffuse="ffffffff">colors/white.png</texturefocus>
@@ -149,7 +147,7 @@
                     <width>14-col</width>
                     <align>left</align>
                     <textoffsetx>24</textoffsetx>
-                    <label>Reset home background directory (videos)</label>
+                    <label>31277</label>
                     <onclick>Skin.Reset(homeBackgroundVideos)</onclick>
                     <textwidth>8-col</textwidth>
                     <texturefocus colordiffuse="ffffffff">colors/white.png</texturefocus>
@@ -180,7 +178,7 @@
                 </control>
                 <control type="radiobutton" id="8">
                     <visible>Container(8000).Hasfocus(3)</visible>
-                    <description>Disable Debug Info</description>
+                    <description>Enable Debug Info</description>
                     <width>14-col</width>
                     <label>31035</label>
                     <texturefocus colordiffuse="ffffffff">colors/white.png</texturefocus>
@@ -256,6 +254,17 @@
                     <texturenofocus></texturenofocus>
                     <onclick>Skin.ToggleSetting(disableRecentAlbums)</onclick>
                     <selected>Skin.HasSetting(disableRecentAlbums)</selected>
+                    <font>buttonTitle</font>
+                </control>
+                <control type="radiobutton" id="21">
+                    <visible>Container(8000).Hasfocus(1)</visible>
+                    <description>Stop video when returning to a menu</description>
+                    <width>14-col</width>
+                    <label>31138</label>
+                    <texturefocus colordiffuse="ffffffff">colors/white.png</texturefocus>
+                    <texturenofocus></texturenofocus>
+                    <onclick>Skin.ToggleSetting(stopVideoOnMenu)</onclick>
+                    <selected>Skin.HasSetting(stopVideoOnMenu)</selected>
                     <font>buttonTitle</font>
                 </control>
             </control>

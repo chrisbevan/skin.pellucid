@@ -58,7 +58,7 @@
                 <onright>50</onright>
                 <ondown>8000</ondown>
                 <orientation>horizontal</orientation>
-                <scrolltime tween="cubic" easing="out">600</scrolltime>
+                <scrolltime tween="cubic" easing="out">300</scrolltime>
                 <itemlayout width="444" height="336">
                     <control type="image">
                         <posx>0</posx>
@@ -157,7 +157,7 @@
                 <control type="button" id="10">
                     <description>Addon Dependencies</description>
                     <width>6-col</width>
-                    <label>Addon Dependencies</label>
+                    <label>$LOCALIZE[39024]</label>
                 </control>
                 <control type="button" id="12">
                     <description>Launch addon</description>

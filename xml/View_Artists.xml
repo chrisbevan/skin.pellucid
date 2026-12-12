@@ -45,7 +45,7 @@
                         <width>4-col</width>
                         <align>center</align>
                         <textoffsetx>0</textoffsetx>
-                        <label>Genres</label>
+                        <label>$LOCALIZE[135]</label>
                         <onclick>Container.Update(musicdb://genres/)</onclick>
                         <onclick>control.setfocus(55)</onclick>
                     </control>
@@ -93,7 +93,7 @@
 	            <ondown>51</ondown>
 	            <onup>9202</onup>
                 <onback>9202</onback>
-	            <scrolltime tween="sine">250</scrolltime>
+	            <scrolltime tween="cubic" easing="out">300</scrolltime>
 	            <pagecontrol>60</pagecontrol>
 	            <itemlayout width="444" height="260">
 	                <control type="image">
@@ -144,7 +144,7 @@
     	                    <height>230</height>
 	                        <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
 	                        <texture diffuse="masks/artistThumb.png">$INFO[Listitem.art(thumb)]</texture>
-                            <bordertexture infill="false" diffuse="masks/albumThumb_2.png">colors/white.png</bordertexture>
+                            <bordertexture infill="false" diffuse="masks/artistThumb.png">colors/white.png</bordertexture>
 	                        <bordersize>6</bordersize>
 	                    </control>
 	                    <control type="textbox">

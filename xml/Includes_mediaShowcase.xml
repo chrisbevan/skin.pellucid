@@ -20,40 +20,40 @@
             <width>13000</width>
             <height>fullscreenHeight</height>
             <itemgap>0</itemgap>
-            <scrolltime tween="sine" easing="out">500</scrolltime>
+            <scrolltime tween="cubic" easing="out">300</scrolltime>
             <orientation>horizontal</orientation>
             <usecontrolcoords>true</usecontrolcoords>
             <animation type="windowopen">
-                <effect type="fade" start="0" end="100" delay="250" time="1000"/>
+                <effect type="fade" start="0" end="100" delay="anim-delay" time="anim-std"/>
             </animation>
             <!--movement-->
-            <animation effect="slide" time="200" end="0,0" condition="Control.HasFocus(999981)">condition</animation>
-            <animation effect="slide" time="200" end="-1354,0" condition="Control.HasFocus(999982) + !String.IsEmpty(listitem.tagline)">condition</animation><!--fanart1 has tagline-->
-            <animation effect="slide" time="200" end="-500,0" condition="Control.HasFocus(999982) + String.IsEmpty(listitem.tagline)">condition</animation><!--fanart 1 no tagline-->
-            <animation effect="slide" time="200" end="-2896,0" condition="Control.HasFocus(999983) + !String.IsEmpty(listitem.tagline)">condition</animation><!--cast has tagline-->
-            <animation effect="slide" time="200" end="-2042,0" condition="Control.HasFocus(999983) + String.IsEmpty(listitem.tagline)">condition</animation><!--cast no tagline-->
-            <animation effect="slide" time="200" end="-4458,0" condition="Control.HasFocus(999984) + !String.IsEmpty(listitem.tagline)">condition</animation><!--fanart2 has tagline-->
-            <animation effect="slide" time="200" end="-3604,0" condition="Control.HasFocus(999984) + String.IsEmpty(listitem.tagline)">condition</animation><!--fanart2 no tagline-->
-            <animation effect="slide" time="200" end="-5650,0" condition="Control.HasFocus(999985) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))">condition</animation><!--discart has tagline-->
-            <animation effect="slide" time="200" end="-4796,0" condition="Control.HasFocus(999985) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))">condition</animation><!--discart no tagline-->
-            <animation effect="slide" time="200" end="-5946,0" condition="Control.HasFocus(999985) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))">condition</animation><!--no discart has tagline-->
-            <animation effect="slide" time="200" end="-5092,0" condition="Control.HasFocus(999985) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))">condition</animation><!--no discart has tagline-->
-            <animation effect="slide" time="200" end="-6844,0" condition="Control.HasFocus(999986) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))">condition</animation><!--has tagline + has discart-->
-            <animation effect="slide" time="200" end="-6844,0" condition="Control.HasFocus(999986) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))">condition</animation><!--NO TAGLINE + HAS DISCART-->
-            <animation effect="slide" time="200" end="-7428,0" condition="Control.HasFocus(999986) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))">condition</animation><!--no discart has tagline-->
-            <animation effect="slide" time="200" end="-6578,0" condition="Control.HasFocus(999986) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))">condition</animation><!--no discart no tagline-->
-            <animation effect="slide" time="200" end="-8328,0" condition="Control.HasFocus(999987) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))">condition</animation><!--has tagline + has discart-->
-            <animation effect="slide" time="200" end="-8328,0" condition="Control.HasFocus(999987) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))">condition</animation><!--NO TAGLINE + HAS DISCART-->
-            <animation effect="slide" time="200" end="-8912,0" condition="Control.HasFocus(999987) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))">condition</animation><!--no discart has tagline-->
-            <animation effect="slide" time="200" end="-8062,0" condition="Control.HasFocus(999987) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))">condition</animation><!--no discart no tagline-->
-            <animation effect="slide" time="200" end="-9812,0" condition="Control.HasFocus(999988) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))">condition</animation><!--has tagline + has discart-->
-            <animation effect="slide" time="200" end="-9812,0" condition="Control.HasFocus(999988) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))">condition</animation><!--NO TAGLINE + HAS DISCART-->
-            <animation effect="slide" time="200" end="-10396,0" condition="Control.HasFocus(999988) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))">condition</animation><!--no discart has tagline-->
-            <animation effect="slide" time="200" end="-9546,0" condition="Control.HasFocus(999988) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))">condition</animation><!--no discart no tagline-->
-            <animation effect="slide" time="200" end="-11296,0" condition="Control.HasFocus(999989) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))">condition</animation><!--has tagline + has discart-->
-            <animation effect="slide" time="200" end="-11296,0" condition="Control.HasFocus(999989) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))">condition</animation><!--NO TAGLINE + HAS DISCART-->
-            <animation effect="slide" time="200" end="-11880,0" condition="Control.HasFocus(999989) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))">condition</animation><!--no discart has tagline-->
-            <animation effect="slide" time="200" end="-11562,0" condition="Control.HasFocus(999989) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))">condition</animation><!--no discart no tagline-->
+            <animation effect="slide" time="anim-std" end="0,0" condition="Control.HasFocus(999981)" tween="cubic" easing="out">conditional</animation>
+            <animation effect="slide" time="anim-std" end="-1354,0" condition="Control.HasFocus(999982) + !String.IsEmpty(listitem.tagline)" tween="cubic" easing="out">conditional</animation><!--fanart1 has tagline-->
+            <animation effect="slide" time="anim-std" end="-500,0" condition="Control.HasFocus(999982) + String.IsEmpty(listitem.tagline)" tween="cubic" easing="out">conditional</animation><!--fanart 1 no tagline-->
+            <animation effect="slide" time="anim-std" end="-2896,0" condition="Control.HasFocus(999983) + !String.IsEmpty(listitem.tagline)" tween="cubic" easing="out">conditional</animation><!--cast has tagline-->
+            <animation effect="slide" time="anim-std" end="-2042,0" condition="Control.HasFocus(999983) + String.IsEmpty(listitem.tagline)" tween="cubic" easing="out">conditional</animation><!--cast no tagline-->
+            <animation effect="slide" time="anim-std" end="-4458,0" condition="Control.HasFocus(999984) + !String.IsEmpty(listitem.tagline)" tween="cubic" easing="out">conditional</animation><!--fanart2 has tagline-->
+            <animation effect="slide" time="anim-std" end="-3604,0" condition="Control.HasFocus(999984) + String.IsEmpty(listitem.tagline)" tween="cubic" easing="out">conditional</animation><!--fanart2 no tagline-->
+            <animation effect="slide" time="anim-std" end="-5650,0" condition="Control.HasFocus(999985) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--discart has tagline-->
+            <animation effect="slide" time="anim-std" end="-4796,0" condition="Control.HasFocus(999985) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--discart no tagline-->
+            <animation effect="slide" time="anim-std" end="-5946,0" condition="Control.HasFocus(999985) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--no discart has tagline-->
+            <animation effect="slide" time="anim-std" end="-5092,0" condition="Control.HasFocus(999985) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--no discart has tagline-->
+            <animation effect="slide" time="anim-std" end="-6844,0" condition="Control.HasFocus(999986) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--has tagline + has discart-->
+            <animation effect="slide" time="anim-std" end="-6844,0" condition="Control.HasFocus(999986) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--NO TAGLINE + HAS DISCART-->
+            <animation effect="slide" time="anim-std" end="-7428,0" condition="Control.HasFocus(999986) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--no discart has tagline-->
+            <animation effect="slide" time="anim-std" end="-6578,0" condition="Control.HasFocus(999986) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--no discart no tagline-->
+            <animation effect="slide" time="anim-std" end="-8328,0" condition="Control.HasFocus(999987) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--has tagline + has discart-->
+            <animation effect="slide" time="anim-std" end="-8328,0" condition="Control.HasFocus(999987) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--NO TAGLINE + HAS DISCART-->
+            <animation effect="slide" time="anim-std" end="-8912,0" condition="Control.HasFocus(999987) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--no discart has tagline-->
+            <animation effect="slide" time="anim-std" end="-8062,0" condition="Control.HasFocus(999987) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--no discart no tagline-->
+            <animation effect="slide" time="anim-std" end="-9812,0" condition="Control.HasFocus(999988) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--has tagline + has discart-->
+            <animation effect="slide" time="anim-std" end="-9812,0" condition="Control.HasFocus(999988) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--NO TAGLINE + HAS DISCART-->
+            <animation effect="slide" time="anim-std" end="-10396,0" condition="Control.HasFocus(999988) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--no discart has tagline-->
+            <animation effect="slide" time="anim-std" end="-9546,0" condition="Control.HasFocus(999988) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--no discart no tagline-->
+            <animation effect="slide" time="anim-std" end="-11296,0" condition="Control.HasFocus(999989) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--has tagline + has discart-->
+            <animation effect="slide" time="anim-std" end="-11296,0" condition="Control.HasFocus(999989) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--NO TAGLINE + HAS DISCART-->
+            <animation effect="slide" time="anim-std" end="-11880,0" condition="Control.HasFocus(999989) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--no discart has tagline-->
+            <animation effect="slide" time="anim-std" end="-11562,0" condition="Control.HasFocus(999989) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="cubic" easing="out">conditional</animation><!--no discart no tagline-->
 
             <control type="label">
                 <visible>!String.IsEmpty(listitem.tagline)</visible>
@@ -68,7 +68,6 @@
                 <wrapmultiline>true</wrapmultiline>
             </control>
             <control type="image">
-                <posx>2-col</posx>
                 <visible>!String.IsEmpty(ListItem.art(poster))</visible>
                 <posx>0</posx>
                 <width>504</width>

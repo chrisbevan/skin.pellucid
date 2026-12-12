@@ -1,17 +1,20 @@
 Pellucid
 ===================
 
-Pellucid is a skin for Kodi Media Centre (V19 as at 19/03/21).
+Pellucid is a skin for Kodi 20 (Nexus). Built for the living room: clean, quick and easy to use with a remote.
 
-Built for the living room, Pellucid is a clean and carefully designed Kodi experience designed for maximum usability and minimum fuss.
+#### Features
 
-#### Additional features
-
+- Movies, TV shows and music hubs with quick links (recently added, in progress, favourites)
+- Games hub for Steam and ES-DE games, fed by `plugin.program.mygames`
+- Quick Find: letter-by-letter search with the remote (`script.quickfind`)
 - Full PVR / Live TV support
 
-Discussion thread: http://forum.kodi.tv/forumdisplay.php?fid=267
+#### Requirements
+
+- Kodi 20 (Nexus), `xbmc.gui` 5.16.0
+- Optional: `plugin.program.mygames` (games hub), `script.quickfind` (search buttons), `script.randomvideo` (video backgrounds on Home)
 
 Additional homescreen wallpapers provided by Dadebue (https://www.instagram.com/dadebue/)
 
 Created by theDeadManInYossariansTent.
-

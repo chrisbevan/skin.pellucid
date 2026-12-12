@@ -8,12 +8,12 @@
             <include condition="window.isactive(Notification)">progressPosition2</include>
             <!--animations-->
             <animation type="Windowclose">
-                <effect type="fade" start="100" end="0" time="400" tween="sine"/>
+                <effect type="fade" start="100" end="0" time="anim-close" tween="sine"/>
             </animation>
             <control type="group">
                 <!--animations-->
                 <animation type="Windowopen">
-                    <effect type="slide" start="1000,0" end="0,0" time="400" tween="sine"/>
+                    <effect type="slide" start="1000,0" end="0,0" time="anim-std" tween="cubic" easing="out"/>
                 </animation>
                 <control type="image">
                     <posx>0</posx>
@@ -39,7 +39,7 @@
                 <shadowcolor></shadowcolor>
                 <!--animations-->
                 <animation type="Windowopen">
-                    <effect type="fade" start="0" end="100" delay="400" time="400" tween="sine"/>
+                    <effect type="fade" start="0" end="100" delay="anim-delay" time="anim-std" tween="sine"/>
                 </animation>
             </control>
             <control type="label" id="12">
@@ -56,7 +56,7 @@
                 <scrollspeed>100</scrollspeed>
                 <!--animations-->
                 <animation type="Windowopen">
-                    <effect type="fade" start="0" end="100" delay="600" time="400" tween="sine"/>
+                    <effect type="fade" start="0" end="100" delay="anim-delay" time="anim-std" tween="sine"/>
                 </animation>
             </control>
             <control type="slider" id="11">

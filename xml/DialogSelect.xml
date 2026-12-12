@@ -53,7 +53,7 @@
 				<!--page scrollbar-->
 	            <control type="group" id="8001">
 	                <visible>Control.IsVisible(60)</visible>
-	                <animation effect="fade" start="100" end="0" time="100" condition="!controlgroup(8001).hasfocus">conditional</animation>
+	                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8001).hasfocus">conditional</animation>
 	                <control type="scrollbar" id="60">
 	                    <posx>-36</posx>
 	                    <posy>5-row</posy>

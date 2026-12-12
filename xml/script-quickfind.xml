@@ -1,234 +1,285 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+Quick Find (script.quickfind). Pick letters on the left; results on the right narrow as you go.
+Controls: 1 delete, 100 next letters, 200 results.
+Window properties from the script: media (movies|tvshows|albums|games), query, results.
+-->
 <window>
     <defaultcontrol always="true">100</defaultcontrol>
     <include>fadeInOut</include>
-	<controls>
-        
+    <controls>
+        <include>globalBackground</include>
+        <!--fanart of the focused result-->
         <control type="image">
             <include>dimensionsFullscreen</include>
-            <texture fallback="colors/black.png">$INFO[container(200).listitem.art(fanart)]</texture>
+            <texture fallback="colors/black.png">$INFO[Container(200).ListItem.Art(fanart)]</texture>
             <colordiffuse>FF555555</colordiffuse>
             <aspectratio>scale</aspectratio>
-			<fadetime>250</fadetime>
+            <fadetime>anim-std</fadetime>
         </control>
         <control type="image">
             <include>dimensionsFullscreen</include>
             <texture>vignette.png</texture>
-            <colordiffuse></colordiffuse>
             <aspectratio>stretch</aspectratio>
         </control>
-        
-        <!--page header-->
-		<control type="group">
-			<posx>col-1-begin</posx>
-            <posy>row-1-begin</posy>
-			<!--title-->
-			<control type="label" id="4">
-	            <posx>0</posx>
-	            <posy>0</posy>
-	            <width>18-col</width>
-	            <font>sectionTitle</font>
-	            <textcolor>textActive</textcolor>
-	        </control>
-	        <!--subtitle-->
-	        <control type="label" id="3">
-	            <posx>0</posx>
-	            <posy>26</posy>
-	            <width>12-col</width>
-				<height>2-row</height>
-	            <font>menuTitle2</font>
-	            <textcolor>textActive</textcolor>
-	        </control>
-			<!--time-->
-			<control type="label">
-	            <posx>24-col</posx>
-	            <posy>0</posy>
-	            <width>12-col</width>
-	            <align>right</align>
-	            <font>sectionTitle</font>
-	            <label>[B]$INFO[System.Time][/B]</label>
-	            <textcolor>textActive</textcolor>
-	        </control>
-			<!--date-->
-	        <control type="label">
-	            <posx>24-col</posx>
-	            <posy>26</posy>
-	            <width>12-col</width>
-				<height>2-row</height>
-				<align>right</align>
-	            <font>menuTitle2</font>
-	            <label>$INFO[System.Date(DDD)], $INFO[system.Date(mmm d)]</label>
-	            <textcolor>textActive</textcolor>
-	        </control>
-		</control>
-    
-        <!--search input-->
+
         <control type="group">
-            <posx>col-1-begin</posx>
-            <posy>row-8-begin</posy>s
-            
-            <control type="button" id="1">
-                <posx>-6</posx>
-                <posy>6-row</posy>
-                <width>1-col</width>
-                <height>1-col</height>
-                <onup>100</onup>
-                <ondown>100</ondown>
-                <onright>100</onright>
-                <texturenofocus></texturenofocus>
-                <texturefocus colordiffuse="highlight">masks/square.png</texturefocus>
-                <textoffsetx>0</textoffsetx>
-                <focusedcolor>textActive</focusedcolor>
-                <textcolor>textActive</textcolor>
-                <font>symbol</font>
-                <align>center</align>
-                <label>DEL</label>
-                <onright>100</onright>
+            <include>contentOpen</include>
+            <!--header-->
+            <control type="group">
+                <posx>col-1-begin</posx>
+                <posy>row-1-begin</posy>
+                <control type="label">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>18-col</width>
+                    <font>sectionTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <label>$LOCALIZE[31278] [LOWERCASE][COLOR highlight]$VAR[quickFindMedia][/COLOR][/LOWERCASE]</label>
+                </control>
+                <control type="label">
+                    <posx>0</posx>
+                    <posy>26</posy>
+                    <width>12-col</width>
+                    <height>2-row</height>
+                    <font>menuTitle2</font>
+                    <textcolor>textActive</textcolor>
+                    <label>$INFO[Window.Property(results),, $LOCALIZE[31014]]</label>
+                </control>
+                <control type="label">
+                    <posx>24-col</posx>
+                    <posy>0</posy>
+                    <width>12-col</width>
+                    <align>right</align>
+                    <font>sectionTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <label>[B]$INFO[System.Time][/B]</label>
+                </control>
             </control>
-            
-            <control type="wraplist" id="100">
-                <posx>1-col</posx>
-                <posy>0</posy>
-                <width>1-col</width>
-                <height>14-row</height>
-                <focusposition>3</focusposition>
-                <onleft>1</onleft>
-                <onright>200</onright>
-                <itemlayout width="1-col" height="2-row">      
-                    <control type="label">
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>1-col</width>
-                        <height>2-row</height>
-                        <align>center</align>
-                        <aligny>center</aligny>
-                        <font>itemTitle</font>
-                        <textcolor>textActive</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
-                </itemlayout>
-                <focusedlayout width="1-col" height="2-row">
-    				<control type="image">
-    					<posx>0</posx>
-    					<posy>0</posy>
-    					<width>1-col</width>
-    					<height>1-col</height>
-    					<aspectratio>stretch</aspectratio>
-    					<texture diffuse="masks/square.png">colors/white.png</texture>
-    					<colordiffuse>highlight</colordiffuse>
-    				</control>
-                    <control type="label">
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>1-col</width>
-                        <height>2-row</height>
-                        <align>center</align>
-                        <aligny>center</aligny>
-                        <font>itemTitle</font>
-                        <textcolor>textActive</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
-                </focusedlayout>
-            </control>
-        </control>
-        
-        <!--search output-->
-        <control type="group">
-            <posx>col-4-begin</posx>
-            <posy>row-3-begin</posy>
-            
-            <control type="panel" id="200">
-                <posx>0</posx>
-                <posy>2-row</posy>
+
+            <!--search text-->
+            <control type="label">
+                <posx>col-4-begin</posx>
+                <posy>row-4-begin</posy>
                 <width>12-col</width>
-                <height>19-row</height>
+                <height>2-row</height>
+                <aligny>center</aligny>
+                <font>largeTitle2</font>
+                <textcolor>textActive</textcolor>
+                <label>$INFO[Window.Property(query)][COLOR highlight]_[/COLOR]</label>
+            </control>
+
+            <!--letters-->
+            <control type="group">
+                <posx>col-1-begin</posx>
+                <posy>row-4-begin</posy>
+                <control type="button" id="1">
+                    <description>Delete last letter</description>
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>2-col</width>
+                    <height>2-row</height>
+                    <align>center</align>
+                    <textoffsetx>0</textoffsetx>
+                    <font>smallMedium</font>
+                    <label>31275</label>
+                    <texturenofocus colordiffuse="77000000" border="24">UIControls/button.png</texturenofocus>
+                    <texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
+                    <focusedcolor>textActive</focusedcolor>
+                    <ondown>100</ondown>
+                    <onright>200</onright>
+                    <enable>!String.IsEmpty(Window.Property(query))</enable>
+                </control>
+                <control type="wraplist" id="100">
+                    <posx>0</posx>
+                    <posy>3-row</posy>
+                    <width>2-col</width>
+                    <height>20-row</height>
+                    <focusposition>4</focusposition>
+                    <movement>2</movement>
+                    <scrolltime tween="cubic" easing="out">300</scrolltime>
+                    <onup>100</onup>
+                    <ondown>100</ondown>
+                    <onleft>1</onleft>
+                    <onright>200</onright>
+                    <itemlayout width="2-col" height="2-row">
+                        <control type="label">
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>2-col</width>
+                            <height>2-row</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>menuTitle</font>
+                            <textcolor>textDisabled</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="2-col" height="2-row">
+                        <control type="image">
+                            <visible>Control.HasFocus(100)</visible>
+                            <posx>36</posx>
+                            <posy>0</posy>
+                            <width>1-col</width>
+                            <height>1-col</height>
+                            <aspectratio>stretch</aspectratio>
+                            <texture diffuse="masks/circle.png">colors/white.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
+                        </control>
+                        <control type="label">
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>2-col</width>
+                            <height>2-row</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>menuTitle</font>
+                            <textcolor>textActive</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                    </focusedlayout>
+                </control>
+            </control>
+
+            <!--results-->
+            <control type="label">
+                <visible>String.IsEqual(Window.Property(results),0)</visible>
+                <posx>col-4-begin</posx>
+                <posy>row-7-begin</posy>
+                <width>12-col</width>
+                <height>2-row</height>
+                <font>menuTitle</font>
+                <textcolor>textDisabled</textcolor>
+                <label>31096</label>
+            </control>
+            <control type="list" id="200">
+                <posx>col-4-begin</posx>
+                <posy>row-7-begin</posy>
+                <width>12-col</width>
+                <height>18-row</height>
                 <onleft>100</onleft>
+                <onup>200</onup>
+                <ondown>200</ondown>
+                <scrolltime tween="cubic" easing="out">300</scrolltime>
                 <itemlayout width="12-col" height="2-row">
-                    <control type="label">
-                        <posx>96</posx>
+                    <control type="image">
+                        <posx>0</posx>
                         <posy>0</posy>
-                        <width>7-col-gutter</width>
+                        <width>12-col</width>
+                        <height>69</height>
+                        <aspectratio>stretch</aspectratio>
+                        <texture>masks/tvChannel.png</texture>
+                        <colordiffuse>d0000000</colordiffuse>
+                    </control>
+                    <control type="label">
+                        <posx>24</posx>
+                        <posy>0</posy>
+                        <width>8-col</width>
                         <height>2-row</height>
                         <aligny>center</aligny>
                         <font>itemTitle</font>
                         <textcolor>textActive</textcolor>
-                        <shadowcolor></shadowcolor>
                         <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <posx>12-col-gutter</posx>
+                        <posy>0</posy>
+                        <width>4-col</width>
+                        <height>2-row</height>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                        <font>itemSubTitle</font>
+                        <textcolor>textDisabled</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
                     </control>
                 </itemlayout>
                 <focusedlayout width="12-col" height="2-row">
                     <control type="image">
                         <posx>0</posx>
                         <posy>0</posy>
-                        <width>1-col</width>
-                        <height>69</height>
-                        <aspectratio scalediffuse="false">stretch</aspectratio>
-                        <texture diffuse="masks/iconEndCapLeft.png" border="0">colors/white.png</texture>
-                        <animation type="focus">
-                            <effect type="fade" start="100" end="50" time="0"/>
-                        </animation>
-                        <colordiffuse>highlight</colordiffuse>
-                    </control>
-                    <control type="image">
-                        <posx>1-col</posx>
-                        <posy>0</posy>
-                        <width>11-col</width>
+                        <width>12-col</width>
                         <height>69</height>
                         <aspectratio>stretch</aspectratio>
-    					<texture border="0">masks/tvChannel.png</texture>
-    					<colordiffuse>highlight</colordiffuse>
+                        <texture>masks/tvChannel.png</texture>
+                        <colordiffuse>highlight</colordiffuse>
+                        <visible>Control.HasFocus(200)</visible>
+                    </control>
+                    <control type="image">
+                        <posx>0</posx>
+                        <posy>0</posy>
+                        <width>12-col</width>
+                        <height>69</height>
+                        <aspectratio>stretch</aspectratio>
+                        <texture>masks/tvChannel.png</texture>
+                        <colordiffuse>d0000000</colordiffuse>
+                        <visible>!Control.HasFocus(200)</visible>
                     </control>
                     <control type="label">
-                        <posx>96</posx>
+                        <posx>24</posx>
                         <posy>0</posy>
-                        <width>7-col-gutter</width>
+                        <width>8-col</width>
                         <height>2-row</height>
                         <aligny>center</aligny>
                         <font>itemTitle</font>
                         <textcolor>textActive</textcolor>
-                        <shadowcolor></shadowcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
-                        <posx>9-col-gutter</posx>
+                        <posx>12-col-gutter</posx>
                         <posy>0</posy>
-                        <width>3-col</width>
+                        <width>4-col</width>
                         <height>2-row</height>
                         <align>right</align>
                         <aligny>center</aligny>
-                        <font>smallStrong</font>
+                        <font>itemSubTitle</font>
                         <textcolor>textActive</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
                     </control>
                 </focusedlayout>
             </control>
-            
-            <control type="image">
-                <visible></visible>
-				<posx>13-col</posx>
-				<posy>2-row</posy>
-				<width>7-col</width>
-				<height>756</height>
-				<aspectratio>stretch</aspectratio>
-				<texture diffuse="masks/poster.png">$INFO[container(200).listitem.art(poster)]</texture>
-			</control>
-            
-            <control type="image">
-                <visible></visible>
-				<posx>13-col</posx>
-				<posy>5-row</posy>
-				<width>7-col</width>
-				<height>7-col</height>
-				<aspectratio>stretch</aspectratio>
-				<texture diffuse="masks/poster.png">$INFO[container(200).listitem.art(thumb)]</texture>
-			</control>
+
+            <!--artwork of the focused result: poster for video, square cover for albums, landscape for games-->
+            <control type="group">
+                <posx>col-17-begin</posx>
+                <posy>row-7-begin</posy>
+                <animation effect="fade" start="100" end="0" time="anim-fast" condition="Integer.IsEqual(Container(200).NumItems,0)">conditional</animation>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(media),movies) | String.IsEqual(Window.Property(media),tvshows)</visible>
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>7-col</width>
+                    <height>756</height>
+                    <aspectratio>stretch</aspectratio>
+                    <fadetime>anim-fast</fadetime>
+                    <texture diffuse="masks/poster.png">$INFO[Container(200).ListItem.Art(poster)]</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(media),albums)</visible>
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>7-col</width>
+                    <height>7-col</height>
+                    <aspectratio>stretch</aspectratio>
+                    <fadetime>anim-fast</fadetime>
+                    <texture diffuse="masks/albumThumb.png">$INFO[Container(200).ListItem.Art(thumb)]</texture>
+                </control>
+                <control type="image">
+                    <visible>String.IsEqual(Window.Property(media),games)</visible>
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>7-col</width>
+                    <height>284</height>
+                    <aspectratio>scale</aspectratio>
+                    <fadetime>anim-fast</fadetime>
+                    <texture diffuse="masks/latestLandscape.png">$INFO[Container(200).ListItem.Art(landscape)]</texture>
+                </control>
+            </control>
         </control>
-        
-		<!--debugging-->
-		<include>DebugGrid</include>
-		<control type="label">
-			<include>WindowID</include>
-			<label>script-quickfind.xml</label>
-		</control>
-	</controls>
+
+        <include>DebugGrid</include>
+        <control type="label">
+            <include>WindowID</include>
+            <label>script-quickfind.xml media: $INFO[Window.Property(media)] query: $INFO[Window.Property(query)]</label>
+        </control>
+    </controls>
 </window>

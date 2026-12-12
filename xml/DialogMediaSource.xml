@@ -119,7 +119,7 @@
                     <onright>8000</onright>
                     <ondown>12</ondown>
                     <pagecontrol></pagecontrol>
-                    <scrolltime>200</scrolltime>
+                    <scrolltime tween="cubic" easing="out">300</scrolltime>
                     <itemlayout width="11-col-gutter" height="2-row">
                         <control type="image">
                             <posx>0</posx>

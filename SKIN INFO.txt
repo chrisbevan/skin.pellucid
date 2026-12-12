@@ -1,20 +1,30 @@
 **View IDs**
-50 - filelist - $EXP[isFileList]
-51 - movies - $EXP[isMovie]
-52 - tvshows - $EXP[isTVShow] + !$EXP[isMovie]
-53 - episodes - $EXP[isEpisode] + !String.Contains(container.folderpath,smb://) + String.Contains(container.folderpath,videodb://)
 
+Videos (MyVideoNav.xml)
+51 - movies       - $EXP[isMovie]
+52 - tvshows      - $EXP[isTVShow]
+53 - episodes     - $EXP[isEpisode] (library)
+55 - videofiles   - $EXP[isVideoList] (files, add-ons, plugin listings)
+58 - seasons      - $EXP[isSeason]
 
-55 - videofiles - $EXP[isVideoList]
-58 - seasons - $EXP[isSeason] + !String.Contains(container.folderpath,smb://)
-
-
-
-/*music*
-50 - musicfiles - !$EXP[isMusicPlaylist] + !$EXP[isMusicSong] + !$EXP[isMusicAlbum] + $EXP[isMusicList]
-51 - musicartist - $EXP[isMusicArtist]
-52 - musicartistcatalogue - $EXP[isMusicArtistCatalogue]
-53 - musicsongs - $EXP[isMusicSong]
-54 - musicalbum - $EXP[isMusicAlbum] + !$EXP[isMusicArtistCatalogue]
-55 - musicgenre - $EXP[isMusicGenre]
+Music (MyMusicNav.xml)
+50 - musicfiles
+51 - musicartist
+52 - musicartistcatalogue
+53 - musicsongs
+54 - musicalbum
+55 - musicgenre
 59 - musicPlayList
+
+Games (MyGames.xml)
+51 - all games (plugin.program.mygames), quick links panel 9303
+
+Favourites browser (MyFavourites.xml)
+50 - filelist
+
+**Motion**
+Timings are constants in Includes_animations.xml: anim-fast 150, anim-focus 200, anim-close 200, anim-std 300, anim-delay 150.
+Scroll times are 300 with cubic easing (scrolltime does not accept constants).
+
+**Info dialogs**
+Includes_infoDialogs.xml holds one include per content type; the dialog loads only the matching one, so control ids stay unique.

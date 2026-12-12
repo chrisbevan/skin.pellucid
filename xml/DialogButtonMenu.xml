@@ -51,14 +51,29 @@
                 </focusedlayout>
                 <content>
                     <item id="1">
+                        <label>13012</label>
+                        <onclick>Quit()</onclick>
+                        <visible>Skin.HasSetting(exitFirst)</visible>
+                    </item>
+                    <item id="2">
                         <label>13016</label>
-                        <thumb></thumb>
                         <onclick>Powerdown()</onclick>
+                        <visible>System.CanPowerDown</visible>
+                    </item>
+                    <item id="3">
+                        <label>13011</label>
+                        <onclick>Suspend()</onclick>
+                        <visible>System.CanSuspend</visible>
+                    </item>
+                    <item id="4">
+                        <label>13013</label>
+                        <onclick>Reboot()</onclick>
+                        <visible>System.CanReboot</visible>
                     </item>
                     <item id="5">
-                        <label>13013</label>
-                        <thumb></thumb>
-                        <onclick>Reboot()</onclick>
+                        <label>13012</label>
+                        <onclick>Quit()</onclick>
+                        <visible>!Skin.HasSetting(exitFirst)</visible>
                     </item>
                 </content>
             </control>

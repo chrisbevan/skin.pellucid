@@ -89,8 +89,8 @@
             <control type="group">
                 <!--animations-->
                 <animation type="visible">
-                    <effect type="fade" start="0" end="100" time="300"/>
-                    <effect type="slide" start="0,-200" end="0" tween="cubic" easing="out" time="400"/>
+                    <effect type="fade" start="0" end="100" time="anim-std"/>
+                    <effect type="slide" start="0,-200" end="0" time="anim-std" tween="cubic" easing="out"/>
                 </animation>
                 <posx>col-7-begin</posx>
                 <posy>row-4-begin</posy>
@@ -176,13 +176,13 @@
                 <!--page scrollbar-->
                 <control type="group" id="8000">
                     <visible>Control.IsVisible(60)</visible>
-                    <animation effect="fade" start="100" end="0" time="100" condition="!controlgroup(8000).hasfocus">conditional</animation>
+                    <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8000).hasfocus">conditional</animation>
                     <control type="scrollbar" id="60">
                         <posx>496</posx>
                         <posy>row-11-begin</posy>
                         <height>10-row</height>
-                        <onright>50</onright>
-                        <onback>50</onback>
+                        <onright>51</onright>
+                        <onback>51</onback>
                     </control>
                 </control>
             </control>

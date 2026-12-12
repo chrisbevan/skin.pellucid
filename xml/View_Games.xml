@@ -1,100 +1,448 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+Games view. Follows the movies pattern (View_Movies.xml):
+  9301 quick links group: 9302 button bar, 9303 horizontal panel
+  9304 all games group: panel 51
+Content comes from plugin.program.mygames, not the Kodi library:
+  quick links  plugin://plugin.program.mygames/?list=recent_played|recent_added|favourites&limit=12
+  all games    plugin://plugin.program.mygames/?list=all&sort=title|lastplayed|added&reverse=0|1
+Skin strings / settings used:
+  Skin.String(gameQuickLink)   recent_played (default, empty) | recent_added | favourites
+  Skin.String(gameSort)        title (default, empty) | lastplayed | added
+  Skin.HasSetting(gameSortReverse)
+  Window(home).Property(mygames_refresh) is set by the plugin to force a reload
+-->
 <includes>
+	<!--used in the all-games content URL-->
+	<variable name="gameSortReverse">
+		<value condition="Skin.HasSetting(gameSortReverse)">1</value>
+		<value>0</value>
+	</variable>
+
+	<!--labels-->
+	<variable name="gameSortLabel">
+		<value condition="String.IsEqual(Skin.String(gameSort),lastplayed)">$LOCALIZE[31265]</value>
+		<value condition="String.IsEqual(Skin.String(gameSort),added)">$LOCALIZE[31266]</value>
+		<value>$LOCALIZE[31264]</value>
+	</variable>
+	<!--direction icon: title sorts A-Z by default, the date sorts newest first-->
+	<variable name="gameSortDirectionGlyph">
+		<value condition="[String.IsEmpty(Skin.String(gameSort)) | String.IsEqual(Skin.String(gameSort),title)] + !Skin.HasSetting(gameSortReverse)"></value>
+		<value condition="[String.IsEmpty(Skin.String(gameSort)) | String.IsEqual(Skin.String(gameSort),title)] + Skin.HasSetting(gameSortReverse)"></value>
+		<value condition="Skin.HasSetting(gameSortReverse)"></value>
+		<value></value>
+	</variable>
+	<variable name="gameSection">
+		<value condition="controlgroup(9301).hasfocus + String.IsEqual(Skin.String(gameQuickLink),recent_added)">$LOCALIZE[31261]</value>
+		<value condition="controlgroup(9301).hasfocus + String.IsEqual(Skin.String(gameQuickLink),favourites)">$LOCALIZE[31262]</value>
+		<value condition="controlgroup(9301).hasfocus">$LOCALIZE[31260]</value>
+		<value condition="String.IsEqual(Skin.String(gameSort),lastplayed)">$LOCALIZE[31263] $LOCALIZE[31054] $LOCALIZE[31265]</value>
+		<value condition="String.IsEqual(Skin.String(gameSort),added)">$LOCALIZE[31263] $LOCALIZE[31054] $LOCALIZE[31266]</value>
+		<value>$LOCALIZE[31263] $LOCALIZE[31054] $LOCALIZE[31264]</value>
+	</variable>
+	<!--landscape art (screenshot first, set by the plugin), else whatever thumb exists-->
+	<variable name="gameCardArt">
+		<value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+		<value>$INFO[ListItem.Art(thumb)]</value>
+	</variable>
+	<variable name="gameBackground">
+		<value condition="controlgroup(9301).hasfocus">$INFO[Container(9303).ListItem.Art(fanart)]</value>
+		<value>$INFO[Container(51).ListItem.Art(fanart)]</value>
+	</variable>
+
+	<!--page header for the games window (replaces pageHeader, which reads the window container)-->
+	<include name="gamesPageHeader">
+		<control type="group">
+			<posx>col-1-begin</posx>
+			<posy>row-1-begin</posy>
+			<control type="label">
+				<posx>0</posx>
+				<posy>0</posy>
+				<width>18-col</width>
+				<font>sectionTitle</font>
+				<label>$LOCALIZE[31232] [LOWERCASE][COLOR highlight]$VAR[gameSection][/COLOR][/LOWERCASE]</label>
+				<textcolor>textActive</textcolor>
+			</control>
+			<control type="label">
+				<posx>0</posx>
+				<posy>26</posy>
+				<width>12-col</width>
+				<height>2-row</height>
+				<font>menuTitle2</font>
+				<label>$INFO[Container(51).NumItems,, $LOCALIZE[31270]]</label>
+				<textcolor>textActive</textcolor>
+			</control>
+			<control type="label">
+				<posx>24-col</posx>
+				<posy>0</posy>
+				<width>12-col</width>
+				<align>right</align>
+				<font>sectionTitle</font>
+				<label>[B]$INFO[System.Time][/B]</label>
+				<textcolor>textActive</textcolor>
+			</control>
+			<control type="label">
+				<posx>24-col</posx>
+				<posy>26</posy>
+				<width>12-col</width>
+				<height>2-row</height>
+				<align>right</align>
+				<font>menuTitle2</font>
+				<label>$INFO[System.Date(DDD)], $INFO[system.Date(mmm d)]</label>
+				<textcolor>textActive</textcolor>
+			</control>
+		</control>
+	</include>
+
+	<!--shared card pieces-->
+	<include name="gameCard">
+		<param name="width"/>
+		<param name="height"/>
+		<param name="artdiffuse" default="99FFFFFF"/>
+		<param name="bordersize" default="0"/>
+		<definition>
+			<control type="image">
+				<posx>0</posx>
+				<posy>0</posy>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<aspectratio>stretch</aspectratio>
+				<texture diffuse="masks/latestLandscape.png">colors/black.png</texture>
+			</control>
+			<control type="image">
+				<posx>0</posx>
+				<posy>0</posy>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<texture diffuse="masks/latestLandscape.png">$VAR[gameCardArt]</texture>
+				<bordertexture infill="false" diffuse="masks/latestLandscape.png">colors/white.png</bordertexture>
+				<bordersize>$PARAM[bordersize]</bordersize>
+				<colordiffuse>$PARAM[artdiffuse]</colordiffuse>
+			</control>
+			<!--no art at all: title in the card-->
+			<control type="textbox">
+				<visible>String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(thumb))</visible>
+				<posx>0</posx>
+				<posy>0</posy>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<font>menuTitle</font>
+				<textcolor>textActive</textcolor>
+				<shadowcolor>bb000000</shadowcolor>
+				<label>$INFO[ListItem.Label]</label>
+			</control>
+		</definition>
+	</include>
+	<include name="gameCardLabel">
+		<param name="posy"/>
+		<param name="width"/>
+		<definition>
+			<control type="label">
+				<visible>!controlgroup(9000).hasfocus</visible>
+				<posx>12</posx>
+				<posy>$PARAM[posy]</posy>
+				<width>$PARAM[width]</width>
+				<height>2-row</height>
+				<aligny>center</aligny>
+				<font>thumbTitle</font>
+				<textcolor>textActive</textcolor>
+				<scroll>false</scroll>
+				<label>[B]$INFO[ListItem.Label][/B][CR][COLOR textDisabled]$INFO[ListItem.Property(platform)][/COLOR]</label>
+			</control>
+		</definition>
+	</include>
+
 	<include name="games">
 		<control type="group">
-            <control type="image">
-	            <include>dimensionsFullscreen</include>
-	            <texture fallback="colors/black.png">$INFO[container(51).listitem.art(fanart)]</texture>
-	            <colordiffuse>FF555555</colordiffuse>
-	            <aspectratio>scale</aspectratio>
-				<fadetime>250</fadetime>
-	        </control>
-            <control type="image">
-	            <include>dimensionsFullscreen</include>
-	            <texture>vignette.png</texture>
-	            <colordiffuse></colordiffuse>
-	            <aspectratio>stretch</aspectratio>
-	        </control>
-        </control>
-        <control type="panel" id="51">
-            <posx>90</posx>
-            <posy>276</posy>
-            <width>1800</width>
-            <height>25-row</height>
-            <onleft>9000</onleft>
-            <onright>60</onright>
-            <ondown>51</ondown>
-            <onup>9202</onup>
-            <onback>9202</onback>
-            <content>plugin://plugin.program.mygames/?limit=10</content>
-            <scrolltime tween="sine">250</scrolltime>
-            <pagecontrol>60</pagecontrol>
-            <itemlayout width="444" height="260">
-                <control type="image">
-                    <posx>0</posx>
-                    <posy>0</posy>
-                    <width>408</width>
-                    <height>230</height>
-                    <aspectratio>stretch</aspectratio>
-                    <texture diffuse="masks/artistThumb.png">colors/black.png</texture>
-                </control>
-                <control type="image">
-                    <posx>0</posx>
-                    <posy>0</posy>
-                    <width>408</width>
-                    <height>230</height>
-                    <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
-                    <texture diffuse="masks/artistThumb.png">$INFO[Listitem.art(fanart)]</texture>
-					<colordiffuse>55FFFFFF</colordiffuse>
-                </control>
-                <control type="textbox">
-                    <posx>24</posx>
-                    <posy>80</posy>
-                    <width>372</width>
-                    <height>3-row</height>
-					<align>center</align>
-                    <aligny>center</aligny>
-                    <font>menuTitle</font>
-                    <textcolor>textActive</textcolor>
-                    <label>$INFO[ListItem.label]</label>
-					<shadowcolor>bb000000</shadowcolor>
-                </control>
-            </itemlayout>
-            <focusedlayout width="444" height="266">
-                <control type="group">
-                    <include>focusThumb</include>
+			<visible>Window.IsActive(games)</visible>
+			<!--background: fanart of the focused game-->
+			<control type="group">
+				<visible>controlgroup(9301).hasfocus | controlgroup(9304).hasfocus</visible>
+				<control type="image">
+					<include>dimensionsFullscreen</include>
+					<texture fallback="colors/black.png">$VAR[gameBackground]</texture>
+					<colordiffuse>FF555555</colordiffuse>
+					<aspectratio>scale</aspectratio>
+					<fadetime>anim-std</fadetime>
+				</control>
+				<control type="image">
+					<include>dimensionsFullscreen</include>
+					<texture>vignette.png</texture>
+					<aspectratio>stretch</aspectratio>
+				</control>
+			</control>
+
+			<!--quick links-->
+			<control type="group" id="9301">
+				<animation type="Conditional" condition="!controlgroup(9301).hasfocus">
+					<effect type="slide" start="0,0" end="0,-300" time="anim-close" tween="cubic" easing="out"/>
+					<effect type="fade" start="100" end="0" time="anim-close"/>
+				</animation>
+				<animation type="Conditional" condition="controlgroup(9301).hasfocus">
+					<effect type="slide" start="0,-200" end="0,0" time="anim-std" delay="anim-delay" tween="cubic" easing="out"/>
+					<effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay"/>
+				</animation>
+
+				<!--quick link selector-->
+				<control type="group">
+					<posx>col-4-begin</posx>
+					<posy>170</posy>
 					<control type="image">
-                        <posx>0</posx>
-                        <posy>0</posy>
-	                    <width>408</width>
-	                    <height>230</height>
-                        <aspectratio>stretch</aspectratio>
-                        <texture diffuse="masks/artistThumb.png">colors/black.png</texture>
-                    </control>
-                    <control type="image">
-                        <posx>0</posx>
-                        <posy>0</posy>
-	                    <width>408</width>
-	                    <height>230</height>
-                        <aspectratio align="center" aligny="center" scalediffuse="false">scale</aspectratio>
-                        <texture diffuse="masks/artistThumb.png">$INFO[Listitem.art(fanart)]</texture>
-                        <bordertexture infill="false" diffuse="masks/albumThumb_2.png">colors/white.png</bordertexture>
-                        <bordersize>6</bordersize>
-                    </control>
-                    <control type="textbox">
-	                    <posx>24</posx>
-	                    <posy>80</posy>
-	                    <width>372</width>
-	                    <height>3-row</height>
-						<align>center</align>
-	                    <aligny>center</aligny>
-	                    <font>menuTitle</font>
-	                    <textcolor>textActive</textcolor>
-	                    <label>$INFO[ListItem.label]</label>
-						<shadowcolor>bb000000</shadowcolor>
-	                </control>
-                </control>
-            </focusedlayout>
-        </control>
+						<posx>0</posx>
+						<posy>0</posy>
+						<width>18-col</width>
+						<height>2-row</height>
+						<aspectratio>stretch</aspectratio>
+						<texture>masks/menuBar.png</texture>
+						<colordiffuse>77000000</colordiffuse>
+					</control>
+					<control type="grouplist" id="9302">
+						<posx>0</posx>
+						<posy>0</posy>
+						<width>18-col</width>
+						<height>2-row</height>
+						<orientation>horizontal</orientation>
+						<itemgap>0</itemgap>
+						<onleft>9000</onleft>
+						<ondown>9303</ondown>
+						<onback>9000</onback>
+						<control type="button" id="3999">
+							<description>Search</description>
+							<visible>System.HasAddon(script.quickfind)</visible>
+							<width>1-col</width>
+							<texturenofocus></texturenofocus>
+							<texturefocus>masks/circle.png</texturefocus>
+							<focusedcolor>black</focusedcolor>
+							<font>symbolLarge</font>
+							<textoffsetx>0</textoffsetx>
+							<align>center</align>
+							<label></label>
+							<onclick>RunScript(script.quickfind,media=games)</onclick>
+						</control>
+						<control type="button" id="4100">
+							<description>Recently played</description>
+							<animation type="Conditional" condition="!String.IsEmpty(Skin.String(gameQuickLink)) + !String.IsEqual(Skin.String(gameQuickLink),recent_played)">
+								<effect type="fade" start="100" end="33" time="anim-std"/>
+							</animation>
+							<label>31260</label>
+							<width>3-col</width>
+							<texturenofocus></texturenofocus>
+							<texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+							<font>thumbTitle</font>
+							<align>center</align>
+							<textoffsetx>0</textoffsetx>
+							<onclick>Skin.SetString(gameQuickLink,recent_played)</onclick>
+							<ondown>control.setfocus(9303,0)</ondown>
+						</control>
+						<control type="button" id="4101">
+							<description>Recently added</description>
+							<animation type="Conditional" condition="!String.IsEqual(Skin.String(gameQuickLink),recent_added)">
+								<effect type="fade" start="100" end="33" time="anim-std"/>
+							</animation>
+							<label>31261</label>
+							<width>3-col</width>
+							<texturenofocus></texturenofocus>
+							<texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+							<font>thumbTitle</font>
+							<align>center</align>
+							<textoffsetx>0</textoffsetx>
+							<onclick>Skin.SetString(gameQuickLink,recent_added)</onclick>
+							<ondown>control.setfocus(9303,0)</ondown>
+						</control>
+						<control type="button" id="4102">
+							<description>Favourites</description>
+							<animation type="Conditional" condition="!String.IsEqual(Skin.String(gameQuickLink),favourites)">
+								<effect type="fade" start="100" end="33" time="anim-std"/>
+							</animation>
+							<label>31262</label>
+							<width>3-col</width>
+							<texturenofocus></texturenofocus>
+							<texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+							<font>thumbTitle</font>
+							<align>center</align>
+							<textoffsetx>0</textoffsetx>
+							<onclick>Skin.SetString(gameQuickLink,favourites)</onclick>
+							<ondown>control.setfocus(9303,0)</ondown>
+						</control>
+						<!--sort: cycles title > last played > date added. The old value is copied to a
+						    property first so each condition below tests the value before the click.-->
+						<control type="button" id="3322">
+							<description>Sort by</description>
+							<width>3-col</width>
+							<texturenofocus></texturenofocus>
+							<texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+							<font>thumbTitle</font>
+							<align>center</align>
+							<textoffsetx>0</textoffsetx>
+							<label>$VAR[gameSortLabel]</label>
+							<onclick>SetProperty(mygames_sort_prev,$INFO[Skin.String(gameSort)],home)</onclick>
+							<onclick condition="String.IsEmpty(Window(home).Property(mygames_sort_prev)) | String.IsEqual(Window(home).Property(mygames_sort_prev),title)">Skin.SetString(gameSort,lastplayed)</onclick>
+							<onclick condition="String.IsEqual(Window(home).Property(mygames_sort_prev),lastplayed)">Skin.SetString(gameSort,added)</onclick>
+							<onclick condition="String.IsEqual(Window(home).Property(mygames_sort_prev),added)">Skin.SetString(gameSort,title)</onclick>
+							<onclick>Skin.Reset(gameSortReverse)</onclick>
+							<ondown>51</ondown>
+						</control>
+						<control type="button" id="3323">
+							<description>Sort direction</description>
+							<width>1-col</width>
+							<texturenofocus></texturenofocus>
+							<texturefocus>masks/circle.png</texturefocus>
+							<focusedcolor>black</focusedcolor>
+							<font>symbolLarge</font>
+							<textoffsetx>0</textoffsetx>
+							<align>center</align>
+							<label>$VAR[gameSortDirectionGlyph]</label>
+							<onclick>Skin.ToggleSetting(gameSortReverse)</onclick>
+							<ondown>51</ondown>
+						</control>
+						<control type="button" id="4103">
+							<description>Open ES-DE</description>
+							<width>2-col</width>
+							<texturenofocus></texturenofocus>
+							<texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+							<font>thumbTitle</font>
+							<align>center</align>
+							<textoffsetx>0</textoffsetx>
+							<label>31267</label>
+							<onclick>RunPlugin(plugin://plugin.program.mygames/?action=launch_es)</onclick>
+						</control>
+						<control type="button" id="4104">
+							<description>Open Steam</description>
+							<width>2-col</width>
+							<texturenofocus></texturenofocus>
+							<texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+							<font>thumbTitle</font>
+							<align>center</align>
+							<textoffsetx>0</textoffsetx>
+							<label>31268</label>
+							<onclick>RunPlugin(plugin://plugin.program.mygames/?action=launch_steam)</onclick>
+						</control>
+					</control>
+				</control>
+
+				<!--quick link games-->
+				<control type="label">
+					<visible>Integer.IsEqual(Container(9303).NumItems,0) + !Container(9303).IsUpdating</visible>
+					<posx>col-1-begin</posx>
+					<posy>288</posy>
+					<width>22-col</width>
+					<height>8-row</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>menuTitle</font>
+					<textcolor>textDisabled</textcolor>
+					<label>31269</label>
+				</control>
+				<control type="panel" id="9303">
+					<posx>96</posx>
+					<posy>288</posy>
+					<width>1740</width>
+					<height>11-row</height>
+					<onup>9302</onup>
+					<ondown>51</ondown>
+					<onleft>9000</onleft>
+					<onback>9000</onback>
+					<orientation>horizontal</orientation>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<itemlayout width="586" height="5-col-gutter">
+						<include content="gameCard">
+							<param name="width" value="552"/>
+							<param name="height" value="311"/>
+						</include>
+						<include content="gameCardLabel">
+							<param name="posy" value="312"/>
+							<param name="width" value="524"/>
+						</include>
+					</itemlayout>
+					<focusedlayout width="586" height="5-col-gutter">
+						<control type="group">
+							<include>focusThumb</include>
+							<include content="gameCard">
+								<param name="width" value="552"/>
+								<param name="height" value="311"/>
+								<param name="artdiffuse" value="FFFFFFFF"/>
+								<param name="bordersize" value="6"/>
+							</include>
+							<include content="gameCardLabel">
+								<param name="posy" value="312"/>
+								<param name="width" value="524"/>
+							</include>
+						</control>
+					</focusedlayout>
+					<content>plugin://plugin.program.mygames/?list=$INFO[Skin.String(gameQuickLink)]&amp;limit=12&amp;r=$INFO[Window(home).Property(mygames_refresh)]</content>
+				</control>
+			</control>
+
+			<!--all games-->
+			<control type="group" id="9304">
+				<animation type="Conditional" condition="controlgroup(9304).hasfocus | controlgroup(8000).hasfocus | controlgroup(9000).hasfocus">
+					<effect type="slide" start="0,0" end="0,-576" time="anim-std" tween="cubic" easing="out"/>
+				</animation>
+				<control type="label">
+					<visible>!controlgroup(9000).hasfocus</visible>
+					<posx>col-1-begin</posx>
+					<posy>736</posy>
+					<width>12-col</width>
+					<height>2-row</height>
+					<aligny>center</aligny>
+					<font>menuTitle</font>
+					<textcolor>textActive</textcolor>
+					<label>$LOCALIZE[31263]</label>
+				</control>
+				<control type="label">
+					<visible>Integer.IsEqual(Container(51).NumItems,0) + !Container(51).IsUpdating</visible>
+					<posx>col-1-begin</posx>
+					<posy>820</posy>
+					<width>22-col</width>
+					<height>6-row</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>menuTitle</font>
+					<textcolor>textDisabled</textcolor>
+					<label>31269</label>
+				</control>
+				<control type="panel" id="51">
+					<posx>90</posx>
+					<posy>820</posy>
+					<width>1800</width>
+					<height>836</height>
+					<onleft>9000</onleft>
+					<onright>60</onright>
+					<onup>9303</onup>
+					<onback>9303</onback>
+					<pagecontrol>60</pagecontrol>
+					<scrolltime tween="cubic" easing="out">300</scrolltime>
+					<itemlayout width="444" height="310">
+						<include content="gameCard">
+							<param name="width" value="408"/>
+							<param name="height" value="230"/>
+						</include>
+						<include content="gameCardLabel">
+							<param name="posy" value="232"/>
+							<param name="width" value="384"/>
+						</include>
+					</itemlayout>
+					<focusedlayout width="444" height="310">
+						<control type="group">
+							<include>focusThumb</include>
+							<include content="gameCard">
+								<param name="width" value="408"/>
+								<param name="height" value="230"/>
+								<param name="artdiffuse" value="FFFFFFFF"/>
+								<param name="bordersize" value="6"/>
+							</include>
+							<include content="gameCardLabel">
+								<param name="posy" value="232"/>
+								<param name="width" value="384"/>
+							</include>
+						</control>
+					</focusedlayout>
+					<content>plugin://plugin.program.mygames/?list=all&amp;sort=$INFO[Skin.String(gameSort)]&amp;reverse=$VAR[gameSortReverse]&amp;r=$INFO[Window(home).Property(mygames_refresh)]</content>
+				</control>
+			</control>
+		</control>
 	</include>
 </includes>

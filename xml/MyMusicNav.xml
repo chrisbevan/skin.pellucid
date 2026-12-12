@@ -2,8 +2,7 @@
 <window>
     <defaultcontrol always="true">9999</defaultcontrol>
     <include>fadeInOut</include>
-    <onload>Skin.SetString(recentitems,music)</onload>
-    <onload>Skin.SetString(musicQuickLinkValue,special://skin/extras/playlists/recentAlbums.xsp)</onload>
+    <onload condition="String.IsEmpty(Skin.String(musicQuickLinkValue))">Skin.SetString(musicQuickLinkValue,special://skin/extras/playlists/recentAlbums.xsp)</onload>
 	<views>50,51,52,53,54,55,59</views>
     <controls>
         <include>globalBackground</include>
@@ -13,10 +12,11 @@
                 <include>dimensionsFullscreen</include>
                 <aspectratio scalediffuse="false">stretch</aspectratio>
                 <texture background="true" fallback="colors/offblack.png" border="0">$INFO[Container.Art(artist.fanart)]</texture>
-				<fadetime>500</fadetime>
+				<fadetime>anim-std</fadetime>
                 <colordiffuse>55ffffff</colordiffuse>
             </control>
             <control type="image">
+                <include>dimensionsFullscreen</include>
                 <texture>vignette.png</texture>
                 <colordiffuse>ffffffff</colordiffuse>
                 <aspectratio>stretch</aspectratio>
@@ -43,7 +43,7 @@
             <!--page scrollbar-->
             <control type="group" id="8000">
                 <visible>Control.IsVisible(60)</visible>
-                <animation effect="fade" start="100" end="0" time="100" condition="!controlgroup(8000).hasfocus">conditional</animation>
+                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8000).hasfocus">conditional</animation>
                 <control type="scrollbar" id="60">
                     <posx>54r</posx>
                     <posy>row-8-begin</posy>

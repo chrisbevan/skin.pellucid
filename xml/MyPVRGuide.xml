@@ -3,9 +3,8 @@
 	<views>10</views>
 	<defaultcontrol always="true">9999</defaultcontrol>
 	<onload condition="!Player.HasAudio">PlayerControl(stop)</onload>
-	<onload>Skin.SetString(recentitems,video)</onload>
 	<animation type="windowClose">
-		<effect type="fade" start="100" end="0" time="300"/>
+		<effect type="fade" start="100" end="0" time="anim-close"/>
 	</animation>
 	<controls>
 		<include>globalBackground</include>
@@ -206,7 +205,7 @@
 		<!--debugging-->
 		<include>DebugGrid</include>
 		<control type="label">
-			<include>DialogID</include>
+			<include>WindowID</include>
 			<label>MyPVRGuide.xml</label>
 		</control>
 	</controls>

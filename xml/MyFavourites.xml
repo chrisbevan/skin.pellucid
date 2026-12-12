@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Favourites browser (Kodi 20)-->
+<window>
+    <defaultcontrol always="true">50</defaultcontrol>
+    <include>fadeInOut</include>
+    <views>50</views>
+    <controls>
+        <include>globalBackground</include>
+        <control type="group">
+            <control type="group" id="9999">
+                <include>contentOpen</include>
+                <include>filelist</include>
+            </control>
+            <control type="group" id="8000">
+                <visible>Control.IsVisible(61)</visible>
+                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8000).hasfocus">conditional</animation>
+                <control type="scrollbar" id="61">
+                    <posx>54r</posx>
+                    <posy>row-5-begin</posy>
+                    <height>22-row</height>
+                    <onleft>50</onleft>
+                    <onback>50</onback>
+                </control>
+            </control>
+            <control type="group">
+                <include>pageHeader</include>
+            </control>
+        </control>
+        <include>loadingIndicator</include>
+        <include>DebugGrid</include>
+        <control type="label">
+            <include>WindowID</include>
+            <label>MyFavourites.xml</label>
+        </control>
+    </controls>
+</window>

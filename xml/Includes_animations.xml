@@ -1,73 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
+    <!--
+    Motion scale. Every animation in the skin uses these, so timing stays consistent.
+      anim-fast   small state changes (dimming, scrollbars, focus fades)
+      anim-focus  focus zoom on thumbnails
+      anim-close  anything leaving the screen
+      anim-std    anything arriving or moving
+      anim-delay  stagger for content that follows a container
+    Movement uses tween="cubic" easing="out". Ambient loops (kenBurnsey, spinners, pulses) keep their own timing.
+    -->
+    <constant name="anim-fast">150</constant>
+    <constant name="anim-focus">200</constant>
+    <constant name="anim-close">200</constant>
+    <constant name="anim-std">300</constant>
+    <constant name="anim-delay">150</constant>
+
+    <!--windows-->
     <include name="fadeInOut">
-        <animation type="windowOpen">
-            <effect type="fade" start="0" end="100" time="300"/>
+        <animation type="WindowOpen">
+            <effect type="fade" start="0" end="100" time="anim-std"/>
         </animation>
-        <animation type="windowClose">
-            <effect type="fade" start="100" end="0" time="300"/>
+        <animation type="WindowClose">
+            <effect type="fade" start="100" end="0" time="anim-close"/>
         </animation>
     </include>
-    <include name="listSlideIn">
-        <effect type="fade" start="0" end="100" time="300" delay="600"/>
-        <effect type="slide" start="3-col" end="0" center="auto" tween="cubic" easing="out" time="400" delay="500"/>
-    </include>
+    <!--main content of a media window: settles into place-->
     <include name="contentOpen">
-        <animation type="windowopen">
-            <effect type="fade" start="0" end="100" time="500"/>
-            <effect type="zoom" center="auto" start="120" end="100" time="300"/>
+        <animation type="WindowOpen">
+            <effect type="fade" start="0" end="100" time="anim-std"/>
+            <effect type="zoom" center="auto" start="104" end="100" time="anim-std" tween="cubic" easing="out"/>
         </animation>
-        <animation type="windowclose">
-            <effect type="fade" start="100" end="0" time="300"/>
-            <effect type="zoom" center="auto" start="100" end="98" time="300"/>
-        </animation>
-    </include>
-    <!--ken burnsey style effect for fanart images-->
-    <include name="kenBurnsey">
-        <animation type="conditional" condition="!Skin.HasSetting(lowPowerMode)" loop="true">
-            <effect type="fade" start="0" end="100" time="2000"/>
-			<effect type="zoom" center="auto" start="120" end="100" time="15000"/>
-			<effect type="fade" start="100" end="0" time="1000" delay="14000"/>
+        <animation type="WindowClose">
+            <effect type="fade" start="100" end="0" time="anim-close"/>
+            <effect type="zoom" center="auto" start="100" end="98" time="anim-close" tween="cubic" easing="out"/>
         </animation>
     </include>
-    <!--focus item spinner-->
-    <include name="spinFocusIcon">
-        <animation type="focus" loop="false" reversible="false">
-            <effect type="fade" time="500"/>
-            <effect type="rotatey" end="180" center="36" tween="back" easing="out" time="1000"/>
-        </animation>
+    <!--list that appears when its content type becomes visible (effects only, used inside an animation)-->
+    <include name="listSlideIn">
+        <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay"/>
+        <effect type="slide" start="72" end="0" time="anim-std" delay="anim-delay" tween="cubic" easing="out"/>
     </include>
-    <include name="focusThumb">
-        <animation type="focus" loop="false" reversible="false">
-            <!--<effect type="rotatey" start="0" end="-10" center="132" tween="back" easing="out" time="300"/>
-            <effect type="rotatey" start="0" end="10" center="132" tween="back" easing="out" delay="300" time="300"/>-->
-            <effect type="zoom" start="85" end="110" center="auto" tween="sine" easing="out" time="200"/>
-        </animation>
-    </include>
-    <!--modal dialog handling-->
+
+    <!--dialogs-->
     <include name="modalDialogInOut">
-        <animation type="Windowopen">
-            <effect type="fade" start="0" end="100" time="300"/>
-            <effect type="slide" start="1920" end="0" tween="cubic" easing="out" time="400"/>
+        <animation type="WindowOpen">
+            <effect type="fade" start="0" end="100" time="anim-std"/>
+            <effect type="slide" start="144" end="0" time="anim-std" tween="cubic" easing="out"/>
         </animation>
-        <animation type="Windowclose">
-            <effect type="fade" start="100" end="0" time="300"/>
-            <effect type="slide" start="0" end="-1920" tween="cubic" easing="out" time="400"/>
+        <animation type="WindowClose">
+            <effect type="fade" start="100" end="0" time="anim-close"/>
+            <effect type="slide" start="0" end="-144" time="anim-close" tween="cubic" easing="out"/>
         </animation>
     </include>
     <include name="modalDialogInOutVertical">
-        <animation type="Windowopen">
-            <effect type="fade" start="0" end="150" time="200"/>
-            <effect type="slide" start="0,-100" end="0" tween="cubic" easing="out" time="300"/>
+        <animation type="WindowOpen">
+            <effect type="fade" start="0" end="100" time="anim-std"/>
+            <effect type="slide" start="0,-72" end="0" time="anim-std" tween="cubic" easing="out"/>
         </animation>
-        <animation type="Windowclose">
-            <effect type="fade" start="150" end="0" time="200"/>
-            <effect type="slide" start="0" end="0,100" tween="cubic" easing="out" time="300"/>
+        <animation type="WindowClose">
+            <effect type="fade" start="100" end="0" time="anim-close"/>
+            <effect type="slide" start="0" end="0,72" time="anim-close" tween="cubic" easing="out"/>
         </animation>
     </include>
+    <!--zoom the page back slightly while the hub menu or a side panel has focus-->
     <include name="modalDialogContentShift">
         <animation type="Conditional" condition="controlgroup(9000).hasfocus | controlgroup(9002).hasfocus | controlgroup(100).hasfocus">
-            <effect type="zoom" end="110" time="250" center="auto" tween="linear" easing="out"/>
+            <effect type="zoom" end="96" time="anim-std" center="auto" tween="cubic" easing="out"/>
+        </animation>
+    </include>
+
+    <!--focus-->
+    <include name="focusThumb">
+        <animation type="Focus" reversible="false">
+            <effect type="zoom" start="100" end="106" center="auto" time="anim-focus" tween="cubic" easing="out"/>
+        </animation>
+    </include>
+    <include name="spinFocusIcon">
+        <animation type="Focus" reversible="false">
+            <effect type="fade" start="50" end="100" time="anim-fast"/>
+        </animation>
+    </include>
+
+    <!--ambient: slow ken burns style drift for fanart-->
+    <include name="kenBurnsey">
+        <animation type="Conditional" condition="!Skin.HasSetting(lowPowerMode)" loop="true">
+            <effect type="fade" start="0" end="100" time="2000"/>
+            <effect type="zoom" center="auto" start="120" end="100" time="15000"/>
+            <effect type="fade" start="100" end="0" time="1000" delay="14000"/>
         </animation>
     </include>
 </includes>

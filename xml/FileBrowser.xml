@@ -45,7 +45,7 @@
 			<!--page scrollbar-->
             <control type="group" id="8000">
                 <visible>Control.IsVisible(60)</visible>
-                <animation effect="fade" start="100" end="0" time="100" condition="!controlgroup(8000).hasfocus">conditional</animation>
+                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8000).hasfocus">conditional</animation>
                 <control type="scrollbar" id="60">
                     <posx>-36</posx>
                     <posy>6-row</posy>
@@ -141,7 +141,7 @@
                 </control>
                 <control type="button" id="415">
                     <description>New folder</description>
-                    <label>New Folder</label>
+                    <label>$LOCALIZE[119]</label>
                 </control>
             </control>
         </control>

@@ -2,12 +2,11 @@
 <includes>
     <include name="filelist">
         <control type="panel" id="50">
-            <visible>$EXP[isFileList]</visible>
             <posx>col-1-begin</posx>
             <posy>row-5-begin</posy>
             <width>24-col</width>
             <height>23-row</height>
-            <onleft>9000</onleft>
+            <onleft>61</onleft>
             <onright>61</onright>
             <ondown>50</ondown>
             <onup>50</onup>

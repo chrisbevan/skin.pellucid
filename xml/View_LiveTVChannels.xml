@@ -13,7 +13,7 @@
 				<ondown>50</ondown>
 				<onup>50</onup>
 				<pagecontrol>60</pagecontrol>
-				<scrolltime tween="cubic" easing="out">400</scrolltime>
+				<scrolltime tween="cubic" easing="out">300</scrolltime>
 				<itemlayout height="2-row" width="24-col">
 					<control type="image">
 						<posx>1-col</posx>

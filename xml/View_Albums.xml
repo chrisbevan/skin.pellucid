@@ -10,19 +10,19 @@
 	            <texture fallback="colors/black.png">$INFO[container(9998).listitem.art(fanart)]</texture>
 	            <colordiffuse>FF555555</colordiffuse>
 	            <aspectratio>scale</aspectratio>
-				<fadetime>250</fadetime>
+				<fadetime>anim-std</fadetime>
 	        </control>
         	<control type="group" id="9125">
 				<visible>$EXP[isMusicAlbum] + !$EXP[isMusicArtistCatalogue] + !Skin.HasSetting(disableRecentAlbums)</visible>
 			
                 <animation type="Conditional" condition="!controlgroup(9125).hasfocus">
-	                <effect type="slide" start="0,0" end="0,-200" time="200"/>
-					<effect type="fade" start="100" end="0" time="200"/>
+	                <effect type="slide" start="0,0" end="0,-200" time="anim-close" tween="cubic" easing="out"/>
+					<effect type="fade" start="100" end="0" time="anim-close"/>
 	            </animation>
              
                 <animation type="Conditional" condition="controlgroup(9125).hasfocus">
-	                <effect type="slide" start="0,-200" end="0,0" time="200" delay="400"/>
-	                <effect type="fade" start="0" end="100" time="200" delay="350"/>
+	                <effect type="slide" start="0,-200" end="0,0" time="anim-std" delay="anim-delay" tween="cubic" easing="out"/>
+	                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay"/>
 	            </animation>
 				<!--quick link selector-->
                 <control type="group">
@@ -59,7 +59,7 @@
                         </control>            
                         <control type="button" id="4000">
                             <animation type="Conditional" condition="!String.IsEqual(skin.string(musicQuickLinkValue),special://skin/extras/playlists/recentAlbums.xsp)">
-            					<effect type="fade" start="100" end="33" time="200"/>
+            					<effect type="fade" start="100" end="33" time="anim-std"/>
             	            </animation>
                             <label>31180</label>
                             <texturenofocus></texturenofocus>
@@ -73,7 +73,7 @@
                         </control> 
                         <control type="button" id="4001">
                             <animation type="Conditional" condition="!String.IsEqual(skin.string(musicQuickLinkValue),special://skin/extras/playlists/topAlbums.xsp)">
-            					<effect type="fade" start="100" end="33" time="200"/>
+            					<effect type="fade" start="100" end="33" time="anim-std"/>
             	            </animation>
                             <label>31187</label>
                             <texturenofocus></texturenofocus>
@@ -87,7 +87,7 @@
                         </control>
                         <control type="button" id="4002">
                             <animation type="Conditional" condition="!String.IsEqual(skin.string(musicQuickLinkValue),special://skin/extras/playlists/randomAlbums.xsp)">
-            					<effect type="fade" start="100" end="33" time="200"/>
+            					<effect type="fade" start="100" end="33" time="anim-std"/>
             	            </animation>
                             <label>31181</label>
                             <texturenofocus></texturenofocus>
@@ -216,7 +216,7 @@
 			<!--all albums-->
 			<control type="group" id="9124">
 				<animation type="Conditional" condition="controlgroup(9124).hasfocus | controlgroup(8000).hasfocus | controlgroup(9000).hasfocus | Skin.HasSetting(disableRecentAlbums)">
-	                <effect type="slide" start="0,0" end="0,-576" tween="sine" time="400"/>
+	                <effect type="slide" start="0,0" end="0,-576" time="anim-std" tween="cubic" easing="out"/>
 	            </animation>
 				<control type="label">
 	                <visible>!controlgroup(9000).hasfocus + $EXP[isMusicAlbum] + !$EXP[isMusicArtistCatalogue]</visible>
@@ -240,7 +240,7 @@
 	                <onup>9998</onup>
 	                <onback>9998</onback>
 	                <pagecontrol>60</pagecontrol>
-	                <scrolltime tween="sine">250</scrolltime>
+	                <scrolltime tween="cubic" easing="out">300</scrolltime>
 	                <itemlayout width="293" height="360">
 						<control type="image">
 							<visible>!ListItem.IsParentFolder</visible>
@@ -275,7 +275,7 @@
 	                    </control>
 	                    <control type="textbox">
 	                        <visible>!controlgroup(9000).hasfocus</visible>
-	                        <posx></posx>
+	                        <posx>0</posx>
 	                        <posy>276</posy>
 	                        <width>264</width>
 	                        <height>60</height>
@@ -323,7 +323,7 @@
 		                    </control>
     	                    <control type="textbox">
     	                        <visible>!controlgroup(9000).hasfocus</visible>
-    	                        <posx></posx>
+    	                        <posx>0</posx>
     	                        <posy>276</posy>
     	                        <width>264</width>
     	                        <height>60</height>

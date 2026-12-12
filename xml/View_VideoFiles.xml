@@ -3,12 +3,12 @@
     <include name="videofiles">
         <!--fanart-->
         <control type="group">
-            <visible>String.Contains(Container.folderpath,plugin) + !$EXP[isAddonMovieOrTVshow]</visible>
+            <visible>String.Contains(Container.folderpath,plugin)</visible>
             <control type="image">
                 <include>dimensionsFullscreen</include>
                 <aspectratio scalediffuse="false">stretch</aspectratio>
                 <texture fallback="colors/offblack.png" border="0">$INFO[Listitem.art(fanart)]</texture>
-                <fadetime>500</fadetime>
+                <fadetime>anim-std</fadetime>
                 <colordiffuse>FF555555</colordiffuse>
             </control>
         </control>

@@ -1,36 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
     <defaultcontrol always="true">9999</defaultcontrol>
-    <onload></onload>
     <include>fadeInOut</include>
-	<views>51</views>
+    <views>51</views>
     <controls>
+        <include>globalBackground</include>
         <!--page container group-->
         <control type="group">
-            <include>globalBackground</include>
             <!--shift page for certain modal dialogs-->
             <include>modalDialogContentShift</include>
             <!--Main content listing-->
             <control type="group" id="9999">
                 <include>contentOpen</include>
                 <!--source content-->
-                <include>games</include>
+                <control type="group" id="9500">
+                    <include>games</include>
+                </control>
             </control>
             <!--page scrollbar-->
             <control type="group" id="8000">
-                <visible>Control.IsVisible(60)</visible>
-                <animation effect="fade" start="100" end="0" time="100" condition="!controlgroup(8000).hasfocus">conditional</animation>
-                <control type="scrollbar" id="60">
-                    <posx>54r</posx>
-                    <posy>row-6-begin</posy>
-                    <height>20-row</height>
-                    <onleft>9999</onleft>
-                    <onback>9999</onback>
+                <control type="group">
+                    <visible>Control.IsVisible(60)</visible>
+                    <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8000).hasfocus">conditional</animation>
+                    <control type="scrollbar" id="60">
+                        <posx>54r</posx>
+                        <posy>row-8-begin</posy>
+                        <height>17-row</height>
+                        <onleft>51</onleft>
+                        <onback>51</onback>
+                    </control>
                 </control>
             </control>
-			<!--page header-->
+            <!--page header-->
             <control type="group">
-				<include>pageHeader</include>    
+                <include>gamesPageHeader</include>
             </control>
         </control>
         <!--hub menu-->
@@ -39,7 +42,7 @@
         <include>DebugGrid</include>
         <control type="label">
             <include>WindowID</include>
-            <label>MyGames.xml</label>
+            <label>MyGames.xml quicklink: $INFO[Skin.String(gameQuickLink)] sort: $INFO[Skin.String(gameSort)] items: $INFO[Container(51).NumItems]</label>
         </control>
     </controls>
 </window>

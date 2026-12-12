@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--colour picker, e.g. Settings > Player > Subtitles > Colour (Kodi 20)-->
+<window>
+    <defaultcontrol always="true">6</defaultcontrol>
+    <include>fadeInOut</include>
+    <controls>
+        <include>modalDialog</include>
+        <control type="group">
+            <posx>col-6-begin</posx>
+            <posy>row-5-begin</posy>
+            <include>modalDialogInOutVertical</include>
+            <control type="image">
+                <posx>-12</posx>
+                <posy>-12</posy>
+                <width>888</width>
+                <height>17-row</height>
+                <texture border="24">dialogBackground.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+                <aspectratio>stretch</aspectratio>
+            </control>
+            <control type="image">
+                <posx>0</posx>
+                <posy>0</posy>
+                <width>12-col</width>
+                <height>2-row</height>
+                <texture border="10">masks/menuTitle2.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+                <aspectratio>stretch</aspectratio>
+            </control>
+            <control type="label" id="1">
+                <posx>24</posx>
+                <posy>0</posy>
+                <width>11-col</width>
+                <height>2-row</height>
+                <font>dialogTitle</font>
+                <textcolor>textActive</textcolor>
+            </control>
+            <control type="panel" id="6">
+                <posx>0</posx>
+                <posy>96</posy>
+                <width>12-col</width>
+                <height>10-row</height>
+                <onup>6</onup>
+                <ondown>9001</ondown>
+                <onright>61</onright>
+                <pagecontrol>61</pagecontrol>
+                <scrolltime tween="cubic" easing="out">300</scrolltime>
+                <itemlayout width="144" height="2-row">
+                    <control type="image">
+                        <posx>6</posx>
+                        <posy>6</posy>
+                        <width>132</width>
+                        <height>60</height>
+                        <texture diffuse="masks/menuTitle.png">colors/white.png</texture>
+                        <colordiffuse>$INFO[ListItem.Label2]</colordiffuse>
+                        <aspectratio>stretch</aspectratio>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="144" height="2-row">
+                    <control type="image">
+                        <posx>0</posx>
+                        <posy>0</posy>
+                        <width>144</width>
+                        <height>72</height>
+                        <texture diffuse="masks/menuTitle.png">colors/white.png</texture>
+                        <colordiffuse>highlight</colordiffuse>
+                        <aspectratio>stretch</aspectratio>
+                    </control>
+                    <control type="image">
+                        <posx>6</posx>
+                        <posy>6</posy>
+                        <width>132</width>
+                        <height>60</height>
+                        <texture diffuse="masks/menuTitle.png">colors/white.png</texture>
+                        <colordiffuse>$INFO[ListItem.Label2]</colordiffuse>
+                        <aspectratio>stretch</aspectratio>
+                    </control>
+                </focusedlayout>
+            </control>
+            <control type="scrollbar" id="61">
+                <posx>12-col</posx>
+                <posy>96</posy>
+                <height>10-row</height>
+                <onleft>6</onleft>
+            </control>
+            <control type="label">
+                <posx>24</posx>
+                <posy>13-row</posy>
+                <width>8-col</width>
+                <height>2-row</height>
+                <font>buttonTitle</font>
+                <textcolor>textActive</textcolor>
+                <label>$INFO[Container(6).ListItem.Label]</label>
+            </control>
+            <control type="grouplist" id="9001">
+                <posx>8-col</posx>
+                <posy>13-row</posy>
+                <width>4-col</width>
+                <height>2-row</height>
+                <onup>6</onup>
+                <control type="button" id="7">
+                    <width>4-col</width>
+                    <align>center</align>
+                    <textoffsetx>0</textoffsetx>
+                    <label>222</label>
+                </control>
+            </control>
+        </control>
+        <include>DebugGrid</include>
+        <control type="label">
+            <include>DialogID</include>
+            <label>DialogColorPicker.xml</label>
+        </control>
+    </controls>
+</window>
