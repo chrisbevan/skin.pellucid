@@ -37,9 +37,9 @@
 			</control>
 			<control type="label">
 				<posx>col-10-begin</posx>
-				<posy>208</posy>
+				<posy>270</posy>
 				<width>15-col</width>
-				<height>5-row</height>
+				<height>40</height>
 				<font>menuTitle</font>
 				<aligny>center</aligny>
 				<textcolor>textActive</textcolor>
@@ -269,7 +269,8 @@
 					<width>864</width>
 					<height>69</height>
 					<aspectratio>stretch</aspectratio>
-					<texture border="16">UIControls/rounded.png</texture>
+					<!--square: the track-number and duration caps supply the rounded ends-->
+					<texture>colors/white.png</texture>
 					<bordersize>0</bordersize>
 					<colordiffuse>highlight</colordiffuse>
 				</control>

@@ -1,47 +1,1125 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Game information (custom_gameInfo.xml, window 1120).
-    The games come from plugin.program.mygames, not the library, so Info copies the focused game's details
-    into Window(home) properties game.* and game.art.* and then opens the window.-->
+<!--Game information. One layout, two ways in:
+      Info key: the games plugin marks each game as a video item, so Kodi opens its video information window
+               (DialogVideoInfo.xml), which loads this layout for games and reads ListItem directly.
+      Context menu "Information": the plugin fills Window(home) properties game.* / game.art.* and opens
+               custom_gameInfo.xml (window 1120), which loads the same layout reading those properties.
+    Params: p = property prefix, a = art prefix (both closed with ")"), title = title info label.-->
 <includes>
+    <include name="gameInfoLayout">
+        <param name="p"/>
+        <param name="a"/>
+        <param name="title"/>
+        <definition>
+        <control type="image">
+            <include>dimensionsFullscreen</include>
+            <texture>colors/black.png</texture>
+            <aspectratio>stretch</aspectratio>
+        </control>
+        <control type="image">
+            <visible>!String.IsEmpty($PARAM[a]fanart))</visible>
+            <include>dimensionsFullscreen</include>
+            <aspectratio>scale</aspectratio>
+            <texture background="true">$INFO[$PARAM[a]fanart)]</texture>
+            <colordiffuse>40FFFFFF</colordiffuse>
+        </control>
+        <control type="image">
+            <include>dimensionsFullscreen</include>
+            <texture>vignette.png</texture>
+            <aspectratio>stretch</aspectratio>
+        </control>
+
+        <!--details state: box art (or a landscape image) against the details column-->
+        <control type="group">
+            <animation type="WindowOpen">
+                <effect type="fade" start="0" end="100" delay="anim-delay" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
+            <animation type="Conditional" condition="ControlGroup(99998).HasFocus">
+                <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
+                <effect type="slide" start="0" end="-120,0" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
+            <control type="image">
+                <visible>!String.IsEmpty($PARAM[a]poster))</visible>
+                <posx>col-1-begin</posx>
+                <posy>row-3-begin</posy>
+                <width>1056</width>
+                <height>756</height>
+                <aspectratio align="right">keep</aspectratio>
+                <fadetime>anim-std</fadetime>
+                <texture>$INFO[$PARAM[a]poster)]</texture>
+            </control>
+            <control type="image">
+                <visible>String.IsEmpty($PARAM[a]poster))</visible>
+                <posx>col-1-begin</posx>
+                <posy>row-3-begin</posy>
+                <width>1056</width>
+                <height>756</height>
+                <aspectratio align="right">keep</aspectratio>
+                <fadetime>anim-std</fadetime>
+                <texture>$INFO[$PARAM[a]landscape)]</texture>
+            </control>
+            <control type="image">
+                <posx>col-1-begin</posx>
+                <posy>886</posy>
+                <width>5-col</width>
+                <height>140</height>
+                <aspectratio align="left" aligny="center">keep</aspectratio>
+                <texture>$INFO[$PARAM[a]clearlogo)]</texture>
+            </control>
+        </control>
+
+        <!--gallery state-->
+        <control type="group">
+            <animation type="Conditional" condition="!ControlGroup(99998).HasFocus">
+                <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
+            <animation type="Conditional" condition="ControlGroup(99998).HasFocus">
+                <effect type="fade" start="0" end="100" time="anim-std" tween="sine" easing="inout"/>
+                <effect type="slide" start="120,0" end="0" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
+            <control type="grouplist" id="99998">
+                <posx>col-1-begin</posx>
+                <posy>row-3-begin</posy>
+                <width>1728</width>
+                <height>756</height>
+                <orientation>horizontal</orientation>
+                <itemgap>48</itemgap>
+                <scrolltime tween="sine" easing="inout">550</scrolltime>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <onup>8000</onup>
+                <ondown>8000</ondown>
+                <onback>8000</onback>
+            <control type="group" id="99821">
+                <visible>!String.IsEmpty($PARAM[a]poster))</visible>
+                <width>576</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99831)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>576</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]poster)]</texture>
+                </control>
+                <control type="button" id="99831">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>576</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>noop</onleft>
+                    <onright>99822</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99822">
+                <visible>!String.IsEmpty($PARAM[a]back))</visible>
+                <width>576</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99832)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>576</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]back)]</texture>
+                </control>
+                <control type="button" id="99832">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>576</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99821</onleft>
+                    <onright>99823</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99823">
+                <visible>!String.IsEmpty($PARAM[a]box3d))</visible>
+                <width>576</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99833)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>576</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]box3d)]</texture>
+                </control>
+                <control type="button" id="99833">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>576</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99822</onleft>
+                    <onright>99824</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99824">
+                <visible>!String.IsEmpty($PARAM[a]fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99834)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[$PARAM[a]fanart)]</texture>
+                </control>
+                <control type="button" id="99834">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99823</onleft>
+                    <onright>99841</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99841">
+                <visible>!String.IsEmpty($PARAM[a]fanart1)) + !String.IsEqual($PARAM[a]fanart1),$PARAM[a]fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99851)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]fanart1)]</texture>
+                </control>
+                <control type="button" id="99851">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99824</onleft>
+                    <onright>99842</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99842">
+                <visible>!String.IsEmpty($PARAM[a]fanart2)) + !String.IsEqual($PARAM[a]fanart2),$PARAM[a]fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99852)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]fanart2)]</texture>
+                </control>
+                <control type="button" id="99852">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99841</onleft>
+                    <onright>99843</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99843">
+                <visible>!String.IsEmpty($PARAM[a]fanart3)) + !String.IsEqual($PARAM[a]fanart3),$PARAM[a]fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99853)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]fanart3)]</texture>
+                </control>
+                <control type="button" id="99853">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99842</onleft>
+                    <onright>99844</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99844">
+                <visible>!String.IsEmpty($PARAM[a]fanart4)) + !String.IsEqual($PARAM[a]fanart4),$PARAM[a]fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99854)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]fanart4)]</texture>
+                </control>
+                <control type="button" id="99854">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99843</onleft>
+                    <onright>99845</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99845">
+                <visible>!String.IsEmpty($PARAM[a]fanart5)) + !String.IsEqual($PARAM[a]fanart5),$PARAM[a]fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99855)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]fanart5)]</texture>
+                </control>
+                <control type="button" id="99855">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99844</onleft>
+                    <onright>99846</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99846">
+                <visible>!String.IsEmpty($PARAM[a]fanart6)) + !String.IsEqual($PARAM[a]fanart6),$PARAM[a]fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99856)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]fanart6)]</texture>
+                </control>
+                <control type="button" id="99856">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99845</onleft>
+                    <onright>99847</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99847">
+                <visible>!String.IsEmpty($PARAM[a]fanart7)) + !String.IsEqual($PARAM[a]fanart7),$PARAM[a]fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99857)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]fanart7)]</texture>
+                </control>
+                <control type="button" id="99857">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99846</onleft>
+                    <onright>99848</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99848">
+                <visible>!String.IsEmpty($PARAM[a]fanart8)) + !String.IsEqual($PARAM[a]fanart8),$PARAM[a]fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99858)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]fanart8)]</texture>
+                </control>
+                <control type="button" id="99858">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99847</onleft>
+                    <onright>99849</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99849">
+                <visible>!String.IsEmpty($PARAM[a]fanart9)) + !String.IsEqual($PARAM[a]fanart9),$PARAM[a]fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99859)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]fanart9)]</texture>
+                </control>
+                <control type="button" id="99859">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99848</onleft>
+                    <onright>99825</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99825">
+                <visible>!String.IsEmpty($PARAM[a]landscape)) + !String.IsEqual($PARAM[a]landscape),$PARAM[a]fanart)) + !String.IsEqual($PARAM[a]landscape),$PARAM[a]fanart1))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99835)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]landscape)]</texture>
+                </control>
+                <control type="button" id="99835">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99849</onleft>
+                    <onright>99826</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99826">
+                <visible>!String.IsEmpty($PARAM[a]mix))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99836)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]mix)]</texture>
+                </control>
+                <control type="button" id="99836">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99825</onleft>
+                    <onright>99827</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99827">
+                <visible>!String.IsEmpty($PARAM[a]header)) + !String.IsEqual($PARAM[a]header),$PARAM[a]fanart)) + !String.IsEqual($PARAM[a]header),$PARAM[a]landscape))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99837)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>64</posy>
+                    <width>1344</width>
+                    <height>628</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]header)]</texture>
+                </control>
+                <control type="button" id="99837">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99826</onleft>
+                    <onright>99828</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99828">
+                <visible>!String.IsEmpty($PARAM[a]discart))</visible>
+                <width>756</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99838)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>756</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[$PARAM[a]discart)]</texture>
+                </control>
+                <control type="button" id="99838">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>756</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99827</onleft>
+                    <onright>noop</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            </control>
+            <control type="grouplist">
+                <posx>0</posx>
+                <posy>918</posy>
+                <width>fullscreenWidth</width>
+                <height>6</height>
+                <orientation>horizontal</orientation>
+                <align>center</align>
+                <itemgap>10</itemgap>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]poster)) + Control.HasFocus(99831)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]poster)) + !Control.HasFocus(99831)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]back)) + Control.HasFocus(99832)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]back)) + !Control.HasFocus(99832)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]box3d)) + Control.HasFocus(99833)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]box3d)) + !Control.HasFocus(99833)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart)) + Control.HasFocus(99834)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart)) + !Control.HasFocus(99834)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart1)) + !String.IsEqual($PARAM[a]fanart1),$PARAM[a]fanart)) + Control.HasFocus(99851)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart1)) + !String.IsEqual($PARAM[a]fanart1),$PARAM[a]fanart)) + !Control.HasFocus(99851)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart2)) + !String.IsEqual($PARAM[a]fanart2),$PARAM[a]fanart)) + Control.HasFocus(99852)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart2)) + !String.IsEqual($PARAM[a]fanart2),$PARAM[a]fanart)) + !Control.HasFocus(99852)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart3)) + !String.IsEqual($PARAM[a]fanart3),$PARAM[a]fanart)) + Control.HasFocus(99853)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart3)) + !String.IsEqual($PARAM[a]fanart3),$PARAM[a]fanart)) + !Control.HasFocus(99853)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart4)) + !String.IsEqual($PARAM[a]fanart4),$PARAM[a]fanart)) + Control.HasFocus(99854)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart4)) + !String.IsEqual($PARAM[a]fanart4),$PARAM[a]fanart)) + !Control.HasFocus(99854)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart5)) + !String.IsEqual($PARAM[a]fanart5),$PARAM[a]fanart)) + Control.HasFocus(99855)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart5)) + !String.IsEqual($PARAM[a]fanart5),$PARAM[a]fanart)) + !Control.HasFocus(99855)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart6)) + !String.IsEqual($PARAM[a]fanart6),$PARAM[a]fanart)) + Control.HasFocus(99856)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart6)) + !String.IsEqual($PARAM[a]fanart6),$PARAM[a]fanart)) + !Control.HasFocus(99856)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart7)) + !String.IsEqual($PARAM[a]fanart7),$PARAM[a]fanart)) + Control.HasFocus(99857)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart7)) + !String.IsEqual($PARAM[a]fanart7),$PARAM[a]fanart)) + !Control.HasFocus(99857)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart8)) + !String.IsEqual($PARAM[a]fanart8),$PARAM[a]fanart)) + Control.HasFocus(99858)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart8)) + !String.IsEqual($PARAM[a]fanart8),$PARAM[a]fanart)) + !Control.HasFocus(99858)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart9)) + !String.IsEqual($PARAM[a]fanart9),$PARAM[a]fanart)) + Control.HasFocus(99859)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]fanart9)) + !String.IsEqual($PARAM[a]fanart9),$PARAM[a]fanart)) + !Control.HasFocus(99859)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]landscape)) + !String.IsEqual($PARAM[a]landscape),$PARAM[a]fanart)) + !String.IsEqual($PARAM[a]landscape),$PARAM[a]fanart1)) + Control.HasFocus(99835)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]landscape)) + !String.IsEqual($PARAM[a]landscape),$PARAM[a]fanart)) + !String.IsEqual($PARAM[a]landscape),$PARAM[a]fanart1)) + !Control.HasFocus(99835)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]mix)) + Control.HasFocus(99836)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]mix)) + !Control.HasFocus(99836)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]header)) + !String.IsEqual($PARAM[a]header),$PARAM[a]fanart)) + !String.IsEqual($PARAM[a]header),$PARAM[a]landscape)) + Control.HasFocus(99837)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]header)) + !String.IsEqual($PARAM[a]header),$PARAM[a]fanart)) + !String.IsEqual($PARAM[a]header),$PARAM[a]landscape)) + !Control.HasFocus(99837)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]discart)) + Control.HasFocus(99838)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[a]discart)) + !Control.HasFocus(99838)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+            </control>
+        </control>
+
+        <!--details column-->
+        <control type="group">
+            <posx>1200</posx>
+            <posy>0</posy>
+            <animation type="WindowOpen">
+                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
+                <effect type="slide" start="800" end="0" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
+            </animation>
+            <animation type="WindowClose">
+                <effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
+                <effect type="slide" start="0" end="900" time="anim-close" tween="sine" easing="inout"/>
+            </animation>
+            <animation type="Conditional" condition="![Control.HasFocus(8001) | Control.HasFocus(8002) | Control.HasFocus(61)]">
+                <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
+                <effect type="slide" start="0" end="900" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
+            <control type="image">
+                <posx>0</posx>
+                <posy>0</posy>
+                <width>10-col</width>
+                <height>fullscreenHeight</height>
+                <texture>colors/black.png</texture>
+                <colordiffuse>scrimMedium</colordiffuse>
+            </control>
+            <control type="label">
+                <posx>24</posx>
+                <posy>48</posy>
+                <width>648</width>
+                <height>115</height>
+                <aligny>center</aligny>
+                <font>largeTitle</font>
+                <textcolor>textActive</textcolor>
+                <wrapmultiline>true</wrapmultiline>
+                <label>$INFO[$PARAM[title]]</label>
+            </control>
+            <!--details: only the ones the game has-->
+            <control type="panel">
+                <posx>12</posx>
+                <posy>180</posy>
+                <width>10-col</width>
+                <height>304</height>
+                <enable>false</enable>
+                <itemlayout width="5-col-gutter" height="76">
+                    <control type="label">
+                        <posx>12</posx>
+                        <posy>0</posy>
+                        <width>320</width>
+                        <font>itemSubTitle</font>
+                        <textcolor>highlightText</textcolor>
+                        <label>[B]$INFO[ListItem.Label][/B]</label>
+                    </control>
+                    <control type="label">
+                        <posx>12</posx>
+                        <posy>30</posy>
+                        <width>320</width>
+                        <font>itemSubTitle</font>
+                        <textcolor>textActive</textcolor>
+                        <label>[B]$INFO[ListItem.Label2][/B]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout/>
+                <content>
+                    <item>
+                        <visible>!String.IsEmpty($PARAM[p]platform))</visible>
+                        <label>$LOCALIZE[31290]</label>
+                        <label2>$INFO[$PARAM[p]platform)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty($PARAM[p]year))</visible>
+                        <label>$LOCALIZE[562]</label>
+                        <label2>$INFO[$PARAM[p]year)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty($PARAM[p]genre))</visible>
+                        <label>$LOCALIZE[515]</label>
+                        <label2>$INFO[$PARAM[p]genre)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty($PARAM[p]developer))</visible>
+                        <label>$LOCALIZE[31291]</label>
+                        <label2>$INFO[$PARAM[p]developer)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty($PARAM[p]publisher))</visible>
+                        <label>$LOCALIZE[31292]</label>
+                        <label2>$INFO[$PARAM[p]publisher)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty($PARAM[p]players))</visible>
+                        <label>$LOCALIZE[31293]</label>
+                        <label2>$INFO[$PARAM[p]players)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty($PARAM[p]rating))</visible>
+                        <label>$LOCALIZE[563]</label>
+                        <label2>$INFO[$PARAM[p]rating)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty($PARAM[p]lastplayed))</visible>
+                        <label>$LOCALIZE[568]</label>
+                        <label2>$INFO[$PARAM[p]lastplayed)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty($PARAM[p]playtime))</visible>
+                        <label>$LOCALIZE[31294]</label>
+                        <label2>$INFO[$PARAM[p]playtime)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty($PARAM[p]playcount))</visible>
+                        <label>$LOCALIZE[567]</label>
+                        <label2>$INFO[$PARAM[p]playcount)]</label2>
+                    </item>
+                </content>
+            </control>
+            <control type="textbox">
+                <posx>24</posx>
+                <posy>500</posy>
+                <width>8-col</width>
+                <height>416</height>
+                <font>textbox</font>
+                <textcolor>textActive</textcolor>
+                <pagecontrol>61</pagecontrol>
+                <autoscroll>false</autoscroll>
+                <label fallback="31205">$INFO[$PARAM[p]plot)]</label>
+            </control>
+            <control type="scrollbar" id="61">
+                <posx>12r</posx>
+                <posy>528</posy>
+                <width>6</width>
+                <height>360</height>
+                <texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
+                <texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
+                <texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
+                <onleft>8000</onleft>
+                <ondown>8000</ondown>
+            </control>
+            <control type="grouplist" id="8000">
+                <posx>24</posx>
+                <posy>948</posy>
+                <width>10-col</width>
+                <height>2-row</height>
+                <orientation>horizontal</orientation>
+                <itemgap>12</itemgap>
+                <onup>61</onup>
+                <onleft condition="Control.IsVisible(99821)">SetFocus(99831)</onleft>
+                <onleft condition="Control.IsVisible(99822)">SetFocus(99832)</onleft>
+                <onleft condition="Control.IsVisible(99823)">SetFocus(99833)</onleft>
+                <onleft condition="!Control.IsVisible(99821) + !Control.IsVisible(99822) + !Control.IsVisible(99823)">99998</onleft>
+                <control type="button" id="8001">
+                    <width>4-col</width>
+                    <font>thumbTitle</font>
+                    <align>center</align>
+                    <textoffsetx>0</textoffsetx>
+                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
+                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
+                    <focusedcolor>focusText</focusedcolor>
+                    <label>208</label>
+                    <onclick>Dialog.Close(all,true)</onclick>
+                    <onclick>RunPlugin($INFO[$PARAM[p]launch)])</onclick>
+                </control>
+                <control type="togglebutton" id="8002">
+                    <visible>!String.IsEmpty($PARAM[p]togglefavourite))</visible>
+                    <width>5-col</width>
+                    <font>thumbTitle</font>
+                    <align>center</align>
+                    <textoffsetx>0</textoffsetx>
+                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
+                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
+                    <alttexturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</alttexturefocus>
+                    <alttexturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</alttexturenofocus>
+                    <focusedcolor>focusText</focusedcolor>
+                    <label>14076</label>
+                    <altlabel>14077</altlabel>
+                    <!--favourite now = favourite when opened, flipped if toggled in this window (game.favflip)-->
+                    <usealttexture>[!String.IsEmpty($PARAM[p]favourite)) + String.IsEmpty(Window(home).Property(game.favflip))] | [String.IsEmpty($PARAM[p]favourite)) + !String.IsEmpty(Window(home).Property(game.favflip))]</usealttexture>
+                    <onclick>RunPlugin($INFO[$PARAM[p]togglefavourite)])</onclick>
+                    <onclick condition="String.IsEmpty(Window(home).Property(game.favflip))">SetProperty(game.favflip,1,home)</onclick>
+                    <onclick condition="!String.IsEmpty(Window(home).Property(game.favflip))">ClearProperty(game.favflip,home)</onclick>
+                </control>
+            </control>
+        </control>
+
+        <control type="label">
+            <posx>col-1-begin</posx>
+            <posy>1014</posy>
+            <width>24-col</width>
+            <height>1-row</height>
+            <align>center</align>
+            <font>smallStrong</font>
+            <textcolor>textSecondary</textcolor>
+            <label>$INFO[$PARAM[p]platform)]</label>
+            <visible>ControlGroup(99998).HasFocus</visible>
+        </control>
+            </definition>
+    </include>
+    <!--fallback for the Info key: only runs if Kodi passes Info on to the list-->
     <include name="gameInfoOpen">
         <param name="container"/>
         <definition>
-            <oninfo>SetProperty(game.title,$ESCINFO[Container($PARAM[container]).ListItem.Label],home)</oninfo>
-            <oninfo>SetProperty(game.platform,$ESCINFO[Container($PARAM[container]).ListItem.Property(platform)],home)</oninfo>
-            <oninfo>SetProperty(game.year,$ESCINFO[Container($PARAM[container]).ListItem.Property(year)],home)</oninfo>
-            <oninfo>SetProperty(game.plot,$ESCINFO[Container($PARAM[container]).ListItem.Property(plot)],home)</oninfo>
-            <oninfo>SetProperty(game.developer,$ESCINFO[Container($PARAM[container]).ListItem.Property(developer)],home)</oninfo>
-            <oninfo>SetProperty(game.publisher,$ESCINFO[Container($PARAM[container]).ListItem.Property(publisher)],home)</oninfo>
-            <oninfo>SetProperty(game.genre,$ESCINFO[Container($PARAM[container]).ListItem.Property(genre)],home)</oninfo>
-            <oninfo>SetProperty(game.players,$ESCINFO[Container($PARAM[container]).ListItem.Property(players)],home)</oninfo>
-            <oninfo>SetProperty(game.rating,$ESCINFO[Container($PARAM[container]).ListItem.Property(rating)],home)</oninfo>
-            <oninfo>SetProperty(game.playcount,$ESCINFO[Container($PARAM[container]).ListItem.Property(playcount)],home)</oninfo>
-            <oninfo>SetProperty(game.playtime,$ESCINFO[Container($PARAM[container]).ListItem.Property(playtime)],home)</oninfo>
-            <oninfo>SetProperty(game.lastplayed,$ESCINFO[Container($PARAM[container]).ListItem.Property(lastplayed)],home)</oninfo>
-            <oninfo>SetProperty(game.favourite,$ESCINFO[Container($PARAM[container]).ListItem.Property(favourite)],home)</oninfo>
-            <oninfo>SetProperty(game.launch,$ESCINFO[Container($PARAM[container]).ListItem.Property(launch)],home)</oninfo>
-            <oninfo>SetProperty(game.togglefavourite,$ESCINFO[Container($PARAM[container]).ListItem.Property(togglefavourite)],home)</oninfo>
-            <oninfo>SetProperty(game.source,$ESCINFO[Container($PARAM[container]).ListItem.Property(source)],home)</oninfo>
-            <oninfo>SetProperty(game.art.poster,$ESCINFO[Container($PARAM[container]).ListItem.Art(poster)],home)</oninfo>
-            <oninfo>SetProperty(game.art.fanart,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart)],home)</oninfo>
-            <oninfo>SetProperty(game.art.landscape,$ESCINFO[Container($PARAM[container]).ListItem.Art(landscape)],home)</oninfo>
-            <oninfo>SetProperty(game.art.clearlogo,$ESCINFO[Container($PARAM[container]).ListItem.Art(clearlogo)],home)</oninfo>
-            <oninfo>SetProperty(game.art.back,$ESCINFO[Container($PARAM[container]).ListItem.Art(back)],home)</oninfo>
-            <oninfo>SetProperty(game.art.box3d,$ESCINFO[Container($PARAM[container]).ListItem.Art(box3d)],home)</oninfo>
-            <oninfo>SetProperty(game.art.discart,$ESCINFO[Container($PARAM[container]).ListItem.Art(discart)],home)</oninfo>
-            <oninfo>SetProperty(game.art.mix,$ESCINFO[Container($PARAM[container]).ListItem.Art(mix)],home)</oninfo>
-            <oninfo>SetProperty(game.art.hero,$ESCINFO[Container($PARAM[container]).ListItem.Art(hero)],home)</oninfo>
-            <oninfo>SetProperty(game.art.header,$ESCINFO[Container($PARAM[container]).ListItem.Art(header)],home)</oninfo>
-            <oninfo>SetProperty(game.art.fanart1,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart1)],home)</oninfo>
-            <oninfo>SetProperty(game.art.fanart2,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart2)],home)</oninfo>
-            <oninfo>SetProperty(game.art.fanart3,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart3)],home)</oninfo>
-            <oninfo>SetProperty(game.art.fanart4,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart4)],home)</oninfo>
-            <oninfo>SetProperty(game.art.fanart5,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart5)],home)</oninfo>
-            <oninfo>SetProperty(game.art.fanart6,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart6)],home)</oninfo>
-            <oninfo>SetProperty(game.art.fanart7,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart7)],home)</oninfo>
-            <oninfo>SetProperty(game.art.fanart8,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart8)],home)</oninfo>
-            <oninfo>SetProperty(game.art.fanart9,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart9)],home)</oninfo>
-            <oninfo>ActivateWindow(1120)</oninfo>
+            <oninfo>RunPlugin($INFO[Container($PARAM[container]).ListItem.Property(info)])</oninfo>
         </definition>
+    </include>
+    <include name="gameInfoVideoDialog">
+        <include content="gameInfoLayout">
+            <param name="p" value="ListItem.Property("/>
+            <param name="a" value="ListItem.Art("/>
+            <param name="title" value="ListItem.Label"/>
+        </include>
     </include>
 </includes>

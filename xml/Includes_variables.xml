@@ -59,12 +59,17 @@
     </variable>
     <!--offset song view, show artist / album if parent view is active-->
     <variable name="songViewArtist">
-        <value condition="ListItem.IsParentFolder">$INFO[ListItem(1).Artist] $INFO[ListItem(1).Year,(,)]</value>
-        <value>$INFO[ListItem.Artist] $INFO[ListItem.Year,(,)]</value>
+        <value condition="ListItem.IsParentFolder">$INFO[ListItem(1).Artist]</value>
+        <value>$INFO[ListItem.Artist]</value>
     </variable>
+    <!--album title, then its year in brackets: the song's year, else its original or release date-->
     <variable name="songViewAlbum">
-        <value condition="ListItem.IsParentFolder">$INFO[ListItem(1).Album]</value>
-        <value>$INFO[ListItem.Album]</value>
+        <value condition="ListItem.IsParentFolder + !String.IsEmpty(ListItem(1).Year)">$INFO[ListItem(1).Album]$INFO[ListItem(1).Year, (,)]</value>
+        <value condition="ListItem.IsParentFolder + !String.IsEmpty(ListItem(1).OriginalDate)">$INFO[ListItem(1).Album]$INFO[ListItem(1).OriginalDate, (,)]</value>
+        <value condition="ListItem.IsParentFolder">$INFO[ListItem(1).Album]$INFO[ListItem(1).ReleaseDate, (,)]</value>
+        <value condition="!String.IsEmpty(ListItem.Year)">$INFO[ListItem.Album]$INFO[ListItem.Year, (,)]</value>
+        <value condition="!String.IsEmpty(ListItem.OriginalDate)">$INFO[ListItem.Album]$INFO[ListItem.OriginalDate, (,)]</value>
+        <value>$INFO[ListItem.Album]$INFO[ListItem.ReleaseDate, (,)]</value>
     </variable>
     <variable name="songViewThumb">
         <value condition="ListItem.IsParentFolder">$INFO[ListItem(1).art(thumb)]</value>
@@ -84,11 +89,6 @@
         <value condition="String.IsEqual(ListItem.FileExtension,mp3) | String.IsEqual(ListItem.FileExtension,flac) | String.IsEqual(ListItem.FileExtension,m4a) | String.IsEqual(ListItem.FileExtension,ogg) | String.IsEqual(ListItem.FileExtension,opus) | String.IsEqual(ListItem.FileExtension,wav) | String.IsEqual(ListItem.FileExtension,aac) | String.IsEqual(ListItem.FileExtension,wma) | String.IsEqual(ListItem.FileExtension,alac)"></value>
         <value condition="String.IsEqual(ListItem.FileExtension,zip) | String.IsEqual(ListItem.FileExtension,rar) | String.IsEqual(ListItem.FileExtension,7z) | String.IsEqual(ListItem.FileExtension,gz) | String.IsEqual(ListItem.FileExtension,tar) | String.IsEqual(ListItem.FileExtension,bz2) | String.IsEqual(ListItem.FileExtension,xz)"></value>
         <value></value>
-    </variable>
-    <!--game information: favourite button-->
-    <variable name="gameInfoFavouriteLabel">
-        <value condition="String.IsEmpty(Window(home).Property(game.favourite))">$LOCALIZE[14076]</value>
-        <value>$LOCALIZE[14077]</value>
     </variable>
     <!--settings section icon-->
     <variable name="settingsSectionGlyph">

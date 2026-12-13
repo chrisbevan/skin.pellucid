@@ -1,173 +1,239 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--Settings dialog: used by Kodi for the playback settings (subtitles, audio, video) and many others
+    (PVR timers, media sources, lock settings, smart playlist rules ...).
+    Kodi: heading 2, settings into grouplist 5 from the templates (Includes_settings.xml), help text 6,
+    OK 28, Cancel 29, Reset / custom 30 (Kodi shows the ones a dialog uses).
+    The Subtitles / Audio / Video tabs only appear for the three playback settings windows.-->
 <window>
     <defaultcontrol>5</defaultcontrol>
     <include>fadeInOut</include>
     <controls>
-        <!--background-->
         <include condition="!Player.HasVideo">globalBackground</include>
+        <control type="image">
+            <visible>Player.HasVideo</visible>
+            <include>dimensionsFullscreen</include>
+            <texture>colors/black.png</texture>
+            <colordiffuse>scrimMedium</colordiffuse>
+        </control>
         <control type="group">
-            <animation type="conditional" condition="Window.IsVisible(sliderdialog) | window.isvisible(selectdialog) | window.isactive(subtitlesearch)" reversible="false">
+            <posx>384</posx>
+            <posy>69</posy>
+            <!--step back while a slider, list or subtitle search opens on top-->
+            <animation type="Conditional" condition="Window.IsVisible(sliderdialog) | Window.IsVisible(selectdialog) | Window.IsActive(subtitlesearch)" reversible="false">
                 <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
             </animation>
-            <posx>col-7-begin</posx>
-            <posy>row-4-begin</posy>
-            <!--animations-->
+            <animation type="WindowOpen">
+                <effect type="zoom" start="96" end="100" center="960,540" time="anim-std" tween="sine" easing="out"/>
+            </animation>
             <control type="image">
-                <posx>-12</posx>
-                <posy>-12</posy>
-                <width>888</width>
-                <height>768</height>
-                <texture border="24">dialogBackground.png</texture>
-                <colordiffuse>overlay</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-            <control type="image">
-				<visible>player.hasvideo</visible>
-                <posx>-12</posx>
-                <posy>-12</posy>
-                <width>888</width>
-                <height>768</height>
-                <texture border="24">dialogBackground.png</texture>
-                <colordiffuse>scrimMedium</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-			<control type="image">
                 <posx>0</posx>
                 <posy>0</posy>
-                <width>12-col</width>
-                <height>71</height>
-                <texture border="10">masks/menuTitle2.png</texture>
+                <width>1152</width>
+                <height>942</height>
+                <texture border="16">UIControls/rounded.png</texture>
+                <colordiffuse>panel</colordiffuse>
+            </control>
+            <control type="image">
+                <posx>0</posx>
+                <posy>24</posy>
+                <width>5</width>
+                <height>56</height>
+                <texture>colors/white.png</texture>
                 <colordiffuse>highlight</colordiffuse>
-                <aspectratio>stretch</aspectratio>
+            </control>
+            <control type="label" id="2">
+                <posx>48</posx>
+                <posy>20</posy>
+                <width>1056</width>
+                <height>64</height>
+                <aligny>center</aligny>
+                <font>sectionTitle</font>
+                <textcolor>textActive</textcolor>
+            </control>
+            <!--playback settings tabs-->
+            <control type="grouplist" id="4500">
+                <visible>[Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings)]</visible>
+                <posx>48</posx>
+                <posy>112</posy>
+                <width>1056</width>
+                <height>52</height>
+                <orientation>horizontal</orientation>
+                <itemgap>12</itemgap>
+                <ondown>5</ondown>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <control type="togglebutton" id="4501">
+                    <width>176</width>
+                    <height>52</height>
+                    <align>center</align>
+                    <textoffsetx>0</textoffsetx>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <alttexturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</alttexturefocus>
+                    <alttexturenofocus colordiffuse="highlight" border="16">UIControls/rounded.png</alttexturenofocus>
+                    <usealttexture>Window.IsActive(osdsubtitlesettings)</usealttexture>
+                    <label>$LOCALIZE[287]</label>
+                    <altlabel>$LOCALIZE[287]</altlabel>
+                    <onclick>Dialog.Close(osdaudiosettings,force)</onclick>
+                    <onclick>Dialog.Close(osdvideosettings,force)</onclick>
+                    <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+                </control>
+                <control type="togglebutton" id="4502">
+                    <width>176</width>
+                    <height>52</height>
+                    <align>center</align>
+                    <textoffsetx>0</textoffsetx>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <alttexturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</alttexturefocus>
+                    <alttexturenofocus colordiffuse="highlight" border="16">UIControls/rounded.png</alttexturenofocus>
+                    <usealttexture>Window.IsActive(osdaudiosettings)</usealttexture>
+                    <label>$LOCALIZE[292]</label>
+                    <altlabel>$LOCALIZE[292]</altlabel>
+                    <onclick>Dialog.Close(osdvideosettings,force)</onclick>
+                    <onclick>Dialog.Close(osdsubtitlesettings,force)</onclick>
+                    <onclick>ActivateWindow(osdaudiosettings)</onclick>
+                </control>
+                <control type="togglebutton" id="4503">
+                    <width>176</width>
+                    <height>52</height>
+                    <align>center</align>
+                    <textoffsetx>0</textoffsetx>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <alttexturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</alttexturefocus>
+                    <alttexturenofocus colordiffuse="highlight" border="16">UIControls/rounded.png</alttexturenofocus>
+                    <usealttexture>Window.IsActive(osdvideosettings)</usealttexture>
+                    <label>$LOCALIZE[291]</label>
+                    <altlabel>$LOCALIZE[291]</altlabel>
+                    <onclick>Dialog.Close(osdaudiosettings,force)</onclick>
+                    <onclick>Dialog.Close(osdsubtitlesettings,force)</onclick>
+                    <onclick>ActivateWindow(osdvideosettings)</onclick>
+                </control>
+            </control>
+            <!--settings: start under the tabs, or under the title when there are none-->
+            <control type="group">
+                <animation type="Conditional" condition="![Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings)]">
+                    <effect type="slide" start="0,-76" end="0,-76" time="0"/>
+                </animation>
+                <control type="grouplist" id="5">
+                    <posx>24</posx>
+                    <posy>196</posy>
+                    <width>1056</width>
+                    <height>476</height>
+                    <orientation>vertical</orientation>
+                    <itemgap>4</itemgap>
+                    <pagecontrol>60</pagecontrol>
+                    <onup condition="[Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings)]">4500</onup>
+                    <onup condition="![Window.IsActive(osdsubtitlesettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdvideosettings)]">noop</onup>
+                    <onright>60</onright>
+                    <onleft>noop</onleft>
+                    <ondown>9000</ondown>
+                </control>
+                <control type="scrollbar" id="60">
+                    <posx>1113</posx>
+                    <posy>314</posy>
+                    <width>6</width>
+                    <height>240</height>
+                    <texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
+                    <texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
+                    <texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
+                    <onleft>5</onleft>
+                </control>
+            </control>
+            <!--help for the focused setting-->
+            <control type="image">
+                <posx>48</posx>
+                <posy>696</posy>
+                <width>1056</width>
+                <height>2</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
             </control>
             <control type="label">
-                <posx>24</posx>
-                <posy>0</posy>
-                <width>16-col-gutter</width>
-                <height>2-row</height>
+                <posx>48</posx>
+                <posy>712</posy>
+                <width>1056</width>
+                <height>36</height>
                 <aligny>center</aligny>
-                <font>dialogTitle</font>
+                <font>smallStrong</font>
                 <textcolor>textActive</textcolor>
-                <shadowcolor></shadowcolor>
-                <label>Settings</label>
+                <label>$INFO[System.CurrentControl]</label>
             </control>
-            <!--settings selector-->
-            <control type="grouplist" id="4500">
-                <posx>0</posx>
-                <posy>78</posy>
-                <orientation>horizontal</orientation>
-                <itemgap>0</itemgap>
-                <ondown>5</ondown>
-                <control type="button" id="4501">
-                    <animation type="Conditional" condition="!window.isactive(osdsubtitlesettings) + !control.hasfocus(4501)">
-    					<effect type="fade" start="100" end="33" time="anim-std" tween="sine" easing="inout"/>
-    	            </animation>
-                    <label>Subtitles</label>
-                    <width>4-col</width>
-                    <align>center</align>
-                    <textoffsetx>0</textoffsetx>
-                    <texturenofocus colordiffuse="scrimLight">colors/black.png</texturenofocus>
-                    <onclick>dialog.close(osdaudiosettings,force)</onclick>
-                    <onclick>dialog.close(osdvideosettings,force)</onclick>
-                    <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
-                </control> 
-                <control type="button" id="4502">
-                    <animation type="Conditional" condition="!window.isactive(osdaudiosettings) + !control.hasfocus(4502)">
-    					<effect type="fade" start="100" end="33" time="anim-std" tween="sine" easing="inout"/>
-    	            </animation>
-                    <label>Audio</label>
-                    <width>4-col</width>
-                    <align>center</align>
-                    <textoffsetx>0</textoffsetx>
-                    <texturenofocus colordiffuse="scrimLight">colors/black.png</texturenofocus>
-                    <onclick>dialog.close(osdvideosettings,force)</onclick>
-                    <onclick>dialog.close(osdsubtitlesettings,force)</onclick>
-                    <onclick>ActivateWindow(osdaudiosettings)</onclick>
-                </control> 
-                <control type="button" id="4503">
-                    <animation type="Conditional" condition="!window.isactive(osdvideosettings) + !control.hasfocus(4503)">
-    					<effect type="fade" start="100" end="33" time="anim-std" tween="sine" easing="inout"/>
-    	            </animation>
-                    <label>Video</label>
-                    <width>4-col</width>
-                    <align>center</align>
-                    <textoffsetx>0</textoffsetx>
-                    <texturenofocus colordiffuse="scrimLight">colors/black.png</texturenofocus>
-                    <onclick>dialog.close(osdaudiosettings,force)</onclick>
-                    <onclick>dialog.close(osdsubtitlesettings,force)</onclick>
-                    <onclick>ActivateWindow(osdvideosettings)</onclick>
-                </control>  
+            <control type="textbox" id="6">
+                <posx>48</posx>
+                <posy>752</posy>
+                <width>1056</width>
+                <height>78</height>
+                <font>textbox</font>
+                <textcolor>textSecondary</textcolor>
+                <autoscroll time="3000" delay="6000" repeat="6000">true</autoscroll>
             </control>
-            <control type="grouplist" id="5">
-                <description>control area</description>
-                <posx>0</posx>
-                <posy>160</posy>
-                <width>12-col</width>
-                <height>556</height>
-                <onright>9000</onright>
-                <onup>4501</onup>
-                <onback>4501</onback>
-            </control>
-            <control type="button" id="7">
-                <description>Default Button</description>
-            </control>
-            <control type="radiobutton" id="8">
-                <description>Default RadioButton</description>
-            </control>
-            <control type="spincontrolex" id="9">
-                <description>Default SpinControlex</description>
-            </control>
-            <control type="edit" id="12">
-                <width>8-col</width>
-                <font>buttonTitle</font>
-                <align>left</align>
-                <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                <texturenofocus></texturenofocus>
-                <textoffsetx>24</textoffsetx>
-                <focusedcolor>focusText</focusedcolor>
-            </control>
-            <control type="sliderex" id="13">
-                <description>Default Slider</description>
-            </control>
-            <control type="label" id="14">
-                <description>Default Label</description>
-                <label></label>
-                <align>left</align>
-                <aligny>center</aligny>
-                <textoffsetx>24</textoffsetx>
-                <height>2-row</height>
-                <font>settingsCategoryTitle</font>
-                <textcolor>highlightText</textcolor>
-                <shadowcolor></shadowcolor>
-            </control>
-            <!--dialog controls-->
+            <!--OK / Cancel / Reset, as the dialog needs them-->
             <control type="grouplist" id="9000">
-                <visible>false</visible>
-                <posx>12-col</posx>
-                <posy>84</posy>
-                <width>4-col</width>
-                <height>6-row</height>
-                <onleft>5</onleft>
-                <orientation>vertical</orientation>
-                <control type="button" id="28">
-                    <description>OK</description>
-                    <label>186</label>
+                <posx>48</posx>
+                <posy>850</posy>
+                <width>1056</width>
+                <height>52</height>
+                <orientation>horizontal</orientation>
+                <align>right</align>
+                <itemgap>12</itemgap>
+                <onup>5</onup>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <control type="button" id="30">
+                    <width>176</width>
+                    <height>52</height>
+                    <align>center</align>
+                    <textoffsetx>0</textoffsetx>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <label>31048</label>
                 </control>
                 <control type="button" id="29">
-                    <description>Cancel</description>
+                    <width>176</width>
+                    <height>52</height>
+                    <align>center</align>
+                    <textoffsetx>0</textoffsetx>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
                     <label>222</label>
                 </control>
-                <control type="button" id="30">
-                    <description>Clear / Settings</description>
-                    <label>31048</label>
+                <control type="button" id="28">
+                    <width>176</width>
+                    <height>52</height>
+                    <align>center</align>
+                    <textoffsetx>0</textoffsetx>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <label>186</label>
                 </control>
             </control>
         </control>
+        <include>settingsTemplates</include>
         <!--debugging-->
         <include>DebugGrid</include>
         <control type="label">
             <include>DialogID</include>
-            <label>dialogSettings.xml</label>
+            <label>DialogSettings.xml</label>
         </control>
     </controls>
 </window>

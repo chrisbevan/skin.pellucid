@@ -25,7 +25,6 @@
     <include file="View_ArtistAlbums.xml"/>
     <include file="Includes_menus.xml"/>
     <include file="Includes_mediaShowcase.xml"/>
-    <include file="Includes_dialogSelect.xml"/>
     <include file="Includes_infoDialogs.xml"/>
     <include file="Includes_pause.xml"/>
 
