@@ -4,7 +4,8 @@ Videos (MyVideoNav.xml)
 51 - movies       - $EXP[isMovie]
 52 - tvshows      - $EXP[isTVShow]
 53 - episodes     - $EXP[isEpisode] (library)
-55 - videofiles   - $EXP[isVideoList] (files, add-ons, plugin listings)
+55 - videofiles   - $EXP[isVideoList] (files, add-ons, plugin listings incl. plugin episodes)
+Keep 55 last in <views>: Kodi falls back to the first visible view, so the library views must come first.
 58 - seasons      - $EXP[isSeason]
 
 Music (MyMusicNav.xml)
@@ -23,8 +24,18 @@ Favourites browser (MyFavourites.xml)
 50 - filelist
 
 **Motion**
-Timings are constants in Includes_animations.xml: anim-fast 150, anim-focus 200, anim-close 200, anim-std 300, anim-delay 150.
-Scroll times are 300 with cubic easing (scrolltime does not accept constants).
+Timings are constants in Includes_animations.xml: anim-fast 250, anim-focus 400, anim-close 350, anim-std 550, anim-delay 200, anim-slow 800.
+Easing: sine in-out for movement and fades, sine out for focus and scrolling. Scroll times are 400 (scrolltime does not accept constants).
 
 **Info dialogs**
 Includes_infoDialogs.xml holds one include per content type; the dialog loads only the matching one, so control ids stay unique.
+
+**Design system (3.3.0)**
+Colours: colors/defaults.xml defines every token; theme files override only highlight and highlightText.
+  Text: textActive (primary), textSecondary (second lines, empty states), textDisabled (disabled only), focusText (on accent).
+  Accent: highlight is a fill only; use highlightText when the accent must be text on a dark surface.
+  Scrims: scrimLight 40% (resting plates), scrimMedium 70%, scrimHeavy 90%, panel (hub menu, toasts); cardDim for unfocused art.
+Focus: rows/buttons/pills = highlight fill + focusText (+ itemTitleFocus font in focused rows); artwork = 6 px white border + focusThumb zoom.
+Type scale: 24 / 28 / 32 / 40 / 52 / 64 / 96. Nothing that carries meaning below 24.
+Shape: 12 px radius. Fills use <texture border="16">UIControls/rounded.png</texture>; pills (button.png, menuBar.png) only in quick-link bars; icon buttons use masks/circle.png.
+Layout: content on the 96 px margin and the 72 px column grid.

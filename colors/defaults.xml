@@ -1,14 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+Pellucid palette. Themes (other files here) override only highlight and highlightText.
+  surfaces   background, black (deepest), panel
+  text       textActive (primary), textSecondary, textDisabled (decoration / disabled only), focusText (on the accent)
+  accent     highlight (fills: focus, selection), highlightText (accent as text on dark surfaces)
+  scrims     scrimLight 40%, scrimMedium 70%, scrimHeavy 90%; cardDim for unfocused artwork
+-->
 <colors>
-    <color name="black">ff111111</color>
-    <color name="background">ff1a1a1a</color>
+    <color name="background">ff15171b</color>
+    <color name="black">ff0c0d10</color>
+    <color name="panel">f20f1114</color>
+
+    <color name="textActive">ffe8e8e8</color>
+    <color name="textSecondary">ffa3a3a3</color>
+    <color name="textDisabled">ff7a7a7a</color>
+    <color name="focusText">ffffffff</color>
+
     <color name="highlight">ffad1e4e</color>
-    <color name="overlay">44ffffff</color>
-    <color name="textActive">ffd0d0d0</color>
-    <color name="textDisabled">ff757575</color>
+    <color name="highlightText">ffad1e4e</color>
+
+    <color name="scrimLight">66000000</color>
+    <color name="scrimMedium">b3000000</color>
+    <color name="scrimHeavy">e6000000</color>
+    <color name="cardDim">99ffffff</color>
+    <color name="overlay">33ffffff</color>
+
+    <color name="menuUnselected">ffa3a3a3</color>
     <color name="menuDisabled">aaf0f0f0</color>
-    <color name="menuUnselected">ff919191</color>
-    <color name="textboxInactive">99FFFFFF</color>
+    <color name="textboxInactive">99ffffff</color>
     <color name="keyboardInactive">aa212121</color>
-    <color name="keyboardAccent">ffBDBDBD</color>
+    <color name="keyboardAccent">ffbdbdbd</color>
 </colors>

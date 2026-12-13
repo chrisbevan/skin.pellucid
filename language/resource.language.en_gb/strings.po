@@ -100,24 +100,12 @@ msgctxt "#31061"
 msgid "Adjust look and feel of Kodi"
 msgstr ""
 
-msgctxt "#31062"
-msgid "Memory"
-msgstr ""
-
 msgctxt "#31063"
 msgid "Manage content playback"
 msgstr ""
 
-msgctxt "#31064"
-msgid "CPU"
-msgstr ""
-
 msgctxt "#31067"
 msgid "Extend Kodi's functionality"
-msgstr ""
-
-msgctxt "#31070"
-msgid "Screen"
 msgstr ""
 
 msgctxt "#31071"
@@ -142,18 +130,6 @@ msgstr ""
 
 msgctxt "#31082"
 msgid "By"
-msgstr ""
-
-msgctxt "#31087"
-msgid "Timers"
-msgstr ""
-
-msgctxt "#31088"
-msgid "Video Addons"
-msgstr ""
-
-msgctxt "#31090"
-msgid "Music Addons"
 msgstr ""
 
 msgctxt "#31093"
@@ -208,20 +184,12 @@ msgctxt "#31112"
 msgid "TV Guide"
 msgstr ""
 
-msgctxt "#31113"
-msgid "Kodi Addons"
-msgstr ""
-
 msgctxt "#31114"
 msgid "Pixel format"
 msgstr ""
 
 msgctxt "#31116"
 msgid "Set home background directory"
-msgstr ""
-
-msgctxt "#31118"
-msgid "PVR not active"
 msgstr ""
 
 msgctxt "#31122"
@@ -240,10 +208,6 @@ msgctxt "#31134"
 msgid "Manual search"
 msgstr ""
 
-msgctxt "#31136"
-msgid "Now Playing"
-msgstr ""
-
 msgctxt "#31138"
 msgid "Stop video playing on return to menu"
 msgstr ""
@@ -254,10 +218,6 @@ msgstr ""
 
 msgctxt "#31143"
 msgid "Remaining"
-msgstr ""
-
-msgctxt "#31144"
-msgid "FPS"
 msgstr ""
 
 msgctxt "#31145"
@@ -494,4 +454,44 @@ msgstr ""
 
 msgctxt "#31278"
 msgid "Quick find"
+msgstr ""
+
+msgctxt "#31279"
+msgid "Directed by"
+msgstr ""
+
+msgctxt "#31280"
+msgid "Library"
+msgstr ""
+
+msgctxt "#31281"
+msgid "Live TV"
+msgstr ""
+
+msgctxt "#31282"
+msgid "Listen"
+msgstr ""
+
+msgctxt "#31283"
+msgid "Launch"
+msgstr ""
+
+msgctxt "#31284"
+msgid "items"
+msgstr ""
+
+msgctxt "#31285"
+msgid "Source"
+msgstr ""
+
+msgctxt "#31286"
+msgid "Size"
+msgstr ""
+
+msgctxt "#31287"
+msgid "Installed"
+msgstr ""
+
+msgctxt "#31288"
+msgid "Updated"
 msgstr ""

@@ -41,7 +41,7 @@
                 <width>12-col</width>
                 <height>fullscreenHeight</height>
                 <texture>colors/black.png</texture>
-                <colordiffuse>cc111111</colordiffuse>
+                <colordiffuse>scrimMedium</colordiffuse>
                 <aspectratio>stretch</aspectratio>
             </control>
             <control type="group">
@@ -91,7 +91,7 @@
                         <posy>0</posy>
                         <width>2-col</width>
                         <font>itemSubTitle</font>
-                        <textcolor>highlight</textcolor>
+                        <textcolor>highlightText</textcolor>
                         <label>[B]$LOCALIZE[31143][/B]</label>
                         <shadowcolor></shadowcolor>
                     </control>
@@ -112,7 +112,7 @@
                         <posy>0</posy>
                         <width>2-col</width>
                         <font>itemSubTitle</font>
-                        <textcolor>highlight</textcolor>
+                        <textcolor>highlightText</textcolor>
                         <label>[B]$LOCALIZE[31245][/B]</label>
                         <shadowcolor></shadowcolor>
                     </control>
@@ -133,7 +133,7 @@
                         <posy>0</posy>
                         <width>2-col</width>
                         <font>itemSubTitle</font>
-                        <textcolor>highlight</textcolor>
+                        <textcolor>highlightText</textcolor>
                         <label>[B]$LOCALIZE[31160][/B]</label>
                         <shadowcolor></shadowcolor>
                     </control>
@@ -153,7 +153,7 @@
                         <posy>0</posy>
                         <width>2-col</width>
                         <font>itemSubTitle</font>
-                        <textcolor>highlight</textcolor>
+                        <textcolor>highlightText</textcolor>
                         <label>[B]$LOCALIZE[19031][/B]</label>
                         <shadowcolor></shadowcolor>
                     </control>

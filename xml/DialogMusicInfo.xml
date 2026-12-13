@@ -15,7 +15,7 @@
 				<posy>0</posy>
 				<include>dimensionsFullscreen</include>
 				<texture>colors/black.png</texture>
-				<colordiffuse>ccffffff</colordiffuse>
+				<colordiffuse>scrimMedium</colordiffuse>
 				<aspectratio>stretch</aspectratio>
 			</control>
 			<!--fanart-->

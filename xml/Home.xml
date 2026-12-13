@@ -71,7 +71,7 @@
 						<width>4-col-textbox</width>
 						<height>105</height>
 						<texture>masks/homeMenuButton.png</texture>
-						<colordiffuse>77000000</colordiffuse>
+						<colordiffuse>scrimLight</colordiffuse>
 						<aspectratio>stretch</aspectratio>
 					</control>
 					<control type="textbox">
@@ -85,7 +85,7 @@
 						<align>center</align>
 						<textcolor>textActive</textcolor>
 						<shadowcolor></shadowcolor>
-						<label>[CAPITALIZE]$INFO[ListItem.label][/CAPITALIZE]</label>
+						<label>$INFO[ListItem.label]</label>
 					</control>
 				</itemlayout>
 				<focusedlayout width="4-col" height="3-row">
@@ -109,7 +109,7 @@
 						<align>center</align>
 						<textcolor>textActive</textcolor>
 						<shadowcolor></shadowcolor>
-						<label>[CAPITALIZE]$INFO[ListItem.label][/CAPITALIZE]</label>
+						<label>$INFO[ListItem.label]</label>
 					</control>
 				</focusedlayout>
 				<content>
@@ -148,7 +148,7 @@
 							<width>1-col</width>
 							<height>1-col</height>
 							<aspectratio>stretch</aspectratio>
-							<texture diffuse="masks/square.png">colors/white.png</texture>
+							<texture diffuse="masks/circle.png">colors/white.png</texture>
 							<colordiffuse>highlight</colordiffuse>
 						</control>
 						<control type="label">

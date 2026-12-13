@@ -54,8 +54,8 @@
         <width>4-col</width>
         <font>buttonTitle</font>
         <textcolor>textActive</textcolor>
-        <focusedcolor>black</focusedcolor>
-        <texturefocus>colors/white.png</texturefocus>
+        <focusedcolor>focusText</focusedcolor>
+        <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
         <texturenofocus></texturenofocus>
         <textoffsetx>24</textoffsetx>
         <disabledcolor>textDisabled</disabledcolor>
@@ -71,13 +71,13 @@
         <aligny>center</aligny>
         <textoffsetx>24</textoffsetx>
         <label></label>
-        <texturefocus>colors/white.png</texturefocus>
+        <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
         <texturenofocus></texturenofocus>
-        <alttexturefocus>colors/white.png</alttexturefocus>
+        <alttexturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</alttexturefocus>
         <alttexturenofocus></alttexturenofocus>
         <font>buttonTitle</font>
         <textcolor>textActive</textcolor>
-        <focusedcolor>black</focusedcolor>
+        <focusedcolor>focusText</focusedcolor>
         <disabledcolor>textDisabled</disabledcolor>
         <pulseonselect>false</pulseonselect>
         <colordiffuse>ffFFFFFF</colordiffuse>
@@ -94,17 +94,17 @@
         <font>buttonTitle</font>
         <label></label>
         <textcolor>textActive</textcolor>
-        <focusedcolor>black</focusedcolor>
+        <focusedcolor>focusText</focusedcolor>
         <disabledcolor>textDisabled</disabledcolor>
         <radioposx>0</radioposx>
         <radioposy>0</radioposy>
-        <texturefocus>colors/white.png</texturefocus>
+        <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
         <texturenofocus></texturenofocus>
         <pulseonselect>false</pulseonselect>
         <colordiffuse>FFFFFFFF</colordiffuse>
-        <textureradioonfocus colordiffuse="highlight">UIControls/toggle-on.png</textureradioonfocus>
+        <textureradioonfocus colordiffuse="focusText">UIControls/toggle-on.png</textureradioonfocus>
         <textureradioonnofocus colordiffuse="highlight">UIControls/toggle-on.png</textureradioonnofocus>
-        <textureradioofffocus colordiffuse="ff757575">UIControls/toggle-off.png</textureradioofffocus>
+        <textureradioofffocus colordiffuse="cardDim">UIControls/toggle-off.png</textureradioofffocus>
         <textureradiooffnofocus>UIControls/toggle-off.png</textureradiooffnofocus>
         <radiowidth>60</radiowidth>
         <radioheight>30</radioheight>
@@ -121,16 +121,18 @@
         <font>buttonTitle</font>
         <label></label>
         <textcolor>textActive</textcolor>
-        <focusedcolor>black</focusedcolor>
+        <focusedcolor>focusText</focusedcolor>
         <disabledcolor>textDisabled</disabledcolor>
-        <spinwidth>30</spinwidth>
-        <spinheight>30</spinheight>
-        <texturefocus>colors/white.png</texturefocus>
+        <spinwidth>36</spinwidth>
+        <spinheight>36</spinheight>
+        <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
         <texturenofocus></texturenofocus>
-        <textureup>UIControls/arrow-up-nf.png</textureup>
-        <texturedown>UIControls/arrow-down-nf.png</texturedown>
-        <textureupfocus>UIControls/arrow-up-fo.png</textureupfocus>
-        <texturedownfocus>UIControls/arrow-down-fo.png</texturedownfocus>
+        <textureup colordiffuse="textSecondary">UIControls/spin-next.png</textureup>
+        <texturedown colordiffuse="textSecondary">UIControls/spin-prev.png</texturedown>
+        <textureupfocus colordiffuse="focusText">UIControls/spin-next.png</textureupfocus>
+        <texturedownfocus colordiffuse="focusText">UIControls/spin-prev.png</texturedownfocus>
+        <textureupdisabled colordiffuse="textDisabled">UIControls/spin-next.png</textureupdisabled>
+        <texturedowndisabled colordiffuse="textDisabled">UIControls/spin-prev.png</texturedowndisabled>
         <pulseonselect>false</pulseonselect>
     </default>
     <default type="spincontrol">
@@ -144,16 +146,18 @@
         <font>buttonTitle</font>
         <label></label>
         <textcolor>textActive</textcolor>
-        <focusedcolor>black</focusedcolor>
+        <focusedcolor>focusText</focusedcolor>
         <disabledcolor>textDisabled</disabledcolor>
         <spinwidth>36</spinwidth>
         <spinheight>36</spinheight>
-        <texturefocus>colors/white.png</texturefocus>
+        <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
         <texturenofocus></texturenofocus>
-        <textureup>UIControls/arrow-up-nf.png</textureup>
-        <texturedown>UIControls/arrow-down-nf.png</texturedown>
-        <textureupfocus>UIControls/arrow-up-fo.png</textureupfocus>
-        <texturedownfocus>UIControls/arrow-down-fo.png</texturedownfocus>
+        <textureup colordiffuse="textSecondary">UIControls/spin-next.png</textureup>
+        <texturedown colordiffuse="textSecondary">UIControls/spin-prev.png</texturedown>
+        <textureupfocus colordiffuse="focusText">UIControls/spin-next.png</textureupfocus>
+        <texturedownfocus colordiffuse="focusText">UIControls/spin-prev.png</texturedownfocus>
+        <textureupdisabled colordiffuse="textDisabled">UIControls/spin-next.png</textureupdisabled>
+        <texturedowndisabled colordiffuse="textDisabled">UIControls/spin-prev.png</texturedowndisabled>
         <pulseonselect>false</pulseonselect>
     </default>
     <!--used in audio settings etc-->
@@ -167,15 +171,32 @@
         <textoffsetx>24</textoffsetx>
         <textoffsety>0</textoffsety>
         <textcolor>textActive</textcolor>
-        <focusedcolor>black</focusedcolor>
+        <focusedcolor>focusText</focusedcolor>
         <disabledcolor>textDisabled</disabledcolor>
         <texturenofocus></texturenofocus>
-        <texturefocus>colors/white.png</texturefocus>
-        <sliderwidth>-24</sliderwidth>
-        <sliderheight></sliderheight>
-        <texturesliderbar></texturesliderbar>
-        <textureslidernib></textureslidernib>
-        <textureslidernibfocus></textureslidernibfocus>
+        <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+        <sliderwidth>360</sliderwidth>
+        <sliderheight>24</sliderheight>
+        <texturesliderbar colordiffuse="cardDim" border="12,0,12,0">UIControls/slider-bar.png</texturesliderbar>
+        <textureslidernib>UIControls/slider-nib.png</textureslidernib>
+        <textureslidernibfocus>UIControls/slider-nib.png</textureslidernibfocus>
+        <pulseonselect>false</pulseonselect>
+    </default>
+    <default type="colorbutton">
+        <height>2-row</height>
+        <align>left</align>
+        <aligny>center</aligny>
+        <textoffsetx>24</textoffsetx>
+        <font>buttonTitle</font>
+        <textcolor>textActive</textcolor>
+        <focusedcolor>focusText</focusedcolor>
+        <disabledcolor>textDisabled</disabledcolor>
+        <colorwidth>72</colorwidth>
+        <colorheight>32</colorheight>
+        <texturecolormask border="12">UIControls/rounded.png</texturecolormask>
+        <texturecolordisabledmask colordiffuse="textDisabled" border="12">UIControls/rounded.png</texturecolordisabledmask>
+        <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+        <texturenofocus></texturenofocus>
         <pulseonselect>false</pulseonselect>
     </default>
     <default type="progress">

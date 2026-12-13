@@ -10,7 +10,7 @@
             <height>fullscreenHeight</height>
             <aspectratio>stretch</aspectratio>
             <texture>colors/black.png</texture>
-            <colordiffuse>ddFFFFFF</colordiffuse>
+            <colordiffuse>scrimHeavy</colordiffuse>
             <include>fadeInOut</include>
         </control>
         <control type="group">
@@ -80,7 +80,7 @@
                         <width>1-col-textbox</width>
                         <height>2-row</height>
                         <aspectratio>stretch</aspectratio>
-                        <texture>colors/white.png</texture>
+                        <texture border="16">UIControls/rounded.png</texture>
                         <colordiffuse>highlight</colordiffuse>
                         <include>spinFocusIcon</include>
                     </control>
@@ -90,7 +90,8 @@
                         <width>5-col-textbox</width>
                         <height>2-row</height>
                         <aspectratio>stretch</aspectratio>
-                        <texture>colors/white.png</texture>
+                        <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
                     </control>
                     <control type="label">
                         <posx>0</posx>
@@ -111,7 +112,7 @@
                         <height>2-row</height>
                         <aligny>center</aligny>
                         <font>buttonTitle</font>
-                        <textcolor>black</textcolor>
+                        <textcolor>focusText</textcolor>
                         <label>$INFO[ListItem.label]</label>
                         <shadowcolor></shadowcolor>
                     </control>
@@ -187,7 +188,7 @@
                         <posx>12</posx>
                         <posy>233</posy>
                         <width>6-col-gutter</width>
-                        <font>itemTitle</font>
+                        <font>itemTitleFocus</font>
                         <textcolor>textActive</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>

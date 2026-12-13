@@ -89,7 +89,8 @@
                             <width>4-col</width>
                             <height>2-row</height>
                             <aspectratio>stretch</aspectratio>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
                         </control>
                         <control type="label">
                             <posx>24</posx>
@@ -98,7 +99,7 @@
                             <height>2-row</height>
                             <aligny>center</aligny>
                             <font>buttonTitle</font>
-                            <textcolor>black</textcolor>
+                            <textcolor>focusText</textcolor>
                             <label>$INFO[ListItem.label]</label>
                             <shadowcolor></shadowcolor>
                         </control>
@@ -169,9 +170,9 @@ ListItem.ChannelNumberLabel,(,) - ]$INFO[ListItem.ChannelName]</label>
                             <width>502</width>
                             <height>2-row</height>
                             <aspectratio>stretch</aspectratio>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
                             <bordersize>0</bordersize>
-                            <colordiffuse>ffffffff</colordiffuse>
+                            <colordiffuse>highlight</colordiffuse>
                         </control>
                         <control type="label">
                             <posx>1-col-indent</posx>
@@ -180,8 +181,8 @@ ListItem.ChannelNumberLabel,(,) - ]$INFO[ListItem.ChannelName]</label>
                             <height>2-row</height>
                             <aligny>center</aligny>
                             <font>buttonTitle</font>
-                            <textcolor>black</textcolor>
-                            <selectedcolor>black</selectedcolor>
+                            <textcolor>focusText</textcolor>
+                            <selectedcolor>focusText</selectedcolor>
                             <shadowcolor></shadowcolor>
                             <label>$INFO[ListItem.ChannelNumberLabel
 ListItem.ChannelNumberLabel
@@ -254,9 +255,9 @@ ListItem.ChannelNumberLabel,(,) - ]$INFO[ListItem.ChannelName]</label>
                             <width>502</width>
                             <height>2-row</height>
                             <aspectratio>stretch</aspectratio>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
                             <bordersize>0</bordersize>
-                            <colordiffuse>ffffffff</colordiffuse>
+                            <colordiffuse>highlight</colordiffuse>
                         </control>
                         <control type="label">
                             <posx>1-col-indent</posx>
@@ -265,8 +266,8 @@ ListItem.ChannelNumberLabel,(,) - ]$INFO[ListItem.ChannelName]</label>
                             <height>2-row</height>
                             <aligny>center</aligny>
                             <font>buttonTitle</font>
-                            <textcolor>black</textcolor>
-                            <selectedcolor>black</selectedcolor>
+                            <textcolor>focusText</textcolor>
+                            <selectedcolor>focusText</selectedcolor>
                             <shadowcolor></shadowcolor>
                             <label>$INFO[ListItem.ChannelNumberLabel
 ListItem.ChannelNumberLabel
@@ -314,7 +315,7 @@ ListItem.ChannelNumberLabel,(,) - ]$INFO[ListItem.ChannelName]</label>
                         <width>1-col-textbox</width>
                         <height>2-row</height>
                         <aspectratio>stretch</aspectratio>
-                        <texture>colors/white.png</texture>
+                        <texture border="16">UIControls/rounded.png</texture>
                         <colordiffuse>highlight</colordiffuse>
                         <include>spinFocusIcon</include>
                     </control>
@@ -324,7 +325,8 @@ ListItem.ChannelNumberLabel,(,) - ]$INFO[ListItem.ChannelName]</label>
                         <width>5-col-textbox</width>
                         <height>2-row</height>
                         <aspectratio>stretch</aspectratio>
-                        <texture>colors/white.png</texture>
+                        <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
                     </control>
                     <control type="label">
                         <posx>0</posx>
@@ -345,7 +347,7 @@ ListItem.ChannelNumberLabel,(,) - ]$INFO[ListItem.ChannelName]</label>
                         <height>2-row</height>
                         <aligny>center</aligny>
                         <font>buttonTitle</font>
-                        <textcolor>black</textcolor>
+                        <textcolor>focusText</textcolor>
                         <label>$INFO[ListItem.label]</label>
                         <shadowcolor></shadowcolor>
                     </control>

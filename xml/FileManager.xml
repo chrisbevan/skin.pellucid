@@ -1,222 +1,188 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--File manager: full-width two-pane view in the settings style (rows, captions, help strip from Includes_settings.xml).
+    No side panel: Kodi offers its file actions only through its own menu, so there is nothing to put there.
+    Title 54-126, pane headers from 186, lists 276-816.
+    Panes: lists 20 and 21, paths 101 and 102, counts 12 and 13 (Kodi adds the marked count and size).
+    The pane in use has the accent bar by its path; the other pane keeps a faint pill on its current item.-->
 <window>
     <defaultcontrol always="true">20</defaultcontrol>
-
-    <include>fadeInOut</include>
     <controls>
         <include>globalBackground</include>
-		<!--mini window-->
-		<include>miniVideoPlayer</include>
         <control type="group">
-            <!--animations-->
-            <include>modalDialogInOutVertical</include>
-            <!--page title-->
-            <control type="group">
-                <posx>col-4-begin</posx>
-                <posy>row-5-begin</posy>
-                <control type="image">
-                    <posx>-12</posx>
-                    <posy>-12</posy>
-                    <width>1320</width>
-                    <height>720</height>
-                    <texture border="24">dialogBackground.png</texture>
-                    <colordiffuse>overlay</colordiffuse>
-                    <aspectratio>stretch</aspectratio>
-                </control>
-                <control type="image">
-                    <posx>0</posx>
-                    <posy>0</posy>
-                    <width>18-col</width>
-                    <height>2-row</height>
-                    <texture border="10">masks/menuTitle2.png</texture>
-                    <colordiffuse>highlight</colordiffuse>
-                    <aspectratio>stretch</aspectratio>
-                </control>
-                <!--title-->
-                <control type="label">
-                    <posx>24</posx>
-                    <posy>0</posy>
-                    <width>18-col</width>
-                    <height>2-row</height>
-                    <font>dialogTitle</font>
-                    <label>10003</label>
-                    <textcolor>textActive</textcolor>
-                    <shadowcolor></shadowcolor>
-                </control>
-				<control type="image">
-                    <posx>0</posx>
-                    <posy>76</posy>
-                    <width>18-col</width>
-                    <height>71</height>
-                    <texture>colors/offblack.png</texture>
-                    <aspectratio>stretch</aspectratio>
-                </control>
+            <include>settingsPanelMotion</include>
+            <control type="label">
+                <posx>96</posx>
+                <posy>row-1-begin</posy>
+                <width>48</width>
+                <height>2-row</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>symbolTitle</font>
+                <textcolor>highlight</textcolor>
+                <label></label>
             </control>
-            <!--left panel-->
+            <control type="label">
+                <posx>160</posx>
+                <posy>row-1-begin</posy>
+                <width>900</width>
+                <height>2-row</height>
+                <aligny>center</aligny>
+                <font>sectionTitle</font>
+                <textcolor>textActive</textcolor>
+                <label>$LOCALIZE[10003]</label>
+            </control>
+        </control>
+        <control type="group">
+            <include>settingsContentMotion</include>
+            <!--pane 20-->
+            <control type="image">
+                <visible>Control.HasFocus(20)</visible>
+                <posx>96</posx>
+                <posy>186</posy>
+                <width>5</width>
+                <height>66</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
             <control type="group">
-                <posx>col-4-begin</posx>
-                <posy>252</posy>
+                <animation effect="fade" start="100" end="60" time="anim-fast" tween="sine" easing="inout" condition="!Control.HasFocus(20)">conditional</animation>
                 <control type="label" id="101">
-                    <description>Header Label</description>
-                    <posx>24</posx>
-                    <posy>24</posy>
-                    <height>2-row</height>
-                    <width>636</width>
-                    <label></label>
-                    <font>itemTitle</font>
+                    <posx>120</posx>
+                    <posy>186</posy>
+                    <width>699</width>
+                    <height>36</height>
+                    <aligny>center</aligny>
+                    <font>itemTitleFocus</font>
                     <textcolor>textActive</textcolor>
-                    <shadowcolor></shadowcolor>
+                    <scroll>Control.HasFocus(20)</scroll>
                 </control>
-				<!--page scrollbar-->
-	            <control type="group" id="8000">
-	                <visible>Control.IsVisible(60)</visible>
-	                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8000).hasfocus" tween="sine" easing="inout">conditional</animation>
-	                <control type="scrollbar" id="60">
-	                    <posx>-24</posx>
-	                    <posy>2-row</posy>
-	                    <height>16-row</height>
-	                    <onright>20</onright>
-	                </control>
-	            </control>
-                <!--left file list-->
-                <control type="list" id="20">
-                    <posx>0</posx>
-                    <posy>96</posy>
-                    <width>636</width>
-                    <height>540</height>
-                    <onright>21</onright>
-					<onleft>60</onleft>
-					<pagecontrol>60</pagecontrol>
-                    <itemlayout height="2-row" width="9-col">
-                        <control type="label">
-                            <posx>24</posx>
-                            <width>8-col-gutter</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <info>ListItem.Label</info>
-                            <font>itemTitle</font>
-                        </control>
-                        <control type="label">
-                            <posx>12r</posx>
-                            <width>3-col</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <align>right</align>
-                            <info>ListItem.Label2</info>
-                            <font>itemTitle</font>
-                            <textcolor>highlight</textcolor>
-                        </control>
-                    </itemlayout>
-                    <focusedlayout height="2-row" width="9-col">
-                        <control type="image">
-                            <width>648</width>
-                            <height>2-row</height>
-                            <texture>colors/white.png</texture>
-                            <animation effect="fade" start="100" end="20" condition="!Control.HasFocus(20)">Conditional</animation>
-                        </control>
-                        <control type="label">
-                            <posx>24</posx>
-                            <width>9-col-gutter</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <info>ListItem.Label</info>
-                            <font>itemTitle</font>
-                            <textcolor>black</textcolor>
-                        </control>
-                        <control type="label">
-                            <posx>12r</posx>
-                            <width>3-col</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <align>right</align>
-                            <info>ListItem.Label2</info>
-                            <font>itemTitle</font>
-                            <textcolor>black</textcolor>
-                        </control>
-                    </focusedlayout>
+                <control type="label" id="12">
+                    <posx>120</posx>
+                    <posy>222</posy>
+                    <width>699</width>
+                    <height>30</height>
+                    <aligny>center</aligny>
+                    <font>itemSubTitle</font>
+                    <textcolor>textSecondary</textcolor>
                 </control>
             </control>
-            <!--right panel-->
+            <control type="list" id="20">
+                <posx>96</posx>
+                <posy>276</posy>
+                <width>723</width>
+                <height>540</height>
+                <pagecontrol>60</pagecontrol>
+                <onleft>noop</onleft>
+                <onright>21</onright>
+                <scrolltime tween="sine" easing="out">400</scrolltime>
+                <itemlayout width="723" height="68">
+                    <include content="fileManagerRow">
+                        <param name="list" value="20"/>
+                        <param name="focused" value="false"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="723" height="68">
+                    <include content="fileManagerRow">
+                        <param name="list" value="20"/>
+                        <param name="focused" value="true"/>
+                    </include>
+                </focusedlayout>
+            </control>
+            <include content="settingsScrollbar">
+                <param name="id" value="60"/>
+                <param name="posx" value="909"/>
+                <param name="posy" value="366"/>
+                <param name="onleft" value="20"/>
+                <param name="onright" value="21"/>
+            </include>
+            <!--pane 21-->
+            <control type="image">
+                <visible>Control.HasFocus(21)</visible>
+                <posx>1005</posx>
+                <posy>186</posy>
+                <width>5</width>
+                <height>66</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
             <control type="group">
-                <posx>col-13-begin</posx>
-                <posy>252</posy>
+                <animation effect="fade" start="100" end="60" time="anim-fast" tween="sine" easing="inout" condition="!Control.HasFocus(21)">conditional</animation>
                 <control type="label" id="102">
-                    <description>Header Label</description>
-                    <posx>24</posx>
-                    <posy>24</posy>
-                    <width>9-col-gutter</width>
-                    <height>2-row</height>
-                    <label></label>
-                    <font>itemTitle</font>
+                    <posx>1029</posx>
+                    <posy>186</posy>
+                    <width>699</width>
+                    <height>36</height>
+                    <aligny>center</aligny>
+                    <font>itemTitleFocus</font>
                     <textcolor>textActive</textcolor>
+                    <scroll>Control.HasFocus(21)</scroll>
                 </control>
-                <control type="list" id="21">
-                    <posx>0</posx>
-                    <posy>96</posy>
-                    <width>9-col</width>
-                    <height>540</height>
-                    <onleft>20</onleft>
-					<onright>61</onright>
-					<pagecontrol>61</pagecontrol>
-                    <itemlayout height="2-row" width="9-col">
-                        <control type="label">
-                            <posx>24</posx>
-                            <width>636</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <info>ListItem.Label</info>
-                            <font>itemTitle</font>
-                        </control>
-                        <control type="label">
-                            <posx>12r</posx>
-                            <width>3-col</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <align>right</align>
-                            <info>ListItem.Label2</info>
-                            <font>itemTitle</font>
-                            <textcolor>highlight</textcolor>
-                        </control>
-                    </itemlayout>
-                    <focusedlayout height="2-row" width="9-col">
-                        <control type="image">
-                            <width>9-col</width>
-                            <height>2-row</height>
-                            <texture>colors/white.png</texture>
-                            <animation effect="fade" start="100" end="20" condition="Control.HasFocus(20)">Conditional</animation>
-                        </control>
-                        <control type="label">
-                            <posx>24</posx>
-                            <width>636</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <info>ListItem.Label</info>
-                            <font>itemTitle</font>
-                            <textcolor>black</textcolor>
-                        </control>
-                        <control type="label">
-                            <posx>12r</posx>
-                            <width>3-col</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <align>right</align>
-                            <info>ListItem.Label2</info>
-                            <font>itemTitle</font>
-                            <textcolor>black</textcolor>
-                        </control>
-                    </focusedlayout>
+                <control type="label" id="13">
+                    <posx>1029</posx>
+                    <posy>222</posy>
+                    <width>699</width>
+                    <height>30</height>
+                    <aligny>center</aligny>
+                    <font>itemSubTitle</font>
+                    <textcolor>textSecondary</textcolor>
                 </control>
-				<!--page scrollbar-->
-	            <control type="group" id="8001">
-	                <visible>Control.IsVisible(61)</visible>
-	                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8001).hasfocus" tween="sine" easing="inout">conditional</animation>
-	                <control type="scrollbar" id="61">
-	                    <posx>654</posx>
-	                    <posy>2-row</posy>
-	                    <height>16-row</height>
-	                    <onleft>21</onleft>
-	                </control>
-	            </control>
+            </control>
+            <control type="list" id="21">
+                <posx>1005</posx>
+                <posy>276</posy>
+                <width>723</width>
+                <height>540</height>
+                <pagecontrol>61</pagecontrol>
+                <onleft>20</onleft>
+                <onright>noop</onright>
+                <scrolltime tween="sine" easing="out">400</scrolltime>
+                <itemlayout width="723" height="68">
+                    <include content="fileManagerRow">
+                        <param name="list" value="21"/>
+                        <param name="focused" value="false"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="723" height="68">
+                    <include content="fileManagerRow">
+                        <param name="list" value="21"/>
+                        <param name="focused" value="true"/>
+                    </include>
+                </focusedlayout>
+            </control>
+            <include content="settingsScrollbar">
+                <param name="id" value="61"/>
+                <param name="posx" value="1818"/>
+                <param name="posy" value="366"/>
+                <param name="onleft" value="21"/>
+                <param name="onright" value="noop"/>
+            </include>
+            <!--focused item-->
+            <control type="image">
+                <posx>96</posx>
+                <posy>840</posy>
+                <width>1728</width>
+                <height>2</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="label">
+                <posx>96</posx>
+                <posy>858</posy>
+                <width>1728</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>smallStrong</font>
+                <textcolor>textActive</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="textbox">
+                <posx>96</posx>
+                <posy>900</posy>
+                <width>1728</width>
+                <height>126</height>
+                <font>textbox</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$INFO[ListItem.FileNameAndPath][CR]$INFO[ListItem.Size,,  ·  ]$INFO[ListItem.Date]</label>
             </control>
         </control>
         <!--debugging-->

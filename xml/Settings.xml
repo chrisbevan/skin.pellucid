@@ -55,7 +55,7 @@
                         <height>1-col</height>
                         <aspectratio scalediffuse="false">strech</aspectratio>
                         <texture border="0">masks/square.png</texture>
-                        <colordiffuse>d0000000</colordiffuse>
+                        <colordiffuse>scrimMedium</colordiffuse>
                     </control>
                     <control type="label">
                         <posx>0</posx>
@@ -65,7 +65,7 @@
                         <align>center</align>
                         <aligny>center</aligny>
                         <font>symbolLarge</font>
-                        <textcolor>menuUnselected</textcolor>
+                        <textcolor>textSecondary</textcolor>
                         <label>$INFO[ListItem.label2]</label>
                     </control>
                     <control type="label">
@@ -85,7 +85,7 @@
                         <height>2-row</height>
                         <aligny>center</aligny>
                         <font>settingsCategoryTitle</font>
-                        <textcolor>menuUnselected</textcolor>
+                        <textcolor>textSecondary</textcolor>
                         <label>$INFO[listitem.property(label3)]</label>
                     </control>
                 </itemlayout>

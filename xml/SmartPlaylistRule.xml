@@ -9,7 +9,7 @@
                 <posy>0</posy>
                 <include>dimensionsFullscreen</include>
                 <texture>colors/black.png</texture>
-                <colordiffuse>ddffffff</colordiffuse>
+                <colordiffuse>scrimHeavy</colordiffuse>
                 <aspectratio>stretch</aspectratio>
             </control>
             <control type="image">
@@ -97,12 +97,12 @@
                     <align>center</align>
                     <aligny>center</aligny>
                     <textoffsetx>0</textoffsetx>
-                    <texturefocus>colors/white.png</texturefocus>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
                     <texturenofocus colordiffuse="highlight">colors/white.png</texturenofocus>
                     <label></label>
                     <font>symbolLarge</font>
                     <textcolor>textActive</textcolor>
-                    <focusedcolor>black</focusedcolor>
+                    <focusedcolor>focusText</focusedcolor>
                     <onup>16</onup>
                     <onleft>17</onleft>
                     <ondown>9002</ondown>
@@ -123,7 +123,7 @@
                         <textoffsetx>0</textoffsetx>
                         <width>3-col</width>
                         <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="2f333333">masks/menuTitle.png</texturenofocus>
+                        <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
                         <focusedcolor>textActive</focusedcolor>
                     </control>
                     <control type="button" id="19">
@@ -133,7 +133,7 @@
                         <textoffsetx>0</textoffsetx>
                         <width>3-col</width>
                         <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="2f333333">masks/menuTitle.png</texturenofocus>
+                        <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
                         <focusedcolor>textActive</focusedcolor>
                     </control>
                     

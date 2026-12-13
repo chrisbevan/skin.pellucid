@@ -78,7 +78,7 @@
                             <width>1-col</width>
                             <height>2-row</height>
                             <aspectratio>stretch</aspectratio>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
                             <colordiffuse>highlight</colordiffuse>
                             <include>spinFocusIcon</include>
                         </control>
@@ -151,7 +151,7 @@
                             <width>11-col-gutter</width>
                             <height>2-row</height>
                             <aspectratio>stretch</aspectratio>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
                             <bordersize>0</bordersize>
                             <colordiffuse>ffFFFFFF</colordiffuse>
                         </control>
@@ -161,9 +161,9 @@
                             <width>11-col-gutter</width>
                             <height>2-row</height>
                             <aligny>center</aligny>
-                            <font>itemTitle</font>
-                            <textcolor>black</textcolor>
-                            <selectedcolor>black</selectedcolor>
+                            <font>itemTitleFocus</font>
+                            <textcolor>focusText</textcolor>
+                            <selectedcolor>focusText</selectedcolor>
                             <label>$LOCALIZE[573]: $INFO[listitem.label]</label>
                             <shadowcolor></shadowcolor>
                         </control>
@@ -266,7 +266,7 @@
                             <width>1-col</width>
                             <height>2-row</height>
                             <aspectratio>stretch</aspectratio>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
                             <colordiffuse>highlight</colordiffuse>
                             <include>spinFocusIcon</include>
                         </control>
@@ -276,7 +276,8 @@
                             <width>3-col</width>
                             <height>2-row</height>
                             <aspectratio>stretch</aspectratio>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
                         </control>
                         <control type="label">
                             <posx>0</posx>
@@ -297,7 +298,7 @@
                             <height>2-row</height>
                             <aligny>center</aligny>
                             <font>buttonTitle</font>
-                            <textcolor>black</textcolor>
+                            <textcolor>focusText</textcolor>
                             <label>$INFO[ListItem.label]</label>
                             <shadowcolor></shadowcolor>
                         </control>

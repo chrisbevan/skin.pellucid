@@ -133,7 +133,7 @@
                             <label>Artist</label>
                             <width>3-col</width>
                             <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                            <texturenofocus border="24" colordiffuse="77000000">masks/menuTitle.png</texturenofocus>
+                            <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
                             <focusedcolor>textActive</focusedcolor>
                             <onclick>activateWindow(Music,musicdb://artists/)</onclick>
                         </control>
@@ -143,7 +143,7 @@
                             <label>Album</label>
                             <width>3-col</width>
                             <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                            <texturenofocus border="24" colordiffuse="77000000">masks/menuTitle.png</texturenofocus>
+                            <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
                             <focusedcolor>textActive</focusedcolor>
                             <onclick>activateWindow(Music,musicdb://albums/)</onclick>
                         </control>
@@ -153,7 +153,7 @@
                             <label>Queue</label>
                             <width>3-col</width>
                             <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                            <texturenofocus border="24" colordiffuse="77000000">masks/menuTitle.png</texturenofocus>
+                            <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
                             <focusedcolor>textActive</focusedcolor>
                             <onclick>setfocus(59)</onclick>
                         </control>
@@ -181,7 +181,7 @@
         					<aspectratio>stretch</aspectratio>
         					<texture diffuse="masks/iconEndCapLeft.png">colors/black.png</texture>
         					<bordersize>0</bordersize>
-        					<colordiffuse>textboxInactive</colordiffuse>
+        					<colordiffuse>scrimLight</colordiffuse>
         				</control>
         				<control type="image">
         					<animation type="focus">
@@ -345,7 +345,7 @@
                             <width>1510</width>
                             <height>69</height>
                             <aspectratio>stretch</aspectratio>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
                             <colordiffuse>highlight</colordiffuse>
                         </control>
     					<control type="image">
@@ -364,7 +364,7 @@
                             <height>2-row</height>
                             <align>center</align>
                             <aligny>center</aligny>
-                            <font>itemTitle</font>
+                            <font>itemTitleFocus</font>
                             <textcolor>textActive</textcolor>
                             <shadowcolor></shadowcolor>
                             <label>$INFO[ListItem.CurrentItem]</label>
@@ -375,7 +375,7 @@
                             <width>6-col</width>
                             <height>2-row</height>
                             <aligny>center</aligny>
-                            <font>itemTitle</font>
+                            <font>itemTitleFocus</font>
                             <textcolor>textActive</textcolor>
                             <shadowcolor></shadowcolor>
                             <label>$INFO[ListItem.Title]</label>
@@ -412,7 +412,7 @@
                             <height>2-row</height>
                             <aligny>center</aligny>
                             <align>right</align>
-                            <font>itemTitle</font>
+                            <font>itemTitleFocus</font>
                             <textcolor>textActive</textcolor>
                             <shadowcolor></shadowcolor>
                             <label>$INFO[listitem.duration]</label>

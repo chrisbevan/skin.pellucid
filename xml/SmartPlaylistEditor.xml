@@ -102,7 +102,7 @@
                         <texturenofocus colordiffuse="overlay">colors/black.png</texturenofocus>
                         <textoffsetx>24</textoffsetx>
                         <textcolor>textActive</textcolor>
-                        <focusedcolor>black</focusedcolor>
+                        <focusedcolor>focusText</focusedcolor>
                         <label>580</label>
                         <onright>9002</onright>
                         <onup>17</onup>
@@ -154,7 +154,7 @@
                                 <width>12-col</width>
                                 <height>69</height>
                                 <aspectratio>stretch</aspectratio>
-                                <texture>colors/white.png</texture>
+                                <texture border="16">UIControls/rounded.png</texture>
                                 <bordersize>0</bordersize>
                                 <colordiffuse>ffFFFFFF</colordiffuse>
                             </control>
@@ -164,9 +164,9 @@
                                 <width>12-col-gutter</width>
                                 <height>2-row</height>
                                 <aligny>center</aligny>
-                                <font>itemTitle</font>
-                                <textcolor>black</textcolor>
-                                <selectedcolor>black</selectedcolor>
+                                <font>itemTitleFocus</font>
+                                <textcolor>focusText</textcolor>
+                                <selectedcolor>focusText</selectedcolor>
                                 <info>ListItem.Label</info>
                                 <shadowcolor></shadowcolor>
                             </control>
@@ -221,7 +221,7 @@
                             <width>1-col-textbox</width>
                             <height>2-row</height>
                             <aspectratio>stretch</aspectratio>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
                             <colordiffuse>highlight</colordiffuse>
                         </control>
                         <control type="label">
@@ -263,7 +263,7 @@
                         <textoffsetx>0</textoffsetx>
                         <width>3-col</width>
                         <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="44000000">masks/menuTitle.png</texturenofocus>
+                        <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
                         <focusedcolor>textActive</focusedcolor>
                     </control>
                     <control type="button" id="21">
@@ -273,7 +273,7 @@
                         <textoffsetx>0</textoffsetx>
                         <width>3-col</width>
                         <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="44000000">masks/menuTitle.png</texturenofocus>
+                        <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
                         <focusedcolor>textActive</focusedcolor>
                     </control>
                 </control>

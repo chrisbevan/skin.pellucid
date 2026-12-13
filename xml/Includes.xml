@@ -5,6 +5,7 @@
     <include file="Includes_variables.xml"/>
     <include file="Includes_animations.xml"/>
     <include file="Includes_hubMenu.xml"/>
+    <include file="Includes_settings.xml"/>
     <include file="View_FileList.xml"/>
     <include file="View_LiveTVChannels.xml"/>
     <include file="View_Seasons.xml"/>
@@ -25,6 +26,7 @@
     <include file="Includes_mediaShowcase.xml"/>
     <include file="Includes_dialogSelect.xml"/>
     <include file="Includes_infoDialogs.xml"/>
+    <include file="Includes_pause.xml"/>
 
     <!--view type conditions-->
     <expression name="isVideoList">!String.Contains(container.folderpath,special://profile/playlists/video) + !String.Contains(container.folderpath,videodb://) | String.Contains(container.folderpath,plugin://) | container.content(files) | String.IsEmpty(container.content) | container.content(addons) | container.content(videos)</expression>
@@ -63,7 +65,7 @@
         </control>
 		<control type="image">
             <include>dimensionsFullscreen</include>
-            <texture>colors/white.png</texture>
+            <texture border="16">UIControls/rounded.png</texture>
             <colordiffuse>background</colordiffuse>
             <aspectratio>stretch</aspectratio>
         </control>
@@ -71,7 +73,7 @@
             <visible>Integer.IsGreater(container(99999).numitems,0) + !Skin.HasSetting(disableExtendedFanart)</visible>
             <include>dimensionsFullscreen</include>
             <texture>$INFO[container(99999).listitem.filenameandpath,,]</texture>
-            <colordiffuse>66ffffff</colordiffuse>
+            <colordiffuse>cardDim</colordiffuse>
             <fadetime>anim-slow</fadetime>
             <aspectratio>stretch</aspectratio>
 			<include>kenBurnsey</include>
@@ -82,7 +84,7 @@
             <posy>0</posy>
             <include>dimensionsFullscreen</include>
             <texture>$INFO[container.Art(fanart)]</texture>
-            <colordiffuse>66ffffff</colordiffuse>
+            <colordiffuse>cardDim</colordiffuse>
             <aspectratio>stretch</aspectratio>
 			<include>kenBurnsey</include>
         </control>
@@ -114,8 +116,8 @@
                         <width>4-col-gutter</width>
                         <height>2-row</height>
                         <align>center</align>
-                        <textcolor>textDisabled</textcolor>
-                        <font>itemTitle</font>
+                        <textcolor>textSecondary</textcolor>
+                        <font>itemTitleFocus</font>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                 </itemlayout>
@@ -127,7 +129,7 @@
                         <height>2-row</height>
                         <align>center</align>
                         <textcolor>textActive</textcolor>
-                        <font>itemTitle</font>
+                        <font>itemTitleFocus</font>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
                 </focusedlayout>
@@ -140,7 +142,7 @@
         <control type="image">
             <include>dimensionsFullscreen</include>
             <texture>colors/black.png</texture>
-            <colordiffuse>e9FFFFFF</colordiffuse>
+            <colordiffuse>scrimHeavy</colordiffuse>
             <aspectratio>stretch</aspectratio>
         </control>
         <control type="image">
@@ -244,6 +246,7 @@
         <param name="noart"/>
         <param name="artdiffuse" default="99FFFFFF"/>
         <param name="bordersize" default="0"/>
+        <param name="mask" default="masks/artistThumb.png"/>
         <definition>
             <control type="image">
                 <posx>0</posx>
@@ -251,7 +254,7 @@
                 <width>$PARAM[width]</width>
                 <height>$PARAM[height]</height>
                 <aspectratio>stretch</aspectratio>
-                <texture diffuse="masks/latestLandscape.png">colors/black.png</texture>
+                <texture diffuse="$PARAM[mask]">colors/black.png</texture>
             </control>
             <control type="image">
                 <posx>0</posx>
@@ -260,8 +263,8 @@
                 <height>$PARAM[height]</height>
                 <aspectratio aligny="top" scalediffuse="false">scale</aspectratio>
                 <fadetime>anim-std</fadetime>
-                <texture diffuse="masks/latestLandscape.png">$PARAM[art]</texture>
-                <bordertexture infill="false" diffuse="masks/latestLandscape.png">colors/white.png</bordertexture>
+                <texture diffuse="$PARAM[mask]">$PARAM[art]</texture>
+                <bordertexture infill="false" diffuse="$PARAM[mask]">colors/white.png</bordertexture>
                 <bordersize>$PARAM[bordersize]</bordersize>
                 <colordiffuse>$PARAM[artdiffuse]</colordiffuse>
             </control>
@@ -274,7 +277,7 @@
                 <align>center</align>
                 <aligny>center</aligny>
                 <font>menuTitle</font>
-                <textcolor>textDisabled</textcolor>
+                <textcolor>textSecondary</textcolor>
                 <label>$INFO[ListItem.Label]</label>
             </control>
         </definition>
@@ -296,7 +299,7 @@
                 <font>thumbTitle</font>
                 <textcolor>textActive</textcolor>
                 <scroll>$PARAM[scroll]</scroll>
-                <label>[B]$INFO[ListItem.Label][/B][CR][COLOR textDisabled]$PARAM[line2][/COLOR]</label>
+                <label>[B]$INFO[ListItem.Label][/B][CR][COLOR textSecondary]$PARAM[line2][/COLOR]</label>
             </control>
         </definition>
     </include>

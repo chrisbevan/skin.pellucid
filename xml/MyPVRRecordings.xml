@@ -38,7 +38,7 @@
                             <height>69</height>
                             <aspectratio>stretch</aspectratio>
     						<texture border="0">masks/tvChannel.png</texture>
-    						<colordiffuse>d0000000</colordiffuse>
+    						<colordiffuse>scrimLight</colordiffuse>
                         </control>
                         <control type="image">
                             <posx>0</posx>
@@ -114,7 +114,7 @@
                                 <width>66</width>
                                 <height>66</height>
                                 <font>symbolLarge</font>
-                                <textcolor>black</textcolor>
+                                <textcolor>focusText</textcolor>
                                 <shadowcolor></shadowcolor>
                                 <label>✓</label>
                             </control>
@@ -125,7 +125,7 @@
                             <width>15-col</width>
                             <height>2-row</height>
                             <aligny>center</aligny>
-                            <font>itemTitle</font>
+                            <font>itemTitleFocus</font>
                             <textcolor>textActive</textcolor>
                             <selectedcolor>textActive</selectedcolor>
                             <shadowcolor></shadowcolor>
@@ -138,7 +138,7 @@
                             <height>2-row</height>
                             <aligny>center</aligny>
                             <align>right</align>
-                            <font>itemTitle</font>
+                            <font>itemTitleFocus</font>
                             <textcolor>textActive</textcolor>
                             <shadowcolor></shadowcolor>
                             <label>$INFO[ListItem.Date,,  • ]$INFO[ListItem.duration(H)]hr $INFO[ListItem.duration(MM)]min</label>

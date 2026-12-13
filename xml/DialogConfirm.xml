@@ -31,7 +31,7 @@
                 <height>2-row</height>
                 <wrapmultiline>true</wrapmultiline>
                 <font>confirmTitle</font>
-                <textcolor>highlight</textcolor>
+                <textcolor>highlightText</textcolor>
                 <textcolor>textActive</textcolor>
             </control>
             <control type="textbox" id="9">
@@ -60,7 +60,7 @@
                    <textoffsetx>0</textoffsetx>
                    <width>8-col</width>
                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                   <texturenofocus border="24" colordiffuse="77000000">masks/menuTitle.png</texturenofocus>
+                   <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
                    <focusedcolor>textActive</focusedcolor>
                </control>
                <control type="button" id="11">
@@ -69,7 +69,7 @@
                      <textoffsetx>0</textoffsetx>
                      <width>8-col</width>
                      <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                     <texturenofocus border="24" colordiffuse="77000000">masks/menuTitle.png</texturenofocus>
+                     <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
                      <focusedcolor>textActive</focusedcolor>
                  </control>
                <control type="button" id="12">
@@ -78,7 +78,7 @@
                    <textoffsetx>0</textoffsetx>
                    <width>8-col</width>
                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                   <texturenofocus border="24" colordiffuse="77000000">masks/menuTitle.png</texturenofocus>
+                   <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
                    <focusedcolor>textActive</focusedcolor>
                </control>
            </control>

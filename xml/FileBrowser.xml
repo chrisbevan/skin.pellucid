@@ -95,9 +95,9 @@
                         <width>12-col</width>
                         <height>69</height>
                         <aspectratio>stretch</aspectratio>
-                        <texture>colors/white.png</texture>
+                        <texture border="16">UIControls/rounded.png</texture>
                         <bordersize>0</bordersize>
-                        <colordiffuse>ffffffff</colordiffuse>
+                        <colordiffuse>highlight</colordiffuse>
                     </control>
                     <control type="label">
                         <visible>ListItem.IsSelected</visible>
@@ -108,8 +108,8 @@
                         <align>center</align>
                         <aligny>center</aligny>
                         <font>symbolLarge</font>
-                        <textcolor>black</textcolor>
-                        <selectedcolor>black</selectedcolor>
+                        <textcolor>focusText</textcolor>
+                        <selectedcolor>focusText</selectedcolor>
                         <shadowcolor></shadowcolor>
                         <label>✓</label>
                     </control>
@@ -119,9 +119,9 @@
                         <width>11-col-gutter</width>
                         <height>2-row</height>
                         <aligny>center</aligny>
-                        <font>itemTitle</font>
-                        <textcolor>black</textcolor>
-                        <selectedcolor>black</selectedcolor>
+                        <font>itemTitleFocus</font>
+                        <textcolor>focusText</textcolor>
+                        <selectedcolor>focusText</selectedcolor>
                         <shadowcolor></shadowcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>

@@ -58,7 +58,7 @@
     						<height>70</height>
     						<aspectratio>stretch</aspectratio>
     						<texture diffuse="masks/iconEndCapLeft.png" border="0">colors/black.png</texture>
-    						<colordiffuse>d0000000</colordiffuse>
+    						<colordiffuse>scrimLight</colordiffuse>
     					</control>
                         <control type="label">
                             <posx>0</posx>
@@ -80,7 +80,7 @@
     						<height>70</height>
     						<aspectratio>stretch</aspectratio>
     						<texture border="0">colors/black.png</texture>
-    						<colordiffuse>d0000000</colordiffuse>
+    						<colordiffuse>scrimMedium</colordiffuse>
     					</control>
 						<control type="label">
 							<posx>1-col-indent</posx>
@@ -176,13 +176,13 @@
 						<control type="image" id="14">
 							<width>213</width>
 							<height>2-row</height>
-							<texture border="0">colors/white.png</texture>
+							<texture border="16">UIControls/rounded.png</texture>
 							<colordiffuse>highlight</colordiffuse>
 						</control>
 						<control type="label" id="1">
 							<width>204</width>
 							<height>2-row</height>
-							<font>itemTitle</font>
+							<font>itemTitleFocus</font>
 							<textoffsetx>12</textoffsetx>
 							<textcolor>textActive</textcolor>
 							<selectedcolor>textActive</selectedcolor>

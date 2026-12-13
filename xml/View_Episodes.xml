@@ -81,7 +81,7 @@
                 <height>1-row</height>
                 <align></align>
                 <font>itemTitle</font>
-                <textcolor>menuUnselected</textcolor>
+                <textcolor>textSecondary</textcolor>
                 <label>$INFO[listitem.Season,$LOCALIZE[20373] , | ]$INFO[Container(53).NumItems,, $LOCALIZE[31189]]</label>
             </control>
         </control>
@@ -115,7 +115,7 @@
                         <aspectratio>stretch</aspectratio>
                         <texture diffuse="masks/iconEndCapLeft.png">colors/black.png</texture>
                         <bordersize>0</bordersize>
-                        <colordiffuse>textboxInactive</colordiffuse>
+                        <colordiffuse>scrimLight</colordiffuse>
                     </control>
                     <control type="label">
                         <posx>0</posx>
@@ -138,7 +138,7 @@
                         <aspectratio>stretch</aspectratio>
                         <texture diffuse="masks/episodeMenu.png">colors/black.png</texture>
                         <bordersize>0</bordersize>
-                        <colordiffuse>textboxInactive</colordiffuse>
+                        <colordiffuse>scrimLight</colordiffuse>
                     </control>
                     <control type="label">
                         <visible>ListItem.IsParentFolder</visible>
@@ -200,7 +200,7 @@
                         <height>2-row</height>
                         <align>center</align>
                         <aligny>center</aligny>
-                        <font>itemTitle</font>
+                        <font>itemTitleFocus</font>
                         <textcolor>textActive</textcolor>
                         <shadowcolor></shadowcolor>
                         <label>$INFO[ListItem.Episode]</label>
@@ -223,7 +223,7 @@
                         <width>9-col</width>
                         <height>2-row</height>
                         <aligny>center</aligny>
-                        <font>itemTitle</font>
+                        <font>itemTitleFocus</font>
                         <textcolor>textActive</textcolor>
                         <shadowcolor></shadowcolor>
                         <label>..</label>
@@ -235,7 +235,7 @@
                         <width>9-col</width>
                         <height>2-row</height>
                         <aligny>center</aligny>
-                        <font>itemTitle</font>
+                        <font>itemTitleFocus</font>
                         <textcolor>textActive</textcolor>
                         <shadowcolor></shadowcolor>
                         <label>$INFO[ListItem.Title]</label>

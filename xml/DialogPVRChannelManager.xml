@@ -119,9 +119,9 @@
                             <width>9-col</width>
                             <height>2-row</height>
                             <aspectratio>stretch</aspectratio>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
                             <bordersize>0</bordersize>
-                            <colordiffuse>ffffffff</colordiffuse>
+                            <colordiffuse>highlight</colordiffuse>
                         </control>
                         <control type="label">
                             <posx>1-col-indent</posx>
@@ -130,8 +130,8 @@
                             <height>2-row</height>
                             <aligny>center</aligny>
                             <font>buttonTitle</font>
-                            <textcolor>black</textcolor>
-                            <selectedcolor>black</selectedcolor>
+                            <textcolor>focusText</textcolor>
+                            <selectedcolor>focusText</selectedcolor>
                             <shadowcolor></shadowcolor>
                             <label>$INFO[ListItem.Property(Number),(,) - ]$INFO[ListItem.Property(Name)]</label>
                         </control>
@@ -166,10 +166,10 @@
                         <width>564</width>
                         <font>buttonTitle</font>
                         <align>left</align>
-                        <texturefocus>colors/white.png</texturefocus>
+                        <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>24</textoffsetx>
-                        <focusedcolor>black</focusedcolor>
+                        <focusedcolor>focusText</focusedcolor>
                         <label>19201</label>
                         <onleft>20</onleft>
                         <onright>9000</onright>
@@ -270,7 +270,7 @@
                             <width>1-col-textbox</width>
                             <height>2-row</height>
                             <aspectratio>stretch</aspectratio>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
                             <colordiffuse>highlight</colordiffuse>
                             <include>spinFocusIcon</include>
                         </control>
@@ -280,7 +280,8 @@
                             <width>5-col</width>
                             <height>2-row</height>
                             <aspectratio>stretch</aspectratio>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
                         </control>
                         <control type="label">
                             <posx>0</posx>
@@ -301,7 +302,7 @@
                             <height>2-row</height>
                             <aligny>center</aligny>
                             <font>buttonTitle</font>
-                            <textcolor>black</textcolor>
+                            <textcolor>focusText</textcolor>
                             <label>$INFO[ListItem.label]</label>
                             <shadowcolor></shadowcolor>
                         </control>

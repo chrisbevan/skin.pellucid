@@ -48,7 +48,7 @@ landscape cards with the name and genre underneath, and the focused artist's fan
                     <height>2-row</height>
                     <aspectratio>stretch</aspectratio>
                     <texture>masks/menuBar.png</texture>
-                    <colordiffuse>77000000</colordiffuse>
+                    <colordiffuse>scrimLight</colordiffuse>
                 </control>
                 <control type="grouplist" id="9202">
                     <posx>0</posx>
@@ -65,8 +65,8 @@ landscape cards with the name and genre underneath, and the focused artist's fan
                         <visible>System.HasAddon(script.quickfind)</visible>
                         <width>1-col</width>
                         <texturenofocus></texturenofocus>
-                        <texturefocus>masks/circle.png</texturefocus>
-                        <focusedcolor>black</focusedcolor>
+                        <texturefocus colordiffuse="highlight">masks/circle.png</texturefocus>
+                        <focusedcolor>focusText</focusedcolor>
                         <font>symbolLarge</font>
                         <textoffsetx>0</textoffsetx>
                         <align>center</align>
@@ -77,7 +77,7 @@ landscape cards with the name and genre underneath, and the focused artist's fan
                         <description>Genres</description>
                         <width>4-col</width>
                         <texturenofocus></texturenofocus>
-                        <texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+                        <texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
                         <font>thumbTitle</font>
                         <align>center</align>
                         <textoffsetx>0</textoffsetx>
@@ -89,7 +89,7 @@ landscape cards with the name and genre underneath, and the focused artist's fan
                         <description>Sort by</description>
                         <width>4-col</width>
                         <texturenofocus></texturenofocus>
-                        <texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+                        <texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
                         <font>thumbTitle</font>
                         <align>center</align>
                         <textoffsetx>0</textoffsetx>
@@ -101,10 +101,10 @@ landscape cards with the name and genre underneath, and the focused artist's fan
                     <control type="togglebutton" id="3223">
                         <description>Sort direction</description>
                         <width>1-col</width>
-                        <focusedcolor>black</focusedcolor>
+                        <focusedcolor>focusText</focusedcolor>
                         <texturenofocus></texturenofocus>
-                        <texturefocus colordiffuse="ffffffff">masks/circle.png</texturefocus>
-                        <alttexturefocus colordiffuse="ffffffff">masks/circle.png</alttexturefocus>
+                        <texturefocus colordiffuse="highlight">masks/circle.png</texturefocus>
+                        <alttexturefocus colordiffuse="highlight">masks/circle.png</alttexturefocus>
                         <alttexturenofocus></alttexturenofocus>
                         <textoffsetx>0</textoffsetx>
                         <align>center</align>
@@ -122,7 +122,7 @@ landscape cards with the name and genre underneath, and the focused artist's fan
             <!--artists-->
             <control type="panel" id="51">
                 <visible>$EXP[isMusicArtist]</visible>
-                <posx>90</posx>
+                <posx>96</posx>
                 <posy>276</posy>
                 <width>1800</width>
                 <height>25-row</height>

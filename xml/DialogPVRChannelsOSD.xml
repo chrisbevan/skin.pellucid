@@ -37,7 +37,7 @@
 				<width>12-col</width>
 				<height>fullscreenHeight</height>
 				<texture>colors/black.png</texture>
-				<colordiffuse>cc111111</colordiffuse>
+				<colordiffuse>scrimMedium</colordiffuse>
 				<aspectratio>stretch</aspectratio>
 			</control>
 			<!--Channel Group Title-->
@@ -111,7 +111,7 @@
                         <width>8-col</width>
                         <height>105</height>
                         <aspectratio>stretch</aspectratio>
-                        <texture border="0">colors/white.png</texture>
+                        <texture border="16">UIControls/rounded.png</texture>
                         <colordiffuse>highlight</colordiffuse>
                     </control>
 					<control type="image">

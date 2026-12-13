@@ -1,262 +1,856 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-    <!--media showcase-->
+    <!--media showcase for the video info dialog (movies and TV shows).
+        Two states:
+          details (buttons focused): faint backdrop, strapline and poster beside the details column
+          gallery (left from the buttons): every piece of artwork the item has, plus the cast, in one strip.
+        Pages only exist when their image does, so there are no empty screens. Artwork names follow Jellyfin for Kodi:
+        poster, fanart, fanart1..9 (extra backdrops), landscape, clearart, discart, banner.-->
     <include name="itemShowcase">
-        <!--list container to hold extrafanart-->
-        <control type="list" id="99999">
-            <posx>-4</posx>
-            <posy>-4</posy>
-            <width>4</width>
-            <height>4</height>
-            <enable>false</enable>
-            <preloaditems>2</preloaditems>
-            <itemlayout/>
-            <focusedlayout/>
-            <content>$VAR[extraFanartLocation]</content>
+        <!--faint full-screen backdrop-->
+        <control type="image">
+            <visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
+            <include>dimensionsFullscreen</include>
+            <aspectratio>scale</aspectratio>
+            <fadetime>anim-slow</fadetime>
+            <texture background="true">$INFO[ListItem.Art(fanart)]</texture>
+            <colordiffuse>40FFFFFF</colordiffuse>
+            <animation type="WindowOpen">
+                <effect type="fade" start="0" end="100" time="anim-slow" tween="sine" easing="inout"/>
+            </animation>
         </control>
-        <control type="grouplist" id="99998">
-            <posx>0</posx>
+
+        <!--details state: strapline and poster, right-aligned against the details column, with a clear gap between them-->
+        <control type="grouplist">
+            <posx>col-1-begin</posx>
             <posy>row-3-begin</posy>
-            <width>13000</width>
-            <height>fullscreenHeight</height>
-            <itemgap>0</itemgap>
-            <scrolltime tween="sine" easing="out">400</scrolltime>
+            <width>1056</width>
+            <height>756</height>
             <orientation>horizontal</orientation>
-            <usecontrolcoords>true</usecontrolcoords>
-            <animation type="windowopen">
+            <align>right</align>
+            <itemgap>72</itemgap>
+            <animation type="WindowOpen">
                 <effect type="fade" start="0" end="100" delay="anim-delay" time="anim-std" tween="sine" easing="inout"/>
             </animation>
-            <!--movement-->
-            <animation effect="slide" time="anim-std" end="0,0" condition="Control.HasFocus(999981)" tween="sine" easing="inout">conditional</animation>
-            <animation effect="slide" time="anim-std" end="-1354,0" condition="Control.HasFocus(999982) + !String.IsEmpty(listitem.tagline)" tween="sine" easing="inout">conditional</animation><!--fanart1 has tagline-->
-            <animation effect="slide" time="anim-std" end="-500,0" condition="Control.HasFocus(999982) + String.IsEmpty(listitem.tagline)" tween="sine" easing="inout">conditional</animation><!--fanart 1 no tagline-->
-            <animation effect="slide" time="anim-std" end="-2896,0" condition="Control.HasFocus(999983) + !String.IsEmpty(listitem.tagline)" tween="sine" easing="inout">conditional</animation><!--cast has tagline-->
-            <animation effect="slide" time="anim-std" end="-2042,0" condition="Control.HasFocus(999983) + String.IsEmpty(listitem.tagline)" tween="sine" easing="inout">conditional</animation><!--cast no tagline-->
-            <animation effect="slide" time="anim-std" end="-4458,0" condition="Control.HasFocus(999984) + !String.IsEmpty(listitem.tagline)" tween="sine" easing="inout">conditional</animation><!--fanart2 has tagline-->
-            <animation effect="slide" time="anim-std" end="-3604,0" condition="Control.HasFocus(999984) + String.IsEmpty(listitem.tagline)" tween="sine" easing="inout">conditional</animation><!--fanart2 no tagline-->
-            <animation effect="slide" time="anim-std" end="-5650,0" condition="Control.HasFocus(999985) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--discart has tagline-->
-            <animation effect="slide" time="anim-std" end="-4796,0" condition="Control.HasFocus(999985) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--discart no tagline-->
-            <animation effect="slide" time="anim-std" end="-5946,0" condition="Control.HasFocus(999985) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--no discart has tagline-->
-            <animation effect="slide" time="anim-std" end="-5092,0" condition="Control.HasFocus(999985) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--no discart has tagline-->
-            <animation effect="slide" time="anim-std" end="-6844,0" condition="Control.HasFocus(999986) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--has tagline + has discart-->
-            <animation effect="slide" time="anim-std" end="-6844,0" condition="Control.HasFocus(999986) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--NO TAGLINE + HAS DISCART-->
-            <animation effect="slide" time="anim-std" end="-7428,0" condition="Control.HasFocus(999986) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--no discart has tagline-->
-            <animation effect="slide" time="anim-std" end="-6578,0" condition="Control.HasFocus(999986) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--no discart no tagline-->
-            <animation effect="slide" time="anim-std" end="-8328,0" condition="Control.HasFocus(999987) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--has tagline + has discart-->
-            <animation effect="slide" time="anim-std" end="-8328,0" condition="Control.HasFocus(999987) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--NO TAGLINE + HAS DISCART-->
-            <animation effect="slide" time="anim-std" end="-8912,0" condition="Control.HasFocus(999987) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--no discart has tagline-->
-            <animation effect="slide" time="anim-std" end="-8062,0" condition="Control.HasFocus(999987) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--no discart no tagline-->
-            <animation effect="slide" time="anim-std" end="-9812,0" condition="Control.HasFocus(999988) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--has tagline + has discart-->
-            <animation effect="slide" time="anim-std" end="-9812,0" condition="Control.HasFocus(999988) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--NO TAGLINE + HAS DISCART-->
-            <animation effect="slide" time="anim-std" end="-10396,0" condition="Control.HasFocus(999988) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--no discart has tagline-->
-            <animation effect="slide" time="anim-std" end="-9546,0" condition="Control.HasFocus(999988) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--no discart no tagline-->
-            <animation effect="slide" time="anim-std" end="-11296,0" condition="Control.HasFocus(999989) + !String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--has tagline + has discart-->
-            <animation effect="slide" time="anim-std" end="-11296,0" condition="Control.HasFocus(999989) + String.IsEmpty(listitem.tagline) + !String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--NO TAGLINE + HAS DISCART-->
-            <animation effect="slide" time="anim-std" end="-11880,0" condition="Control.HasFocus(999989) + !String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--no discart has tagline-->
-            <animation effect="slide" time="anim-std" end="-11562,0" condition="Control.HasFocus(999989) + String.IsEmpty(listitem.tagline) + String.IsEmpty(listitem.art(discart))" tween="sine" easing="inout">conditional</animation><!--no discart no tagline-->
-
+            <animation type="Conditional" condition="ControlGroup(99998).HasFocus">
+                <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
+                <effect type="slide" start="0" end="-120,0" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
             <control type="label">
-                <visible>!String.IsEmpty(listitem.tagline)</visible>
-                <posx>col-1-begin</posx>
-                <posy>0</posy>
-                <width>756</width>
+                <visible>!String.IsEmpty(ListItem.Tagline)</visible>
+                <width>480</width>
                 <height>756</height>
-                <font>large</font>
                 <align>center</align>
+                <aligny>center</aligny>
+                <font>large</font>
                 <textcolor>textActive</textcolor>
-                <label>$INFO[ListItem.tagline]</label>
                 <wrapmultiline>true</wrapmultiline>
+                <label>$INFO[ListItem.Tagline]</label>
             </control>
             <control type="image">
-                <visible>!String.IsEmpty(ListItem.art(poster))</visible>
-                <posx>0</posx>
+                <visible>!String.IsEmpty(ListItem.Art(poster))</visible>
                 <width>504</width>
                 <height>756</height>
-                <texture diffuse="masks/showcasePoster.png">$INFO[listitem.art(poster)]</texture>
-                <colordiffuse>ffffffff</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-            <control type="image">
-                <posx>2-col</posx>
-                <visible>!String.IsEmpty(ListItem.art(fanart))</visible>
-                <width>1344</width>
-                <height>756</height>
-                <texture diffuse="masks/showcaseFanart.png">$INFO[listitem.art(fanart)]</texture>
-                <colordiffuse>ffffffff</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-            <control type="panel" id="50">
-                <posx>180</posx>
-                <posy>12</posy>
-                <width>20-col</width>
-                <height>756</height>
-                <enable>false</enable>
-                <itemlayout width="5-col" height="388">
-                    <control type="image">
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>300</width>
-                        <height>300</height>
-                        <aspectratio scalediffuse="false">scale</aspectratio>
-                        <texture fallback="colors/offblack.png" diffuse="masks/showcaseCast.png">$INFO[listitem.thumb]</texture>
-                        <colordiffuse>ffFFFFFF</colordiffuse>
-                    </control>
-                    <control type="group">
-                        <posy>12</posy>
-                        <control type="label">
-                            <posx>12</posx>
-                            <posy>290</posy>
-                            <width>5-col-gutter</width>
-                            <height>1-row</height>
-                            <font>thumbTitle</font>
-                            <textcolor>textActive</textcolor>
-                            <label>[B]$INFO[ListItem.label][/B]</label>
-                        </control>
-                        <control type="label">
-                            <posx>12</posx>
-                            <posy>314</posy>
-                            <width>5-col-gutter</width>
-                            <height>1-row</height>
-                            <font>thumbTitle</font>
-                            <textcolor>textActive</textcolor>
-                            <label>$INFO[ListItem.label2]</label>
-                        </control>
-                    </control>
-                </itemlayout>
-                <focusedlayout/>
-            </control>
-            <control type="image">
-                <posx>2-col</posx>
-                <visible>!String.IsEmpty(container(99999).ListItemNoWrap(0).filenameandpath) + !Skin.HasSetting(disableExtendedFanart)</visible>
-                <width>1344</width>
-                <height>756</height>
-                <texture diffuse="masks/showcaseFanart.png">$INFO[container(99999).ListItemNoWrap(0).filenameandpath,,]</texture>
-                <colordiffuse>ffffffff</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-            <control type="image">
-                <posx>2-col</posx>
-                <visible>!String.IsEmpty(listitem.art(discart))</visible>
-                <width>756</width>
-                <height>756</height>
-                <texture diffuse="masks/showcaseDiscart.png">$INFO[listitem.art(discart)]</texture>
-                <colordiffuse>ffffffff</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-            <control type="image">
-                <posx>2-col</posx>
-                <visible>!String.IsEmpty(container(99999).ListItemNoWrap(1).filenameandpath) + !Skin.HasSetting(disableExtendedFanart)</visible>
-                <width>1344</width>
-                <height>756</height>
-                <texture diffuse="masks/showcaseFanart.png">$INFO[container(99999).ListItemNoWrap(1).filenameandpath,,]</texture>
-                <colordiffuse>ffffffff</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-            <control type="image">
-                <posx>2-col</posx>
-                <visible>!String.IsEmpty(container(99999).ListItemNoWrap(2).filenameandpath) + !Skin.HasSetting(disableExtendedFanart)</visible>
-                <width>1344</width>
-                <height>756</height>
-                <texture diffuse="masks/showcaseFanart.png">$INFO[container(99999).ListItemNoWrap(2).filenameandpath,,]</texture>
-                <colordiffuse>ffffffff</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-            <control type="image">
-                <posx>2-col</posx>
-                <visible>!String.IsEmpty(container(99999).ListItemNoWrap(3).filenameandpath) + !Skin.HasSetting(disableExtendedFanart)</visible>
-                <width>1344</width>
-                <height>756</height>
-                <texture diffuse="masks/showcaseFanart.png">$INFO[container(99999).ListItemNoWrap(3).filenameandpath,,]</texture>
-                <colordiffuse>ffffffff</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-            <control type="image">
-                <posx>2-col</posx>
-                <visible>!String.IsEmpty(container(99999).ListItemNoWrap(4).filenameandpath) + !Skin.HasSetting(disableExtendedFanart)</visible>
-                <width>1344</width>
-                <height>756</height>
-                <texture diffuse="masks/showcaseFanart.png">$INFO[container(99999).ListItemNoWrap(4).filenameandpath,,]</texture>
-                <colordiffuse>ffffffff</colordiffuse>
-                <aspectratio>stretch</aspectratio>
+                <aspectratio scalediffuse="false">scale</aspectratio>
+                <fadetime>anim-std</fadetime>
+                <texture diffuse="masks/showcasePoster.png">$INFO[ListItem.Art(poster)]</texture>
             </control>
         </control>
 
-        <!--navigation-->
-        <control type="grouplist">
-            <posx>636</posx>
-            <posy>row-27-begin</posy>
-            <orientation>horizontal</orientation>
-            <itemgap>0</itemgap>
-            <control type="button" id="999981">
-                <width>1-col</width>
-                <height>12</height>
-                <texturefocus colordiffuse="highlight">colors/white.png</texturefocus>
+        <!--gallery state-->
+        <control type="group">
+            <animation type="Conditional" condition="!ControlGroup(99998).HasFocus">
+                <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
+            <animation type="Conditional" condition="ControlGroup(99998).HasFocus">
+                <effect type="fade" start="0" end="100" time="anim-std" tween="sine" easing="inout"/>
+                <effect type="slide" start="120,0" end="0" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
+            <control type="grouplist" id="99998">
+                <posx>col-1-begin</posx>
+                <posy>row-3-begin</posy>
+                <width>1728</width>
+                <height>756</height>
+                <orientation>horizontal</orientation>
+                <itemgap>48</itemgap>
+                <scrolltime tween="sine" easing="inout">550</scrolltime>
+                <!--noop stops the strip wrapping round from the last page to the first-->
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <onup>8000</onup>
+                <ondown>8000</ondown>
                 <onback>8000</onback>
+            <control type="group" id="99921">
+                <visible>!String.IsEmpty(ListItem.Art(poster))</visible>
+                <width>504</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>504</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcasePoster.png">$INFO[ListItem.Art(poster)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99931)">conditional</animation>
+                </control>
+                <control type="button" id="99931">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>504</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>noop</onleft>
+                    <onright>99922</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
             </control>
-            <control type="button" id="999982">
-                <width>1-col</width>
-                <height>12</height>
-                <texturefocus colordiffuse="highlight">colors/white.png</texturefocus>
-                <onback>8000</onback>
+            <control type="group" id="99922">
+                <visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[ListItem.Art(fanart)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99932)">conditional</animation>
+                </control>
+                <control type="button" id="99932">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99921</onleft>
+                    <onright>50</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
             </control>
-            <control type="button" id="999983">
-                <width>1-col</width>
-                <height>12</height>
-                <texturefocus colordiffuse="highlight">colors/white.png</texturefocus>
-                <onback>8000</onback>
+            <!--cast: Kodi fills container 50; select a person to find their other titles in the library-->
+            <control type="panel" id="50">
+                <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+                <width>1728</width>
+                <height>756</height>
+                <orientation>vertical</orientation>
+                <scrolltime tween="sine" easing="out">400</scrolltime>
+                <itemlayout width="216" height="378">
+                    <include content="castCell">
+                        <param name="focused" value="false"/>
+                    </include>
+                </itemlayout>
+                <focusedlayout width="216" height="378">
+                    <include content="castCell">
+                        <param name="focused" value="Control.HasFocus(50)"/>
+                    </include>
+                </focusedlayout>
             </control>
-            <control type="button" id="999984">
-                <width>1-col</width>
-                <height>12</height>
-                <texturefocus colordiffuse="highlight">colors/white.png</texturefocus>
-                <onback>8000</onback>
+            <control type="group" id="99941">
+                <visible>!String.IsEmpty(ListItem.Art(fanart1)) + !Skin.HasSetting(disableExtendedFanart)</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[ListItem.Art(fanart1)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99951)">conditional</animation>
+                </control>
+                <control type="button" id="99951">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>50</onleft>
+                    <onright>99942</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
             </control>
-            <control type="button" id="999985">
-                <visible>!String.IsEmpty(container(99999).ListItemNoWrap(0).filenameandpath) + !Skin.HasSetting(disableExtendedFanart)</visible>
-                <width>1-col</width>
-                <height>12</height>
-                <texturefocus colordiffuse="highlight">colors/white.png</texturefocus>
-                <onback>8000</onback>
+            <control type="group" id="99942">
+                <visible>!String.IsEmpty(ListItem.Art(fanart2)) + !Skin.HasSetting(disableExtendedFanart)</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[ListItem.Art(fanart2)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99952)">conditional</animation>
+                </control>
+                <control type="button" id="99952">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99941</onleft>
+                    <onright>99943</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
             </control>
-            <control type="button" id="999986">
-                <visible>!String.IsEmpty(container(99999).ListItemNoWrap(0).filenameandpath) + !Skin.HasSetting(disableExtendedFanart)</visible>
-                <width>1-col</width>
-                <height>12</height>
-                <texturefocus colordiffuse="highlight">colors/white.png</texturefocus>
-                <onback>8000</onback>
+            <control type="group" id="99943">
+                <visible>!String.IsEmpty(ListItem.Art(fanart3)) + !Skin.HasSetting(disableExtendedFanart)</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[ListItem.Art(fanart3)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99953)">conditional</animation>
+                </control>
+                <control type="button" id="99953">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99942</onleft>
+                    <onright>99944</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
             </control>
-            <control type="button" id="999987">
-                <visible>!String.IsEmpty(container(99999).ListItemNoWrap(0).filenameandpath) + !Skin.HasSetting(disableExtendedFanart)</visible>
-                <width>1-col</width>
-                <height>12</height>
-                <texturefocus colordiffuse="highlight">colors/white.png</texturefocus>
-                <onback>8000</onback>
+            <control type="group" id="99944">
+                <visible>!String.IsEmpty(ListItem.Art(fanart4)) + !Skin.HasSetting(disableExtendedFanart)</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[ListItem.Art(fanart4)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99954)">conditional</animation>
+                </control>
+                <control type="button" id="99954">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99943</onleft>
+                    <onright>99945</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
             </control>
-            <control type="button" id="999988">
-                <visible>!String.IsEmpty(container(99999).ListItemNoWrap(0).filenameandpath) + !Skin.HasSetting(disableExtendedFanart)</visible>
-                <width>1-col</width>
-                <height>12</height>
-                <texturefocus colordiffuse="highlight">colors/white.png</texturefocus>
-                <onback>8000</onback>
+            <control type="group" id="99945">
+                <visible>!String.IsEmpty(ListItem.Art(fanart5)) + !Skin.HasSetting(disableExtendedFanart)</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[ListItem.Art(fanart5)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99955)">conditional</animation>
+                </control>
+                <control type="button" id="99955">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99944</onleft>
+                    <onright>99946</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
             </control>
-            <control type="button" id="999989">
-                <visible>!String.IsEmpty(container(99999).ListItemNoWrap(0).filenameandpath) + !Skin.HasSetting(disableExtendedFanart)</visible>
-                <width>1-col</width>
-                <height>12</height>
-                <texturefocus colordiffuse="highlight">colors/white.png</texturefocus>
-                <onback>8000</onback>
+            <control type="group" id="99946">
+                <visible>!String.IsEmpty(ListItem.Art(fanart6)) + !Skin.HasSetting(disableExtendedFanart)</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[ListItem.Art(fanart6)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99956)">conditional</animation>
+                </control>
+                <control type="button" id="99956">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99945</onleft>
+                    <onright>99947</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99947">
+                <visible>!String.IsEmpty(ListItem.Art(fanart7)) + !Skin.HasSetting(disableExtendedFanart)</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[ListItem.Art(fanart7)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99957)">conditional</animation>
+                </control>
+                <control type="button" id="99957">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99946</onleft>
+                    <onright>99948</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99948">
+                <visible>!String.IsEmpty(ListItem.Art(fanart8)) + !Skin.HasSetting(disableExtendedFanart)</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[ListItem.Art(fanart8)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99958)">conditional</animation>
+                </control>
+                <control type="button" id="99958">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99947</onleft>
+                    <onright>99949</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99949">
+                <visible>!String.IsEmpty(ListItem.Art(fanart9)) + !Skin.HasSetting(disableExtendedFanart)</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[ListItem.Art(fanart9)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99959)">conditional</animation>
+                </control>
+                <control type="button" id="99959">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99948</onleft>
+                    <onright>99923</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99923">
+                <visible>!String.IsEmpty(ListItem.Art(landscape)) + !String.IsEqual(ListItem.Art(landscape),ListItem.Art(fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[ListItem.Art(landscape)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99933)">conditional</animation>
+                </control>
+                <control type="button" id="99933">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99949</onleft>
+                    <onright>99924</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99924">
+                <visible>!String.IsEmpty(ListItem.Art(clearart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[ListItem.Art(clearart)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99934)">conditional</animation>
+                </control>
+                <control type="button" id="99934">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99923</onleft>
+                    <onright>99925</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99925">
+                <visible>!String.IsEmpty(ListItem.Art(discart))</visible>
+                <width>756</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>756</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[ListItem.Art(discart)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99935)">conditional</animation>
+                </control>
+                <control type="button" id="99935">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>756</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99924</onleft>
+                    <onright>99926</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99926">
+                <visible>!String.IsEmpty(ListItem.Art(banner))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>254</posy>
+                    <width>1344</width>
+                    <height>248</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[ListItem.Art(banner)]</texture>
+                    <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99936)">conditional</animation>
+                </control>
+                <control type="button" id="99936">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99925</onleft>
+                    <onright>noop</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            </control>
+            <!--page dots-->
+            <control type="grouplist">
+                <posx>0</posx>
+                <posy>918</posy>
+                <width>fullscreenWidth</width>
+                <height>6</height>
+                <orientation>horizontal</orientation>
+                <align>center</align>
+                <itemgap>10</itemgap>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(poster)) + Control.HasFocus(99931)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(poster)) + !Control.HasFocus(99931)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart)) + Control.HasFocus(99932)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart)) + !Control.HasFocus(99932)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>Integer.IsGreater(Container(50).NumItems,0) + Control.HasFocus(50)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>Integer.IsGreater(Container(50).NumItems,0) + !Control.HasFocus(50)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart1)) + !Skin.HasSetting(disableExtendedFanart) + Control.HasFocus(99951)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart1)) + !Skin.HasSetting(disableExtendedFanart) + !Control.HasFocus(99951)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart2)) + !Skin.HasSetting(disableExtendedFanart) + Control.HasFocus(99952)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart2)) + !Skin.HasSetting(disableExtendedFanart) + !Control.HasFocus(99952)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart3)) + !Skin.HasSetting(disableExtendedFanart) + Control.HasFocus(99953)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart3)) + !Skin.HasSetting(disableExtendedFanart) + !Control.HasFocus(99953)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart4)) + !Skin.HasSetting(disableExtendedFanart) + Control.HasFocus(99954)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart4)) + !Skin.HasSetting(disableExtendedFanart) + !Control.HasFocus(99954)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart5)) + !Skin.HasSetting(disableExtendedFanart) + Control.HasFocus(99955)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart5)) + !Skin.HasSetting(disableExtendedFanart) + !Control.HasFocus(99955)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart6)) + !Skin.HasSetting(disableExtendedFanart) + Control.HasFocus(99956)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart6)) + !Skin.HasSetting(disableExtendedFanart) + !Control.HasFocus(99956)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart7)) + !Skin.HasSetting(disableExtendedFanart) + Control.HasFocus(99957)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart7)) + !Skin.HasSetting(disableExtendedFanart) + !Control.HasFocus(99957)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart8)) + !Skin.HasSetting(disableExtendedFanart) + Control.HasFocus(99958)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart8)) + !Skin.HasSetting(disableExtendedFanart) + !Control.HasFocus(99958)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart9)) + !Skin.HasSetting(disableExtendedFanart) + Control.HasFocus(99959)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(fanart9)) + !Skin.HasSetting(disableExtendedFanart) + !Control.HasFocus(99959)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(landscape)) + !String.IsEqual(ListItem.Art(landscape),ListItem.Art(fanart)) + Control.HasFocus(99933)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(landscape)) + !String.IsEqual(ListItem.Art(landscape),ListItem.Art(fanart)) + !Control.HasFocus(99933)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(clearart)) + Control.HasFocus(99934)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(clearart)) + !Control.HasFocus(99934)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(discart)) + Control.HasFocus(99935)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(discart)) + !Control.HasFocus(99935)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(banner)) + Control.HasFocus(99936)</visible>
+                <width>40</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <visible>!String.IsEmpty(ListItem.Art(banner)) + !Control.HasFocus(99936)</visible>
+                <width>12</width>
+                <height>6</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
             </control>
         </control>
-		<control type="label">
+
+        <control type="label">
             <posx>col-1-begin</posx>
             <posy>1014</posy>
             <width>24-col</width>
             <height>1-row</height>
             <align>center</align>
             <font>smallStrong</font>
-            <textcolor>textDisabled</textcolor>
+            <textcolor>textSecondary</textcolor>
             <label>$INFO[ListItem.filename]</label>
             <shadowcolor></shadowcolor>
         </control>
+    </include>
+
+    <!--one person in the cast page: 2:3 portrait, or a quiet placeholder when there's no picture-->
+    <include name="castCell">
+        <param name="focused"/>
+        <definition>
+            <control type="group">
+                <posx>0</posx>
+                <posy>0</posy>
+                <animation effect="zoom" start="100" end="104" center="96,144" time="anim-focus" tween="sine" easing="out" condition="$PARAM[focused]">conditional</animation>
+                <control type="image">
+                    <visible>$PARAM[focused]</visible>
+                    <posx>-6</posx>
+                    <posy>-6</posy>
+                    <width>204</width>
+                    <height>300</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>192</width>
+                    <height>288</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="label">
+                    <visible>String.IsEmpty(ListItem.Art(thumb))</visible>
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>192</width>
+                    <height>288</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>symbolVeryLarge</font>
+                    <textcolor>textDisabled</textcolor>
+                    <label></label>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>192</width>
+                    <height>288</height>
+                    <aspectratio aligny="top" scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                </control>
+            </control>
+            <control type="label">
+                <posx>0</posx>
+                <posy>300</posy>
+                <width>192</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>thumbTitle</font>
+                <textcolor>textActive</textcolor>
+                <scroll>$PARAM[focused]</scroll>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+                <posx>0</posx>
+                <posy>330</posy>
+                <width>192</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>itemSubTitle</font>
+                <textcolor>textSecondary</textcolor>
+                <scroll>$PARAM[focused]</scroll>
+                <label>$INFO[ListItem.Label2]</label>
+            </control>
+        </definition>
     </include>
 </includes>

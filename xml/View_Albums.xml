@@ -35,7 +35,7 @@
                         <height>2-row</height>
                         <aspectratio>stretch</aspectratio>
                         <texture border="24">masks/menuBar.png</texture>
-                        <colordiffuse>77000000</colordiffuse>
+                        <colordiffuse>scrimLight</colordiffuse>
                     </control>
                     <control type="grouplist" id="9202">
     	                <posx>0</posx>
@@ -49,10 +49,10 @@
                             <description>Search</description>
                             <width>1-col</width>
                             <texturenofocus></texturenofocus>
-                            <texturefocus>masks/circle.png</texturefocus>
+                            <texturefocus colordiffuse="highlight">masks/circle.png</texturefocus>
                             <textoffsetx>0</textoffsetx>
                             <align>center</align>
-                            <focusedcolor>black</focusedcolor>
+                            <focusedcolor>focusText</focusedcolor>
                             <font>symbolLarge</font>
                             <label></label>
                             <onclick>Runscript(script.quickfind,media=albums)</onclick>                        
@@ -63,7 +63,7 @@
             	            </animation>
                             <label>31180</label>
                             <texturenofocus></texturenofocus>
-                            <texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+                            <texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
                             <width>3-col</width>
                             <font>thumbTitle</font>
                             <align>center</align>
@@ -77,7 +77,7 @@
             	            </animation>
                             <label>31187</label>
                             <texturenofocus></texturenofocus>
-                            <texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+                            <texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
                             <width>3-col</width>
                             <font>thumbTitle</font>
                             <align>center</align>
@@ -91,7 +91,7 @@
             	            </animation>
                             <label>31181</label>
                             <texturenofocus></texturenofocus>
-                            <texturefocus colordiffuse="ffffffff">UIControls/button.png</texturefocus>
+                            <texturefocus colordiffuse="highlight">UIControls/button.png</texturefocus>
                             <font>thumbTitle</font>
                             <align>center</align>
                             <textoffsetx>0</textoffsetx>
@@ -101,7 +101,7 @@
                         <control type="button" id="3222">
                             <description>Sort by</description>
                             <texturenofocus></texturenofocus>
-                            <texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+                            <texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
                             <font>thumbTitle</font>
                             <width>4-col</width>
                             <align>center</align>
@@ -113,11 +113,11 @@
                         </control>
                         <control type="togglebutton" id="3223">
                             <description>Sort direction</description>
-                            <focusedcolor>black</focusedcolor>
+                            <focusedcolor>focusText</focusedcolor>
                             <color>textActive</color>
                             <texturenofocus></texturenofocus>
-                            <texturefocus colordiffuse="ffffffff">masks/circle.png</texturefocus>
-                            <alttexturefocus colordiffuse="FFFFFFFF">masks/circle.png</alttexturefocus>
+                            <texturefocus colordiffuse="highlight">masks/circle.png</texturefocus>
+                            <alttexturefocus colordiffuse="highlight">masks/circle.png</alttexturefocus>
                             <alttexturenofocus></alttexturenofocus>
                             <textoffsetx>0</textoffsetx>
                             <width>1-col</width>
@@ -134,7 +134,7 @@
                 </control>
 				<!--quick links-->			
 				<control type="panel" id="9998">
-	                <posx>90</posx>
+	                <posx>96</posx>
 	                <posy>288</posy>
 	                <width>24-col</width>
 	                <height>11-row</height>
@@ -161,7 +161,7 @@
 	                        <height>324</height>
 	                        <aspectratio>stretch</aspectratio>
 	                        <texture diffuse="masks/albumThumb_2.png" fallback="colors/black.png">$INFO[ListItem.Art(thumb)]</texture>
-	                        <colordiffuse>88ffffff</colordiffuse>
+	                        <colordiffuse>cardDim</colordiffuse>
 	                    </control>
 	                    <control type="label">
 	                        <visible>!controlgroup(9000).hasfocus</visible>
@@ -232,7 +232,7 @@
 	            </control>
 	            <control type="panel" id="54">
 	                <visible>$EXP[isMusicAlbum]</visible>
-	                <posx>90</posx>
+	                <posx>96</posx>
 	                <posy>864</posy>
 	                <width>1800</width>
 	                <height>23-row</height>
@@ -261,7 +261,7 @@
 	                        <height>4-col-gutter</height>
 	                        <aspectratio>stretch</aspectratio>
 	                        <texture fallback="colors/black.png" diffuse="masks/albumThumb.png">$INFO[ListItem.Art(thumb)]</texture>
-	                        <colordiffuse>88FFFFFF</colordiffuse>
+	                        <colordiffuse>cardDim</colordiffuse>
 	                    </control>
 	                    <control type="textbox">
 	                        <visible>String.IsEmpty(listitem.title)</visible>

@@ -34,7 +34,7 @@
                         <height>2-row</height>
                         <font>largeTitle</font>
                         <label>$INFO[Window.Property(Day0.Outlook)]</label>
-                        <textcolor>highlight</textcolor>
+                        <textcolor>highlightText</textcolor>
                         <shadowcolor></shadowcolor>
                     </control>
                     <control type="label">

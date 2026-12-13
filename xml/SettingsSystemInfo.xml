@@ -1,184 +1,267 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--System information, in the settings layout (Includes_settings.xml).
+    Left: sections (buttons 94-100; focusing one makes Kodi fill the page). Right: heading (40) and up to eleven lines (2-12),
+    or the privacy policy (textbox 30). Version (52) and build date (53) along the bottom.-->
 <window>
     <defaultcontrol always="true">95</defaultcontrol>
-    <include>fadeInOut</include>
     <controls>
-        <!--background-->
         <include>globalBackground</include>
-		<control type="group">
-			<posx>col-1-begin</posx>
-            <posy>row-1-begin</posy>
-			<!--title-->
-			<control type="label">
-	            <posx>0</posx>
-	            <posy>0</posy>
-	            <width>18-col</width>
-	            <font>sectionTitle</font>
-	            <label>Kodi</label>
-	            <textcolor>textActive</textcolor>
-	        </control>
-	        <!--subtitle-->
-	        <control type="label">
-	            <posx>0</posx>
-	            <posy>26</posy>
-	            <width>12-col</width>
-				<height>2-row</height>
-	            <font>menuTitle2</font>
-	            <label>$LOCALIZE[10007]</label>
-	            <textcolor>textActive</textcolor>
-	        </control>
-			<!--time-->
-			<control type="label">
-	            <posx>24-col</posx>
-	            <posy>0</posy>
-	            <width>12-col</width>
-	            <align>right</align>
-	            <font>sectionTitle</font>
-	            <label>[B]$INFO[System.Time][/B]</label>
-	            <textcolor>textActive</textcolor>
-	        </control>
-			<!--date-->
-	        <control type="label">
-	            <posx>24-col</posx>
-	            <posy>26</posy>
-	            <width>12-col</width>
-				<height>2-row</height>
-				<align>right</align>
-	            <font>menuTitle2</font>
-	            <label>$INFO[System.Date(DDD)], $INFO[system.Date(mmm d)]</label>
-	            <textcolor>textActive</textcolor>
-	        </control>
-		</control>
+        <include content="settingsPanel">
+            <param name="glyph" value=""/>
+            <param name="title" value="$LOCALIZE[10007]"/>
+        </include>
         <control type="group">
-            <posx>col-1-begin</posx>
-            <posy>row-6-begin</posy>
-            <include>modalDialogInOutVertical</include>
-            <control type="panel">
-                <posx>0</posx>
-                <posy>0</posy>
-                <width>24-col</width>
-                <height>21-row</height>
-                <ondown>activateWindow(home)</ondown>
-                <itemlayout width="432" height="10-row">
-                    <control type="image">
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>6-col-gutter</width>
-                        <height>9-row</height>
-                        <aspectratio>stretch</aspectratio>
-                        <texture border="24">dialogBackground.png</texture>
-                        <bordersize>0</bordersize>
-                        <colordiffuse>overlay</colordiffuse>
-                    </control>
-                    <control type="image">
-                        <posx>12</posx>
-                        <posy>12</posy>
-                        <width>384</width>
-                        <height>2-row</height>
-                        <texture border="10">masks/menuTitle.png</texture>
-                        <colordiffuse>highlight</colordiffuse>
-                        <aspectratio>stretch</aspectratio>
-                    </control>
-                    <control type="label">
-                        <posx>0</posx>
-                        <posy>12</posy>
-                        <width>6-col-gutter</width>
-                        <height>2-row</height>
-                        <align>center</align>
-                        <aligny>center</aligny>
-                        <font>dialogTitle</font>
-                        <label>$INFO[ListItem.Label]</label>
-                        <textcolor>textActive</textcolor>
-                        <shadowcolor></shadowcolor>
-                    </control>
-                    <control type="label">
-                        <posx>24</posx>
-                        <posy>row-3-begin</posy>
-                        <width>384</width>
-                        <align>center</align>
-                        <font>symbolVeryLarge</font>
-                        <textcolor>textActive</textcolor>
-                        <label>$INFO[ListItem.property(itemIcon)]</label>
-                    </control>
-                    <control type="textbox">
-                        <posx>12</posx>
-                        <posy>6-row</posy>
-                        <width>384</width>
-                        <align>center</align>
-                        <height>3-row</height>
-                        <font>itemSubTitle</font>
-                        <textcolor>textActive</textcolor>
-                        <label>$INFO[ListItem.Label2]</label>
-                    </control>
-                </itemlayout>
-				<focusedlayout />
-                <content>
-                    <item id="1">
-                        <description>XBMC Version</description>
-                        <label>482</label>
-                        <label2>$INFO[System.BuildVersion][CR]$INFO[System.BuildDate]</label2>
-                        <property name="itemIcon">&gt;</property>
-                        <thumb></thumb>                       
-                    </item>
-                    <item id="2">
-                        <description>Connectivity</description>
-                        <label>705</label>
-                        <label2>$INFO[Network.IPAddress][CR]$INFO[Network.MacAddress]</label2>
-                        <property name="itemIcon">&gt;</property>
-                        <thumb></thumb>                       
-                    </item>
-                    <item id="3">
-                        <description>Storage</description>
-                        <label>13277</label>
-                        <label2>$INFO[System.TotalSpace][CR]$INFO[System.FreeSpace]</label2>
-                        <property name="itemIcon">&gt;</property>
-                        <thumb></thumb>                        
-                    </item>
-                    <item id="4">
-                        <description>Memory</description>
-                        <label>31062</label>
-                        <label2>$INFO[System.Memory(total),, $LOCALIZE[20161]][CR]$INFO[System.FreeMemory] / $INFO[System.Memory(free.percent),, $LOCALIZE[156]]</label2>
-                        <property name="itemIcon">&gt;</property>
-                        <thumb></thumb>                       
-                    </item>
-                    <item id="5">
-                        <description>CPU</description>
-                        <label>31064</label>
-                        <label2>$INFO[System.CpuFrequency][CR]$LOCALIZE[139]$INFO[System.CPUTemperature, ,]</label2>
-                        <property name="itemIcon">&gt;</property>
-                        <thumb></thumb>
-                    </item>
-                    <item id="6">
-                        <description>Screen Resolution</description>
-                        <label>31070</label>
-                        <label2>$INFO[System.ScreenWidth] x $INFO[System.ScreenHeight][CR]$INFO[System.FPS,, $LOCALIZE[31144]]</label2>
-                        <property name="itemIcon">&gt;</property>
-                        <thumb></thumb>                      
-                    </item>
-                    <item id="7">
-                        <description>Media</description>
-                        <label>20060</label>
-                        <label2>$INFO[Window(Home).Property(Movies.Count),$LOCALIZE[20342]: ,][CR]$INFO[Window(Home).Property(TVShows.Count),$LOCALIZE[20343]: ,][CR]$INFO[Window(Home).Property(Music.AlbumsCount),$LOCALIZE[132]: ,]</label2>
-                        <property name="itemIcon">&gt;</property>
-                        <thumb></thumb>                       
-                    </item>
-                    <item id="8">
-                        <visible>PVR.HasTVChannels</visible>
-                        <description>PVR</description>
-                        <label>24019</label>
-                        <label2>$INFO[Pvr.BackendName][CR]$INFO[PVR.BackendDiskspace]</label2>
-                        <property name="itemIcon">&gt;</property>
-                        <thumb></thumb>                       
-                    </item>
-                    <item id="9">
-                        <visible>!PVR.HasTVChannels</visible>
-                        <description>PVR</description>
-                        <label>24019</label>
-                        <label2>$LOCALIZE[31118]</label2>
-                        <property name="itemIcon">&gt;</property>
-                        <thumb></thumb>
-                    </item>
-                </content>
+            <include>settingsPanelMotion</include>
+            <control type="grouplist" id="9000">
+                <posx>48</posx>
+                <posy>162</posy>
+                <width>384</width>
+                <height>864</height>
+                <orientation>vertical</orientation>
+                <itemgap>4</itemgap>
+                <onleft>noop</onleft>
+                <onright condition="Control.IsVisible(30)">60</onright>
+                <onright condition="!Control.IsVisible(30)">noop</onright>
+                <control type="button" id="95">
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textSecondary</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[20037]</label>
+                </control>
+                <control type="button" id="94">
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textSecondary</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[13277]</label>
+                </control>
+                <control type="button" id="96">
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textSecondary</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[13279]</label>
+                </control>
+                <control type="button" id="97">
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textSecondary</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[13280]</label>
+                </control>
+                <control type="button" id="98">
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textSecondary</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[13281]</label>
+                </control>
+                <control type="button" id="99">
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textSecondary</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[19191]</label>
+                </control>
+                <control type="button" id="100">
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textSecondary</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[12389]</label>
+                </control>
+            </control>
+        </control>
+        <control type="group">
+            <include>settingsContentMotion</include>
+            <control type="label" id="40">
+                <posx>552</posx>
+                <posy>162</posy>
+                <width>1176</width>
+                <height>56</height>
+                <textoffsetx>24</textoffsetx>
+                <aligny>center</aligny>
+                <font>caption</font>
+                <textcolor>textDisabled</textcolor>
+            </control>
+            <control type="grouplist">
+                <visible>!Control.IsVisible(30)</visible>
+                <posx>552</posx>
+                <posy>218</posy>
+                <width>1176</width>
+                <height>598</height>
+                <orientation>vertical</orientation>
+                <itemgap>0</itemgap>
+                <control type="label" id="2">
+                    <width>1176</width>
+                    <height>52</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                </control>
+                <control type="label" id="3">
+                    <width>1176</width>
+                    <height>52</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                </control>
+                <control type="label" id="4">
+                    <width>1176</width>
+                    <height>52</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                </control>
+                <control type="label" id="5">
+                    <width>1176</width>
+                    <height>52</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                </control>
+                <control type="label" id="6">
+                    <width>1176</width>
+                    <height>52</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                </control>
+                <control type="label" id="7">
+                    <width>1176</width>
+                    <height>52</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                </control>
+                <control type="label" id="8">
+                    <width>1176</width>
+                    <height>52</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                </control>
+                <control type="label" id="9">
+                    <width>1176</width>
+                    <height>52</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                </control>
+                <control type="label" id="10">
+                    <width>1176</width>
+                    <height>52</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                </control>
+                <control type="label" id="11">
+                    <width>1176</width>
+                    <height>52</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                </control>
+                <control type="label" id="12">
+                    <width>1176</width>
+                    <height>52</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                </control>
+            </control>
+            <control type="textbox" id="30">
+                <posx>576</posx>
+                <posy>218</posy>
+                <width>1128</width>
+                <height>598</height>
+                <font>textbox</font>
+                <textcolor>textActive</textcolor>
+                <pagecontrol>60</pagecontrol>
+                <autoscroll delay="6000" repeat="7500" time="5000">!Control.HasFocus(60)</autoscroll>
+            </control>
+            <include content="settingsScrollbar">
+                <param name="id" value="60"/>
+                <param name="visible" value="Control.IsVisible(30)"/>
+                <param name="onleft" value="9000"/>
+            </include>
+            <!--version and build date-->
+            <control type="image">
+                <posx>552</posx>
+                <posy>840</posy>
+                <width>1176</width>
+                <height>2</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="label" id="52">
+                <posx>552</posx>
+                <posy>858</posy>
+                <width>1176</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>smallStrong</font>
+                <textcolor>textActive</textcolor>
+            </control>
+            <control type="label">
+                <posx>552</posx>
+                <posy>900</posy>
+                <width>1176</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>textbox</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$LOCALIZE[174] $INFO[Control.GetLabel(53)]</label>
+            </control>
+            <control type="label" id="53">
+                <visible>false</visible>
             </control>
         </control>
         <!--debugging-->

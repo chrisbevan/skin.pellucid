@@ -1,3 +1,28 @@
+[3.3.0] Design system
+- Palette as tokens (colors/defaults.xml): surfaces, three text tiers, accent + accent-as-text tint, four scrims, card dim
+- Themes now set only the accent; every accent passes 4.5:1 with white text and has a readable text tint
+- One focus language: accent fill with white text for anything you choose from; white border + zoom for artwork. No white fills.
+- Type scale 24/28/32/40/52/64/96 with a 24 px minimum; list rows in medium, focused rows bold; no forced capitals; synopsis text regular with more leading
+- One 12 px radius: new border-aware UIControls/rounded.png; artwork masks redrawn at their real sizes
+- Hub menu is a calm dark panel with an accent edge instead of a solid accent column
+- Notifications, volume, slider, progress and buffering are dark rounded panels with an accent edge
+- Resting list rows are light plates; overlays use the scrim tokens instead of 25 literal opacities
+- Icon buttons are circles everywhere; card grids sit on the 96 px margin
+
+[3.2.3]
+- Fixed: TV episodes not listing (the file list view was chosen for library episodes and hidden behind the episode artwork)
+
+[3.2.2]
+- Artist view rebuilt in the skin's card style: landscape fanart (or photo) with the name and genre underneath, fanart backdrop for the focused artist
+- Artist bar: search with Quick Find, fixed down navigation from the bar, even button widths
+- Shared landscapeCard / landscapeCardLabel includes (games and artists); focused titles scroll when long
+- Sort direction icons now show the current direction (movies, TV shows, albums, artists)
+
+[3.2.1]
+- Calmer motion: longer timings (open/move 550 ms, close 350 ms, focus 400 ms, small changes 250 ms)
+- Soft sine easing in and out for movement and fades; focus and scrolling ease out gently
+- Shorter slide and zoom distances; slower background art cross-fades (800 ms); scrolling 400 ms
+
 [3.2.0]
 - Targets Kodi 20 (Nexus): xbmc.gui 5.16.0; added favourites browser and colour picker windows
 - Restored windows that were missing: pictures, weather, PVR timers/search, favourites dialog, bookmarks, profiles/login, picture info, guide search

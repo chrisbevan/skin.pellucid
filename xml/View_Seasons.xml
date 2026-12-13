@@ -49,7 +49,7 @@
 		                <height>2-row</height>
 		                <align></align>
 		                <font>itemTitle</font>
-		                <textcolor>menuUnselected</textcolor>
+		                <textcolor>textSecondary</textcolor>
 		                <label>$INFO[Container(58).ListItemAbsolute(1).year,,.] $INFO[Container(58).ListItemAbsolute(2).genre,,.]</label>
 		            </control>
                 </control>
@@ -62,7 +62,7 @@
 		                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
 		            </animation>
                     <visible>$EXP[isSeason] + !String.Contains(container.folderpath,smb://)</visible>
-                    <posx>84</posx>
+                    <posx>96</posx>
                     <posy>row-15-begin</posy>
                     <width>1860</width>
                     <height>13-row</height>
@@ -88,7 +88,7 @@
                             <aspectratio>stretch</aspectratio>
                             <texture diffuse="masks/seasonPoster.png">$INFO[ListItem.art(poster)]</texture>
                             <bordersize>0</bordersize>
-                            <colordiffuse>88ffffff</colordiffuse>
+                            <colordiffuse>cardDim</colordiffuse>
                         </control>
 						<control type="image">
 							<visible>String.StartsWith(ListItem.label,*)</visible>
@@ -99,7 +99,7 @@
                             <aspectratio>stretch</aspectratio>
                             <texture diffuse="masks/seasonPoster.png">colors/black.png</texture>
                             <bordersize>0</bordersize>
-                            <colordiffuse>88FFFFFF</colordiffuse>
+                            <colordiffuse>scrimMedium</colordiffuse>
                         </control>
                         <control type="label">
                             <visible>ListItem.IsParentFolder</visible>
@@ -135,7 +135,7 @@
                             <aligny>center</aligny>
                             <font>thumbTitle</font>
                             <textcolor>textActive</textcolor>
-                            <label fallback="31190">[B]$INFO[ListItem.label][/B][CR][COLOR textDisabled]$VAR[itemDetail][/COLOR]</label>
+                            <label fallback="31190">[B]$INFO[ListItem.label][/B][CR][COLOR textSecondary]$VAR[itemDetail][/COLOR]</label>
                         </control>
                     </itemlayout>
                     <focusedlayout width="4-col" height="391">
@@ -206,7 +206,7 @@
 	                            <aligny>center</aligny>
 	                            <font>thumbTitle</font>
 	                            <textcolor>textActive</textcolor>
-	                            <label fallback="31190">[B]$INFO[ListItem.label][/B][CR][COLOR textDisabled]$VAR[itemDetail][/COLOR]</label>
+	                            <label fallback="31190">[B]$INFO[ListItem.label][/B][CR][COLOR textSecondary]$VAR[itemDetail][/COLOR]</label>
 	                        </control>
                         </control>
                     </focusedlayout>

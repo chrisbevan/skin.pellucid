@@ -60,7 +60,7 @@ Skin strings / settings used:
 				<posy>0</posy>
 				<width>18-col</width>
 				<font>sectionTitle</font>
-				<label>$LOCALIZE[31232] [LOWERCASE][COLOR highlight]$VAR[gameSection][/COLOR][/LOWERCASE]</label>
+				<label>$LOCALIZE[31232] [LOWERCASE][COLOR highlightText]$VAR[gameSection][/COLOR][/LOWERCASE]</label>
 				<textcolor>textActive</textcolor>
 			</control>
 			<control type="label">
@@ -136,7 +136,7 @@ Skin strings / settings used:
 						<height>2-row</height>
 						<aspectratio>stretch</aspectratio>
 						<texture>masks/menuBar.png</texture>
-						<colordiffuse>77000000</colordiffuse>
+						<colordiffuse>scrimLight</colordiffuse>
 					</control>
 					<control type="grouplist" id="9302">
 						<posx>0</posx>
@@ -153,8 +153,8 @@ Skin strings / settings used:
 							<visible>System.HasAddon(script.quickfind)</visible>
 							<width>1-col</width>
 							<texturenofocus></texturenofocus>
-							<texturefocus>masks/circle.png</texturefocus>
-							<focusedcolor>black</focusedcolor>
+							<texturefocus colordiffuse="highlight">masks/circle.png</texturefocus>
+							<focusedcolor>focusText</focusedcolor>
 							<font>symbolLarge</font>
 							<textoffsetx>0</textoffsetx>
 							<align>center</align>
@@ -169,7 +169,7 @@ Skin strings / settings used:
 							<label>31260</label>
 							<width>3-col</width>
 							<texturenofocus></texturenofocus>
-							<texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+							<texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
 							<font>thumbTitle</font>
 							<align>center</align>
 							<textoffsetx>0</textoffsetx>
@@ -184,7 +184,7 @@ Skin strings / settings used:
 							<label>31261</label>
 							<width>3-col</width>
 							<texturenofocus></texturenofocus>
-							<texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+							<texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
 							<font>thumbTitle</font>
 							<align>center</align>
 							<textoffsetx>0</textoffsetx>
@@ -199,7 +199,7 @@ Skin strings / settings used:
 							<label>31262</label>
 							<width>3-col</width>
 							<texturenofocus></texturenofocus>
-							<texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+							<texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
 							<font>thumbTitle</font>
 							<align>center</align>
 							<textoffsetx>0</textoffsetx>
@@ -212,7 +212,7 @@ Skin strings / settings used:
 							<description>Sort by</description>
 							<width>3-col</width>
 							<texturenofocus></texturenofocus>
-							<texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+							<texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
 							<font>thumbTitle</font>
 							<align>center</align>
 							<textoffsetx>0</textoffsetx>
@@ -228,8 +228,8 @@ Skin strings / settings used:
 							<description>Sort direction</description>
 							<width>1-col</width>
 							<texturenofocus></texturenofocus>
-							<texturefocus>masks/circle.png</texturefocus>
-							<focusedcolor>black</focusedcolor>
+							<texturefocus colordiffuse="highlight">masks/circle.png</texturefocus>
+							<focusedcolor>focusText</focusedcolor>
 							<font>symbolLarge</font>
 							<textoffsetx>0</textoffsetx>
 							<align>center</align>
@@ -241,7 +241,7 @@ Skin strings / settings used:
 							<description>Open ES-DE</description>
 							<width>2-col</width>
 							<texturenofocus></texturenofocus>
-							<texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+							<texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
 							<font>thumbTitle</font>
 							<align>center</align>
 							<textoffsetx>0</textoffsetx>
@@ -252,7 +252,7 @@ Skin strings / settings used:
 							<description>Open Steam</description>
 							<width>2-col</width>
 							<texturenofocus></texturenofocus>
-							<texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+							<texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
 							<font>thumbTitle</font>
 							<align>center</align>
 							<textoffsetx>0</textoffsetx>
@@ -272,7 +272,7 @@ Skin strings / settings used:
 					<align>center</align>
 					<aligny>center</aligny>
 					<font>menuTitle</font>
-					<textcolor>textDisabled</textcolor>
+					<textcolor>textSecondary</textcolor>
 					<label>31269</label>
 				</control>
 				<control type="panel" id="9303">
@@ -288,6 +288,7 @@ Skin strings / settings used:
 					<scrolltime tween="sine" easing="out">400</scrolltime>
 					<itemlayout width="586" height="5-col-gutter">
 						<include content="landscapeCard">
+							<param name="mask" value="masks/latestLandscape.png"/>
 							<param name="art" value="$VAR[gameCardArt]"/>
 							<param name="noart" value="String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(thumb))"/>
 							<param name="width" value="552"/>
@@ -303,6 +304,7 @@ Skin strings / settings used:
 						<control type="group">
 							<include>focusThumb</include>
 							<include content="landscapeCard">
+							<param name="mask" value="masks/latestLandscape.png"/>
 							<param name="art" value="$VAR[gameCardArt]"/>
 							<param name="noart" value="String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(thumb))"/>
 								<param name="width" value="552"/>
@@ -347,11 +349,11 @@ Skin strings / settings used:
 					<align>center</align>
 					<aligny>center</aligny>
 					<font>menuTitle</font>
-					<textcolor>textDisabled</textcolor>
+					<textcolor>textSecondary</textcolor>
 					<label>31269</label>
 				</control>
 				<control type="panel" id="51">
-					<posx>90</posx>
+					<posx>96</posx>
 					<posy>820</posy>
 					<width>1800</width>
 					<height>836</height>

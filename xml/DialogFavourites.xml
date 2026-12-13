@@ -10,7 +10,7 @@
             <posy>0</posy>
             <include>dimensionsFullscreen</include>
             <texture>colors/black.png</texture>
-            <colordiffuse>ddffffff</colordiffuse>
+            <colordiffuse>scrimHeavy</colordiffuse>
             <aspectratio>stretch</aspectratio>
         </control>
         <control type="image">
@@ -92,7 +92,7 @@
                         <width>23-col</width>
                         <height>2-row</height>
                         <aspectratio>stretch</aspectratio>
-                        <texture border="0">colors/white.png</texture>
+                        <texture border="16">UIControls/rounded.png</texture>
                         <colordiffuse>highlight</colordiffuse>
                     </control>
                     <control type="label">
@@ -101,7 +101,7 @@
                         <width>23-col-gutter</width>
                         <height>2-row</height>
                         <aligny>center</aligny>
-                        <font>itemTitle</font>
+                        <font>itemTitleFocus</font>
                         <textcolor>textActive</textcolor>
                         <shadowcolor></shadowcolor>
                         <label>$INFO[ListItem.Label]</label>

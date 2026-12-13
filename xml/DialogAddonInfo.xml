@@ -1,179 +1,256 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--Add-on information, in the settings layout (Includes_settings.xml).
+    Left: actions (Kodi labels and hides buttons 6-14 as they apply). Right: the add-on, its screenshots (panel 50),
+    its description, and source / size / dates along the bottom.-->
 <window>
     <defaultcontrol always="true">8000</defaultcontrol>
     <controls>
         <include>globalBackground</include>
-        <!--About this addon-->
+        <include content="settingsPanel">
+            <param name="glyph" value=""/>
+            <param name="title" value="$INFO[ListItem.AddonType]"/>
+            <param name="titlefont" value="dialogTitle"/>
+            <param name="titlewrap" value="true"/>
+        </include>
         <control type="group">
-            <posx>col-4-begin</posx>
-            <posy>row-4-begin</posy>
-            <!--animations-->
-            <include>modalDialogInOutVertical</include>
-            <!--dialog background-->
-            <control type="image">
-                <posx>-12</posx>
-                <posy>-12</posy>
-                <width>1320</width>
-                <height>22-row</height>
-                <texture border="24">dialogBackground.png</texture>
-                <colordiffuse>overlay</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-            <control type="image">
-                <posx>0</posx>
-                <posy>0</posy>
-                <width>18-col</width>
-                <height>2-row</height>
-                <texture border="10">masks/menuTitle2.png</texture>
-                <colordiffuse>highlight</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-            <!--title-->
-            <control type="label">
-                <posx>24</posx>
-                <posy>0</posy>
-                <width>17-col</width>
-                <height>2-row</height>
-                <font>dialogTitle</font>
-                <label>$INFO[ListItem.AddonType]</label>
-                <textcolor>textActive</textcolor>
-                <shadowcolor></shadowcolor>
-            </control>
-            <!--addon details-->
-            <control type="image">
-                <posx>0</posx>
-                <posy>2-row</posy>
-                <width>18-col</width>
-                <height>8-row</height>
-                <aspectratio aligny="center">scale</aspectratio>
-                <texture fallback="colors/black.png">$INFO[ListItem.art(fanart)]</texture>
-            </control>
-            <!--screenshots-->
-            <control type="panel" id="50">
-                <posx>1-col</posx>
-                <posy>87</posy>
-                <width>16-col</width>
-                <height>8-row</height>
-                <onleft>50</onleft>
-                <onright>50</onright>
-                <ondown>8000</ondown>
-                <orientation>horizontal</orientation>
-                <scrolltime tween="sine" easing="out">400</scrolltime>
-                <itemlayout width="444" height="336">
-                    <control type="image">
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>6-col-gutter</width>
-                        <height>4-col-gutter</height>
-                        <aspectratio>scale</aspectratio>
-                        <texture border="6">$INFO[Listitem.thumb]</texture>
-                        <bordertexture border="6" colordiffuse="aa111111">colors/black.png</bordertexture>
-                        <bordersize>6</bordersize>
-                    </control>
-                </itemlayout>
-                <focusedlayout width="444" height="336">
-                    <control type="group">
-                        <include>focusThumb</include>
-                        <control type="image">
-                            <posx>0</posx>
-                            <posy>0</posy>
-                            <width>6-col-gutter</width>
-                            <height>4-col-gutter</height>
-                            <aspectratio>scale</aspectratio>
-                            <texture>$INFO[Listitem.thumb]</texture>
-                            <bordertexture border="6">colors/white.png</bordertexture>
-                            <bordersize>6</bordersize>
-                            <colordiffuse>ffffffff</colordiffuse>
-                        </control>
-                    </control>
-                </focusedlayout>
-            </control>
-            <control type="group">
-                <posx>6-col</posx>
-                <posy>372</posy>
-                <control type="label">
-                    <description>Addon Title</description>
-                    <posx>24</posx>
-                    <posy>0</posy>
-                    <width>10-col-gutter</width>
-                    <height>2-row</height>
-                    <aligny>center</aligny>
-                    <font>menuTitle</font>
-                    <label>[B]$INFO[ListItem.addonname]$INFO[ListItem.addonversion, (,)][/B]</label>
-                </control>
-                <control type="label">
-                    <posx>24</posx>
-                    <posy>68</posy>
-                    <width>9-col</width>
-                    <font>menuTitle</font>
-                    <textcolor>menuUnselected</textcolor>
-                    <label>$INFO[ListItem.AddonCreator,$LOCALIZE[31082] ,]</label>
-                </control>
-                <control type="textbox" id="400">
-                    <posx>24</posx>
-                    <posy>132</posy>
-                    <font>textbox</font>
-                    <width>11-col-gutter</width>
-                    <height>256</height>
-                    <label fallback="31205">$INFO[ListItem.AddonDescription]</label>
-                    <autoscroll>false</autoscroll>
-                    <pagecontrol>61</pagecontrol>
-                </control>
-                <control type="scrollbar" id="61">
-                     <posx>882</posx>
-                     <posy>4-row</posy>
-                     <height>7-row</height>
-                     <onleft>6</onleft>
-                 </control>
-            </control>
-            <!--dialog controls-->
+            <include>settingsPanelMotion</include>
             <control type="grouplist" id="8000">
-                <visible>!Window.IsVisible(AddonSettings) + !Window.IsActive(TextViewer)</visible>
-                <posx>0</posx>
-                <posy>366</posy>
-                <width>6-col</width>
-                <height>11-row</height>
+                <posx>48</posx>
+                <posy>162</posy>
+                <width>384</width>
+                <height>864</height>
                 <orientation>vertical</orientation>
-            
+                <itemgap>4</itemgap>
+                <onleft>noop</onleft>
+                <onright condition="Control.IsVisible(50)">50</onright>
+                <onright condition="!Control.IsVisible(50)">62</onright>
                 <control type="button" id="6">
-                    <description>Install / Uninstall addon</description>
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <disabledcolor>textDisabled</disabledcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
                     <label>24022</label>
-                    <width>6-col</width>
                 </control>
                 <control type="button" id="7">
-                    <description>Disable Addon button</description>
-                    <width>6-col</width>
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <disabledcolor>textDisabled</disabledcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
                 </control>
                 <control type="button" id="8">
-                    <description>Update Addon button</description>
-                    <width>6-col</width>
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <disabledcolor>textDisabled</disabledcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
                     <label>24069</label>
                 </control>
                 <control type="button" id="9">
-                    <description>Addon Settings</description>
-                    <width>6-col</width>
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <disabledcolor>textDisabled</disabledcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
                     <label>24020</label>
                 </control>
                 <control type="button" id="10">
-                    <description>Addon Dependencies</description>
-                    <width>6-col</width>
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <disabledcolor>textDisabled</disabledcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
                     <label>$LOCALIZE[39024]</label>
                 </control>
                 <control type="button" id="12">
-                    <description>Launch addon</description>
-                    <width>6-col</width>
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <disabledcolor>textDisabled</disabledcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
                 </control>
                 <control type="radiobutton" id="13">
-                    <width>6-col</width>
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <disabledcolor>textDisabled</disabledcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <radioposx>0</radioposx>
+                    <radioposy>0</radioposy>
                 </control>
                 <control type="button" id="14">
-                    <description>Version</description>
-                    <width>6-col</width>
-    				<label>24069</label>
+                    <width>384</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <disabledcolor>textDisabled</disabledcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>24069</label>
                 </control>
             </control>
         </control>
-        
+        <control type="group">
+            <include>settingsContentMotion</include>
+            <!--the add-on-->
+            <control type="image">
+                <posx>552</posx>
+                <posy>162</posy>
+                <width>168</width>
+                <height>168</height>
+                <aspectratio align="left" aligny="top">keep</aspectratio>
+                <texture>$INFO[ListItem.Icon]</texture>
+            </control>
+            <control type="label">
+                <posx>744</posx>
+                <posy>162</posy>
+                <width>984</width>
+                <height>56</height>
+                <aligny>center</aligny>
+                <font>sectionTitle</font>
+                <textcolor>textActive</textcolor>
+                <label>$INFO[ListItem.AddonName]</label>
+            </control>
+            <control type="label">
+                <posx>744</posx>
+                <posy>222</posy>
+                <width>984</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>itemTitle</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$INFO[ListItem.AddonVersion]$INFO[ListItem.AddonCreator,  ·  $LOCALIZE[31082] ,]</label>
+            </control>
+            <control type="textbox">
+                <posx>744</posx>
+                <posy>266</posy>
+                <width>984</width>
+                <height>76</height>
+                <font>textbox</font>
+                <textcolor>textActive</textcolor>
+                <label>$INFO[ListItem.AddonSummary]</label>
+            </control>
+            <!--screenshots-->
+            <control type="panel" id="50">
+                <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+                <posx>552</posx>
+                <posy>366</posy>
+                <width>1188</width>
+                <height>216</height>
+                <orientation>horizontal</orientation>
+                <scrolltime tween="sine" easing="out">400</scrolltime>
+                <onleft>8000</onleft>
+                <onright>noop</onright>
+                <ondown>61</ondown>
+                <onup>noop</onup>
+                <itemlayout width="396" height="216">
+                    <control type="image">
+                        <posx>0</posx>
+                        <posy>0</posy>
+                        <width>384</width>
+                        <height>216</height>
+                        <aspectratio scalediffuse="false">scale</aspectratio>
+                        <texture diffuse="masks/latestLandscape.png">$INFO[ListItem.Thumb]</texture>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="396" height="216">
+                    <control type="image">
+                        <visible>Control.HasFocus(50)</visible>
+                        <posx>-6</posx>
+                        <posy>-6</posy>
+                        <width>396</width>
+                        <height>228</height>
+                        <texture border="16">UIControls/rounded.png</texture>
+                    </control>
+                    <control type="image">
+                        <posx>0</posx>
+                        <posy>0</posy>
+                        <width>384</width>
+                        <height>216</height>
+                        <aspectratio scalediffuse="false">scale</aspectratio>
+                        <texture diffuse="masks/latestLandscape.png">$INFO[ListItem.Thumb]</texture>
+                    </control>
+                </focusedlayout>
+            </control>
+            <!--description: below the screenshots, or taller when there are none-->
+            <control type="textbox" id="400">
+                <visible>Integer.IsGreater(Container(50).NumItems,0)</visible>
+                <posx>552</posx>
+                <posy>606</posy>
+                <width>1176</width>
+                <height>210</height>
+                <font>textbox</font>
+                <textcolor>textActive</textcolor>
+                <pagecontrol>61</pagecontrol>
+                <autoscroll>false</autoscroll>
+                <label fallback="31205">$INFO[ListItem.AddonDescription]</label>
+            </control>
+            <control type="textbox" id="401">
+                <visible>!Integer.IsGreater(Container(50).NumItems,0)</visible>
+                <posx>552</posx>
+                <posy>366</posy>
+                <width>1176</width>
+                <height>450</height>
+                <font>textbox</font>
+                <textcolor>textActive</textcolor>
+                <pagecontrol>62</pagecontrol>
+                <autoscroll>false</autoscroll>
+                <label fallback="31205">$INFO[ListItem.AddonDescription]</label>
+            </control>
+            <include content="settingsScrollbar">
+                <param name="id" value="61"/>
+                <param name="visible" value="Integer.IsGreater(Container(50).NumItems,0)"/>
+                <param name="onleft" value="8000"/>
+            </include>
+            <include content="settingsScrollbar">
+                <param name="id" value="62"/>
+                <param name="visible" value="!Integer.IsGreater(Container(50).NumItems,0)"/>
+                <param name="onleft" value="8000"/>
+            </include>
+            <include content="settingsHelp">
+                <param name="name" value="$INFO[ListItem.AddonOrigin,$LOCALIZE[31285]: ,]$INFO[ListItem.AddonSize,  ·  $LOCALIZE[31286]: ,]"/>
+                <param name="text" value="$INFO[ListItem.AddonInstallDate,$LOCALIZE[31287]: ,]$INFO[ListItem.AddonLastUpdated,  ·  $LOCALIZE[31288]: ,]$INFO[ListItem.AddonLifecycleDesc,[CR],]$INFO[ListItem.AddonDisclaimer,[CR],]"/>
+            </include>
+        </control>
         <!--debugging-->
         <include>DebugGrid</include>
         <control type="label">

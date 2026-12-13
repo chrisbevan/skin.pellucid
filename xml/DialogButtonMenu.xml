@@ -44,7 +44,7 @@
                         <width>6-col-gutter</width>
                         <height>2-row</height>
                         <aligny>center</aligny>
-                        <font>itemTitle</font>
+                        <font>itemTitleFocus</font>
                         <textcolor>textActive</textcolor>
                         <label>$INFO[ListItem.label]</label>
                     </control>

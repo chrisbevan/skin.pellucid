@@ -129,398 +129,349 @@
 			<property name="hasSubmenu">False</property>
 		</item>
 	</include>
-	<include name="menus-videomenu">
-		<item id="1">
-			<property name="id">$NUMBER[1]</property>
-			<property name="mainmenuid">15</property>
-			<label>$LOCALIZE[31136]</label>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">31136</property>
-			<property name="defaultID">31136</property>
-			<visible>Player.HasMedia</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>action(FullScreen)</onclick>
-			<property name="path">action(FullScreen)</property>
-			<property name="list">action(FullScreen)</property>
-			<property name="group">videosubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="2">
-			<property name="id">$NUMBER[2]</property>
-			<property name="mainmenuid">15</property>
-			<label>$LOCALIZE[31215]</label>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">31215</property>
-			<property name="defaultID">31215</property>
-			<visible>[System.HasPVRAddon] + [PVR.HasTVChannels]</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>ActivateWindow(TVChannels)</onclick>
-			<property name="path">ActivateWindow(TVChannels)</property>
-			<property name="list">TVChannels</property>
-			<property name="group">videosubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="3">
-			<property name="id">$NUMBER[3]</property>
-			<property name="mainmenuid">15</property>
-			<label>$LOCALIZE[31112]</label>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">31112</property>
-			<property name="defaultID">31112</property>
-			<visible>[System.HasPVRAddon] + [PVR.HasTVChannels]</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>ActivateWindow(TVGuide)</onclick>
-			<property name="path">ActivateWindow(TVGuide)</property>
-			<property name="list">TVGuide</property>
-			<property name="group">videosubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="4">
-			<property name="id">$NUMBER[4]</property>
-			<property name="mainmenuid">15</property>
-			<label>$LOCALIZE[31165]</label>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">31165</property>
-			<property name="defaultID">31165</property>
-			<visible>[System.HasPVRAddon] + [PVR.HasTVChannels]</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>ActivateWindow(TVRecordings)</onclick>
-			<property name="path">ActivateWindow(TVRecordings)</property>
-			<property name="list">TVRecordings</property>
-			<property name="group">videosubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="41">
-			<property name="mainmenuid">15</property>
-			<label>$LOCALIZE[31087]</label>
-			<visible>[System.HasPVRAddon] + [PVR.HasTVChannels]</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>ActivateWindow(TVTimers)</onclick>
-			<property name="group">videosubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="5">
-			<property name="id">$NUMBER[5]</property>
-			<property name="mainmenuid">15</property>
-			<label>$LOCALIZE[342]</label>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">movies</property>
-			<property name="defaultID">movies</property>
-			<visible>Library.HasContent(Movies)</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">ActivateWindow(Videos,videodb://movies/titles/)</onclick>
-			<property name="path">ActivateWindow(Videos,videodb://movies/titles/)</property>
-			<property name="list">videodb://movies/titles/</property>
-			<onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">control.setfocus(9103,0,absolute)</onclick>
-			<onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">Container.Update(videodb://movies/titles/)</onclick>
-			<onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">control.setfocus(9103,0,absolute)</onclick>
-			<onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">ActivateWindow(Videos,videodb://movies/titles/)</onclick>
-			<onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">control.setfocus(9104,0,absolute)</onclick>
-			<onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">Container.Update(videodb://movies/titles/)</onclick>
-			<onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">control.setfocus(9104,0,absolute)</onclick>
-			<property name="group">videosubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="6">
-			<property name="id">$NUMBER[6]</property>
-			<property name="mainmenuid">15</property>
-			<label>$LOCALIZE[20343]</label>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">tvshows</property>
-			<property name="defaultID">tvshows</property>
-			<visible>Library.HasContent(TVShows)</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">ActivateWindow(Videos,videodb://tvshows/titles/)</onclick>
-			<property name="path">ActivateWindow(Videos,videodb://tvshows/titles/)</property>
-			<property name="list">videodb://tvshows/titles/</property>
-			<onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">control.setfocus(9203,0,absolute)</onclick>
-			<onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">Container.Update(videodb://tvshows/titles/)</onclick>
-			<onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">control.setfocus(9203,0,absolute)</onclick>
-			<onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">ActivateWindow(Videos,videodb://tvshows/titles/)</onclick>
-			<onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">control.setfocus(9204,0,absolute)</onclick>
-			<onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">Container.Update(videodb://tvshows/titles/)</onclick>
-			<onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">control.setfocus(9204,0,absolute)</onclick>
-			<property name="group">videosubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="7">
-			<property name="id">$NUMBER[7]</property>
-			<property name="mainmenuid">15</property>
-			<label>$LOCALIZE[24001]</label>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">31088</property>
-			<property name="defaultID">31088</property>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>ActivateWindow(Videos,addons://sources/video/)</onclick>
-			<property name="path">ActivateWindow(Videos,addons://sources/video/)</property>
-			<property name="list">addons://sources/video/</property>
-			<property name="group">videosubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-	</include>
-	<include name="menus-musicmenu">
-		<item id="1">
-			<property name="id">$NUMBER[1]</property>
-			<property name="mainmenuid">16</property>
-			<label>$LOCALIZE[31136]</label>
-			<label2>$LOCALIZE[10005]</label2>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">31136</property>
-			<property name="defaultID">31136</property>
-			<visible>Player.HasMedia</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>activateWindow(musicplaylist)</onclick>
-			<property name="path">activateWindow(musicplaylist)</property>
-			<property name="list">activateWindow(musicplaylist)</property>
-			<property name="group">musicsubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="3">
-			<property name="id">$NUMBER[3]</property>
-			<property name="mainmenuid">16</property>
-			<label>$LOCALIZE[31031]</label>
-			<label2>$LOCALIZE[10005]</label2>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">31031</property>
-			<property name="defaultID">31031</property>
-			<visible>Library.HasContent(Music)</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>PlayerControl(Partymode(music))</onclick>
-			<property name="path">PlayerControl(Partymode(music))</property>
-			<property name="list">PlayerControl(Partymode(music))</property>
-			<property name="group">musicsubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="4">
-			<property name="id">$NUMBER[4]</property>
-			<property name="mainmenuid">16</property>
-			<label>$LOCALIZE[31250]</label>
-			<label2>$LOCALIZE[10005]</label2>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">31250</property>
-			<property name="defaultID">31250</property>
-			<visible>[System.HasPVRAddon] + [PVR.HasRadioChannels]</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>ActivateWindow(Radiochannels)</onclick>
-			<property name="path">ActivateWindow(Radiochannels)</property>
-			<property name="list">Radiochannels</property>
-			<property name="group">musicsubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="5">
-			<property name="id">$NUMBER[5]</property>
-			<property name="mainmenuid">16</property>
-			<label>$LOCALIZE[133]</label>
-			<label2>$LOCALIZE[10005]</label2>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">133</property>
-			<property name="defaultID">133</property>
-			<visible>Library.HasContent(Music)</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick condition="window.isactive(music)">Container.Update(musicdb://artists/)</onclick>
-			<property name="path">Container.Update(musicdb://artists/)</property>
-			<property name="list">Container.Update(musicdb://artists/)</property>
-			<onclick condition="window.isactive(music)">control.setfocus(51,0,absolute)</onclick>
-			<onclick condition="!window.isactive(music)">ActivateWindow(Music,musicdb://artists/)</onclick>
-			<property name="group">musicsubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="6">
-			<property name="id">$NUMBER[6]</property>
-			<property name="mainmenuid">16</property>
-			<label>$LOCALIZE[132]</label>
-			<label2>$LOCALIZE[10005]</label2>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">132</property>
-			<property name="defaultID">132</property>
-			<visible>Library.HasContent(Music)</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick condition="!window.isactive(music) + !Skin.HasSetting(disableRecentAlbums)">ActivateWindow(Music,musicdb://albums/)</onclick>
-			<property name="path">ActivateWindow(Music,musicdb://albums/)</property>
-			<property name="list">musicdb://albums/</property>
-			<onclick condition="!window.isactive(music) + !Skin.HasSetting(disableRecentAlbums)">control.setfocus(9998,0,absolute)</onclick>
-			<onclick condition="window.isactive(music) + !Skin.HasSetting(disableRecentAlbums)">Container.Update(musicdb://albums/)</onclick>
-			<onclick condition="window.isactive(music) + !Skin.HasSetting(disableRecentAlbums)">control.setfocus(9998,0,absolute)</onclick>
-			<onclick condition="!window.isactive(music) + Skin.HasSetting(disableRecentAlbums)">ActivateWindow(Music,musicdb://albums/)</onclick>
-			<onclick condition="!window.isactive(music) + Skin.HasSetting(disableRecentAlbums)">control.setfocus(9124,0,absolute)</onclick>
-			<onclick condition="window.isactive(music) + Skin.HasSetting(disableRecentAlbums)">Container.Update(musicdb://albums/)</onclick>
-			<onclick condition="window.isactive(music) + Skin.HasSetting(disableRecentAlbums)">control.setfocus(9124,0,absolute)</onclick>
-			<property name="group">musicsubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="8">
-			<property name="id">$NUMBER[8]</property>
-			<property name="mainmenuid">16</property>
-			<label>$LOCALIZE[136]</label>
-			<label2>$LOCALIZE[10005]</label2>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">136</property>
-			<property name="defaultID">136</property>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>activateWindow(Music,special://musicplaylists/)</onclick>
-			<property name="path">activateWindow(Music,special://musicplaylists/)</property>
-			<property name="list">activateWindow(Music,special://musicplaylists/)</property>
-			<property name="group">musicsubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="9">
-			<property name="id">$NUMBER[9]</property>
-			<property name="mainmenuid">16</property>
-			<label>$LOCALIZE[20389]</label>
-			<label2>$LOCALIZE[10005]</label2>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">musicvideos</property>
-			<property name="defaultID">musicvideos</property>
-			<visible>Library.HasContent(MusicVideos)</visible>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick condition="window.isactive(music)">Container.Update(videodb://musicvideos/titles/)</onclick>
-			<property name="path">Container.Update(videodb://musicvideos/titles/)</property>
-			<property name="list">Container.Update(videodb://musicvideos/titles/)</property>
-			<onclick condition="!window.isactive(music)">ActivateWindow(Videos,videodb://musicvideos/titles/)</onclick>
-			<property name="group">musicsubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="10">
-			<property name="id">$NUMBER[10]</property>
-			<property name="mainmenuid">16</property>
-			<label>$LOCALIZE[24001]</label>
-			<label2>$LOCALIZE[10005]</label2>
-			<icon>DefaultAddon.png</icon>
-			<thumb />
-			<property name="labelID">31090</property>
-			<property name="defaultID">31090</property>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>ActivateWindow(Music,Addons)</onclick>
-			<property name="path">ActivateWindow(Music,Addons)</property>
-			<property name="list">Addons</property>
-			<property name="group">musicsubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-	</include>
-	<include name="menus-picturemenu">
-		<item id="1">
-			<label>$LOCALIZE[1]</label>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>Container.Update(sources://pictures/)</onclick>
-			<property name="group">picturesubmenu</property>
-		</item>
-		<item id="2">
-			<label>$LOCALIZE[24001]</label>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>Container.Update(addons://sources/image/)</onclick>
-			<property name="group">picturesubmenu</property>
-		</item>
-	</include>
-	<!--games: content comes from plugin.program.mygames, see View_Games.xml-->
-	<include name="menus-gamemenu">
-		<item id="1">
-			<property name="id">$NUMBER[1]</property>
-			<property name="mainmenuid">18</property>
-			<label>$LOCALIZE[31260]</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb />
-			<property name="labelID">31260</property>
-			<property name="defaultID">31260</property>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>Skin.SetString(gameQuickLink,recent_played)</onclick>
-			<onclick condition="!window.isactive(games)">ActivateWindow(games)</onclick>
-			<onclick>control.setfocus(9303,0,absolute)</onclick>
-			<property name="path">Skin.SetString(gameQuickLink,recent_played)</property>
-			<property name="list">games</property>
-			<property name="group">gamesubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="2">
-			<property name="id">$NUMBER[2]</property>
-			<property name="mainmenuid">18</property>
-			<label>$LOCALIZE[31261]</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb />
-			<property name="labelID">31261</property>
-			<property name="defaultID">31261</property>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>Skin.SetString(gameQuickLink,recent_added)</onclick>
-			<onclick condition="!window.isactive(games)">ActivateWindow(games)</onclick>
-			<onclick>control.setfocus(9303,0,absolute)</onclick>
-			<property name="path">Skin.SetString(gameQuickLink,recent_added)</property>
-			<property name="list">games</property>
-			<property name="group">gamesubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="3">
-			<property name="id">$NUMBER[3]</property>
-			<property name="mainmenuid">18</property>
-			<label>$LOCALIZE[31262]</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb />
-			<property name="labelID">31262</property>
-			<property name="defaultID">31262</property>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick>Skin.SetString(gameQuickLink,favourites)</onclick>
-			<onclick condition="!window.isactive(games)">ActivateWindow(games)</onclick>
-			<onclick>control.setfocus(9303,0,absolute)</onclick>
-			<property name="path">Skin.SetString(gameQuickLink,favourites)</property>
-			<property name="list">games</property>
-			<property name="group">gamesubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="4">
-			<property name="id">$NUMBER[4]</property>
-			<property name="mainmenuid">18</property>
-			<label>$LOCALIZE[31263]</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb />
-			<property name="labelID">31263</property>
-			<property name="defaultID">31263</property>
-			<onclick condition="true">control.setfocus(9999)</onclick>
-			<onclick condition="!window.isactive(games)">ActivateWindow(games)</onclick>
-			<onclick>control.setfocus(51,0,absolute)</onclick>
-			<property name="path">ActivateWindow(games)</property>
-			<property name="list">games</property>
-			<property name="group">gamesubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="5">
-			<property name="id">$NUMBER[5]</property>
-			<property name="mainmenuid">18</property>
-			<label>$LOCALIZE[31267]</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb />
-			<property name="labelID">31267</property>
-			<property name="defaultID">31267</property>
-			<onclick>RunPlugin(plugin://plugin.program.mygames/?action=launch_es)</onclick>
-			<property name="path">RunPlugin(plugin://plugin.program.mygames/?action=launch_es)</property>
-			<property name="list">games</property>
-			<property name="group">gamesubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-		<item id="6">
-			<property name="id">$NUMBER[6]</property>
-			<property name="mainmenuid">18</property>
-			<label>$LOCALIZE[31268]</label>
-			<icon>DefaultShortcut.png</icon>
-			<thumb />
-			<property name="labelID">31268</property>
-			<property name="defaultID">31268</property>
-			<onclick>RunPlugin(plugin://plugin.program.mygames/?action=launch_steam)</onclick>
-			<property name="path">RunPlugin(plugin://plugin.program.mygames/?action=launch_steam)</property>
-			<property name="list">games</property>
-			<property name="group">gamesubmenu</property>
-			<property name="isSubmenu">True</property>
-		</item>
-	</include>
+    <!--side menu items (inside grouplist 9001, see Includes_hubMenu.xml)-->
+    <include name="menus-videomenu">
+        <include content="hubMenuCaption">
+            <param name="id" value="9010"/>
+            <param name="label" value="$LOCALIZE[31280]"/>
+            <param name="visible" value="[Library.HasContent(Movies) | Library.HasContent(TVShows)] + System.HasPVRAddon + PVR.HasTVChannels"/>
+            <param name="posy" value="0"/>
+        </include>
+        <control type="list" id="9011">
+            <include content="hubMenuItem">
+                <param name="id" value="9011"/>
+                <param name="visible" value="Library.HasContent(Movies)"/>
+                <param name="current" value="Window.IsActive(videos) + String.StartsWith(Container.FolderPath,videodb://movies/)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[342]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">ActivateWindow(Videos,videodb://movies/titles/)</onclick>
+                    <onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">control.setfocus(9103,0,absolute)</onclick>
+                    <onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">Container.Update(videodb://movies/titles/)</onclick>
+                    <onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">control.setfocus(9103,0,absolute)</onclick>
+                    <onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">ActivateWindow(Videos,videodb://movies/titles/)</onclick>
+                    <onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">control.setfocus(9104,0,absolute)</onclick>
+                    <onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">Container.Update(videodb://movies/titles/)</onclick>
+                    <onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">control.setfocus(9104,0,absolute)</onclick>
+                </item>
+            </content>
+        </control>
+        <control type="list" id="9012">
+            <include content="hubMenuItem">
+                <param name="id" value="9012"/>
+                <param name="visible" value="Library.HasContent(TVShows)"/>
+                <param name="current" value="Window.IsActive(videos) + String.StartsWith(Container.FolderPath,videodb://tvshows/)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[20343]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">ActivateWindow(Videos,videodb://tvshows/titles/)</onclick>
+                    <onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">control.setfocus(9203,0,absolute)</onclick>
+                    <onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">Container.Update(videodb://tvshows/titles/)</onclick>
+                    <onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">control.setfocus(9203,0,absolute)</onclick>
+                    <onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">ActivateWindow(Videos,videodb://tvshows/titles/)</onclick>
+                    <onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">control.setfocus(9204,0,absolute)</onclick>
+                    <onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">Container.Update(videodb://tvshows/titles/)</onclick>
+                    <onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">control.setfocus(9204,0,absolute)</onclick>
+                </item>
+            </content>
+        </control>
+        <include content="hubMenuCaption">
+            <param name="id" value="9016"/>
+            <param name="label" value="$LOCALIZE[31281]"/>
+            <param name="visible" value="[Library.HasContent(Movies) | Library.HasContent(TVShows)] + System.HasPVRAddon + PVR.HasTVChannels"/>
+            <param name="posy" value="20"/>
+        </include>
+        <control type="list" id="9013">
+            <include content="hubMenuItem">
+                <param name="id" value="9013"/>
+                <param name="visible" value="System.HasPVRAddon + PVR.HasTVChannels"/>
+                <param name="current" value="Window.IsActive(tvchannels)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31215]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick>ActivateWindow(TVChannels)</onclick>
+                </item>
+            </content>
+        </control>
+        <control type="list" id="9014">
+            <include content="hubMenuItem">
+                <param name="id" value="9014"/>
+                <param name="visible" value="System.HasPVRAddon + PVR.HasTVChannels"/>
+                <param name="current" value="Window.IsActive(tvguide)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31112]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick>ActivateWindow(TVGuide)</onclick>
+                </item>
+            </content>
+        </control>
+        <control type="list" id="9015">
+            <include content="hubMenuItem">
+                <param name="id" value="9015"/>
+                <param name="visible" value="System.HasPVRAddon + PVR.HasTVChannels"/>
+                <param name="current" value="Window.IsActive(tvrecordings)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31165]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick>ActivateWindow(TVRecordings)</onclick>
+                </item>
+            </content>
+        </control>
+    </include>
+    <include name="menus-musicmenu">
+        <include content="hubMenuCaption">
+            <param name="id" value="9020"/>
+            <param name="label" value="$LOCALIZE[31280]"/>
+            <param name="visible" value="Library.HasContent(Music) | [System.HasPVRAddon + PVR.HasRadioChannels]"/>
+            <param name="posy" value="0"/>
+        </include>
+        <control type="list" id="9021">
+            <include content="hubMenuItem">
+                <param name="id" value="9021"/>
+                <param name="visible" value="Library.HasContent(Music)"/>
+                <param name="current" value="Window.IsActive(music) + String.StartsWith(Container.FolderPath,musicdb://artists/)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[133]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick condition="window.isactive(music)">Container.Update(musicdb://artists/)</onclick>
+                    <onclick condition="window.isactive(music)">control.setfocus(51,0,absolute)</onclick>
+                    <onclick condition="!window.isactive(music)">ActivateWindow(Music,musicdb://artists/)</onclick>
+                </item>
+            </content>
+        </control>
+        <control type="list" id="9022">
+            <include content="hubMenuItem">
+                <param name="id" value="9022"/>
+                <param name="visible" value="Library.HasContent(Music)"/>
+                <param name="current" value="Window.IsActive(music) + String.StartsWith(Container.FolderPath,musicdb://albums/)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[132]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick condition="!window.isactive(music) + !Skin.HasSetting(disableRecentAlbums)">ActivateWindow(Music,musicdb://albums/)</onclick>
+                    <onclick condition="!window.isactive(music) + !Skin.HasSetting(disableRecentAlbums)">control.setfocus(9998,0,absolute)</onclick>
+                    <onclick condition="window.isactive(music) + !Skin.HasSetting(disableRecentAlbums)">Container.Update(musicdb://albums/)</onclick>
+                    <onclick condition="window.isactive(music) + !Skin.HasSetting(disableRecentAlbums)">control.setfocus(9998,0,absolute)</onclick>
+                    <onclick condition="!window.isactive(music) + Skin.HasSetting(disableRecentAlbums)">ActivateWindow(Music,musicdb://albums/)</onclick>
+                    <onclick condition="!window.isactive(music) + Skin.HasSetting(disableRecentAlbums)">control.setfocus(9124,0,absolute)</onclick>
+                    <onclick condition="window.isactive(music) + Skin.HasSetting(disableRecentAlbums)">Container.Update(musicdb://albums/)</onclick>
+                    <onclick condition="window.isactive(music) + Skin.HasSetting(disableRecentAlbums)">control.setfocus(9124,0,absolute)</onclick>
+                </item>
+            </content>
+        </control>
+        <control type="list" id="9023">
+            <include content="hubMenuItem">
+                <param name="id" value="9023"/>
+                <param name="visible" value="Library.HasContent(MusicVideos)"/>
+                <param name="current" value="String.StartsWith(Container.FolderPath,videodb://musicvideos/)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[20389]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick condition="window.isactive(music)">Container.Update(videodb://musicvideos/titles/)</onclick>
+                    <onclick condition="!window.isactive(music)">ActivateWindow(Videos,videodb://musicvideos/titles/)</onclick>
+                </item>
+            </content>
+        </control>
+        <control type="list" id="9024">
+            <include content="hubMenuItem">
+                <param name="id" value="9024"/>
+                <param name="visible" value="true"/>
+                <param name="current" value="Window.IsActive(music) + String.StartsWith(Container.FolderPath,special://musicplaylists/)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[136]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick>activateWindow(Music,special://musicplaylists/)</onclick>
+                </item>
+            </content>
+        </control>
+        <include content="hubMenuCaption">
+            <param name="id" value="9027"/>
+            <param name="label" value="$LOCALIZE[31282]"/>
+            <param name="visible" value="Library.HasContent(Music) | [System.HasPVRAddon + PVR.HasRadioChannels]"/>
+            <param name="posy" value="20"/>
+        </include>
+        <control type="list" id="9025">
+            <include content="hubMenuItem">
+                <param name="id" value="9025"/>
+                <param name="visible" value="Library.HasContent(Music)"/>
+                <param name="current" value="false"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31031]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick>PlayerControl(Partymode(music))</onclick>
+                </item>
+            </content>
+        </control>
+        <control type="list" id="9026">
+            <include content="hubMenuItem">
+                <param name="id" value="9026"/>
+                <param name="visible" value="System.HasPVRAddon + PVR.HasRadioChannels"/>
+                <param name="current" value="Window.IsActive(radiochannels)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31250]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick>ActivateWindow(Radiochannels)</onclick>
+                </item>
+            </content>
+        </control>
+    </include>
+    <include name="menus-picturemenu">
+        <control type="list" id="9041">
+            <include content="hubMenuItem">
+                <param name="id" value="9041"/>
+                <param name="visible" value="true"/>
+                <param name="current" value="Window.IsActive(pictures)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[1]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick>Container.Update(sources://pictures/)</onclick>
+                </item>
+            </content>
+        </control>
+    </include>
+    <!--games: content comes from plugin.program.mygames, see View_Games.xml-->
+    <include name="menus-gamemenu">
+        <include content="hubMenuCaption">
+            <param name="id" value="9030"/>
+            <param name="label" value="$LOCALIZE[31280]"/>
+            <param name="visible" value="true"/>
+            <param name="posy" value="0"/>
+        </include>
+        <control type="list" id="9031">
+            <include content="hubMenuItem">
+                <param name="id" value="9031"/>
+                <param name="visible" value="true"/>
+                <param name="current" value="String.IsEqual(Skin.String(gameQuickLink),recent_played)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31260]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick>Skin.SetString(gameQuickLink,recent_played)</onclick>
+                    <onclick condition="!window.isactive(games)">ActivateWindow(games)</onclick>
+                    <onclick>control.setfocus(9303,0,absolute)</onclick>
+                </item>
+            </content>
+        </control>
+        <control type="list" id="9032">
+            <include content="hubMenuItem">
+                <param name="id" value="9032"/>
+                <param name="visible" value="true"/>
+                <param name="current" value="String.IsEqual(Skin.String(gameQuickLink),recent_added)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31261]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick>Skin.SetString(gameQuickLink,recent_added)</onclick>
+                    <onclick condition="!window.isactive(games)">ActivateWindow(games)</onclick>
+                    <onclick>control.setfocus(9303,0,absolute)</onclick>
+                </item>
+            </content>
+        </control>
+        <control type="list" id="9033">
+            <include content="hubMenuItem">
+                <param name="id" value="9033"/>
+                <param name="visible" value="true"/>
+                <param name="current" value="String.IsEqual(Skin.String(gameQuickLink),favourites)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31262]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick>Skin.SetString(gameQuickLink,favourites)</onclick>
+                    <onclick condition="!window.isactive(games)">ActivateWindow(games)</onclick>
+                    <onclick>control.setfocus(9303,0,absolute)</onclick>
+                </item>
+            </content>
+        </control>
+        <control type="list" id="9034">
+            <include content="hubMenuItem">
+                <param name="id" value="9034"/>
+                <param name="visible" value="true"/>
+                <param name="current" value="false"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31263]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick condition="!window.isactive(games)">ActivateWindow(games)</onclick>
+                    <onclick>control.setfocus(51,0,absolute)</onclick>
+                </item>
+            </content>
+        </control>
+        <include content="hubMenuCaption">
+            <param name="id" value="9037"/>
+            <param name="label" value="$LOCALIZE[31283]"/>
+            <param name="visible" value="true"/>
+            <param name="posy" value="20"/>
+        </include>
+        <control type="list" id="9035">
+            <include content="hubMenuItem">
+                <param name="id" value="9035"/>
+                <param name="visible" value="true"/>
+                <param name="current" value="false"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31267]</label>
+                    <label2></label2>
+                    <onclick>RunPlugin(plugin://plugin.program.mygames/?action=launch_es)</onclick>
+                </item>
+            </content>
+        </control>
+        <control type="list" id="9036">
+            <include content="hubMenuItem">
+                <param name="id" value="9036"/>
+                <param name="visible" value="true"/>
+                <param name="current" value="false"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31268]</label>
+                    <label2></label2>
+                    <onclick>RunPlugin(plugin://plugin.program.mygames/?action=launch_steam)</onclick>
+                </item>
+            </content>
+        </control>
+    </include>
 </includes>

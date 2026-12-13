@@ -28,7 +28,7 @@
                 <width>888</width>
                 <height>768</height>
                 <texture border="24">dialogBackground.png</texture>
-                <colordiffuse>99000000</colordiffuse>
+                <colordiffuse>scrimMedium</colordiffuse>
                 <aspectratio>stretch</aspectratio>
             </control>
 			<control type="image">
@@ -66,7 +66,7 @@
                     <width>4-col</width>
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
-                    <texturenofocus colordiffuse="44000000">colors/black.png</texturenofocus>
+                    <texturenofocus colordiffuse="scrimLight">colors/black.png</texturenofocus>
                     <onclick>dialog.close(osdaudiosettings,force)</onclick>
                     <onclick>dialog.close(osdvideosettings,force)</onclick>
                     <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
@@ -79,7 +79,7 @@
                     <width>4-col</width>
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
-                    <texturenofocus colordiffuse="44000000">colors/black.png</texturenofocus>
+                    <texturenofocus colordiffuse="scrimLight">colors/black.png</texturenofocus>
                     <onclick>dialog.close(osdvideosettings,force)</onclick>
                     <onclick>dialog.close(osdsubtitlesettings,force)</onclick>
                     <onclick>ActivateWindow(osdaudiosettings)</onclick>
@@ -92,7 +92,7 @@
                     <width>4-col</width>
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
-                    <texturenofocus colordiffuse="44000000">colors/black.png</texturenofocus>
+                    <texturenofocus colordiffuse="scrimLight">colors/black.png</texturenofocus>
                     <onclick>dialog.close(osdaudiosettings,force)</onclick>
                     <onclick>dialog.close(osdsubtitlesettings,force)</onclick>
                     <onclick>ActivateWindow(osdvideosettings)</onclick>
@@ -121,10 +121,10 @@
                 <width>8-col</width>
                 <font>buttonTitle</font>
                 <align>left</align>
-                <texturefocus>colors/white.png</texturefocus>
+                <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
                 <texturenofocus></texturenofocus>
                 <textoffsetx>24</textoffsetx>
-                <focusedcolor>black</focusedcolor>
+                <focusedcolor>focusText</focusedcolor>
             </control>
             <control type="sliderex" id="13">
                 <description>Default Slider</description>
@@ -137,7 +137,7 @@
                 <textoffsetx>24</textoffsetx>
                 <height>2-row</height>
                 <font>settingsCategoryTitle</font>
-                <textcolor>highlight</textcolor>
+                <textcolor>highlightText</textcolor>
                 <shadowcolor></shadowcolor>
             </control>
             <!--dialog controls-->

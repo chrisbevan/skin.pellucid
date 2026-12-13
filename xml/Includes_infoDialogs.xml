@@ -30,7 +30,7 @@
                 <width>10-col</width>
                 <height>fullscreenHeight</height>
                 <texture>colors/black.png</texture>
-                <colordiffuse>cc111111</colordiffuse>
+                <colordiffuse>scrimMedium</colordiffuse>
                 <aspectratio>stretch</aspectratio>
             </control>
             <!--meta-->
@@ -46,7 +46,7 @@
                         <posy>0</posy>
                         <width>252</width>
                         <font>itemSubTitle</font>
-                        <textcolor>highlight</textcolor>
+                        <textcolor>highlightText</textcolor>
                         <label>[B]$INFO[ListItem.label][/B]</label>
                         <shadowcolor></shadowcolor>
                     </control>
@@ -138,7 +138,8 @@
                 <orientation>horizontal</orientation>
                 <itemgap>12</itemgap>
                 <onup>61</onup>
-                <onleft>999981</onleft>
+                <onleft condition="Control.IsVisible(99921)">SetFocus(99931)</onleft>
+                <onleft condition="!Control.IsVisible(99921)">99998</onleft>
                 
                 <control type="button" id="8">
                     <description>Play</description>
@@ -146,7 +147,7 @@
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
                     <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="bb1a1a1a">masks/menuTitle.png</texturenofocus>
+                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
                     <focusedcolor>textActive</focusedcolor>
                     <label>208</label>
                 </control>
@@ -157,7 +158,7 @@
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
                     <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="bb1a1a1a">masks/menuTitle.png</texturenofocus>
+                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
                     <focusedcolor>textActive</focusedcolor>
                     <label>20410</label>
                 </control>
@@ -221,7 +222,7 @@
                         <aligny>center</aligny>
                         <font>itemTitle</font>
                         <textcolor>textActive</textcolor>
-                        <label fallback="13205">$INFO[ListItem.duration(H)]hr $INFO[ListItem.duration(MM)]min    [COLOR textboxInactive]$INFO[listitem.filename][/COLOR]</label>
+                        <label fallback="13205">$INFO[ListItem.duration(H)]hr $INFO[ListItem.duration(MM)]min    [COLOR textSecondary]$INFO[listitem.filename][/COLOR]</label>
                     </control>
                 </control>
                 <!--synopsis-->
@@ -257,7 +258,7 @@
                         <align>center</align>
                         <textoffsetx>0</textoffsetx>
                         <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="bb1a1a1a">masks/menuTitle.png</texturenofocus>
+                        <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
                         <focusedcolor>textActive</focusedcolor>
                         <label>208</label>
                     </control>
@@ -286,7 +287,7 @@
 				<width>10-col</width>
 				<height>fullscreenHeight</height>
 				<texture>colors/black.png</texture>
-				<colordiffuse>cc111111</colordiffuse>
+				<colordiffuse>scrimMedium</colordiffuse>
 				<aspectratio>stretch</aspectratio>
 			</control>
 			<!--content description-->
@@ -335,7 +336,7 @@
                         <posy>0</posy>
                         <width>252</width>
                         <font>itemSubTitle</font>
-                        <textcolor>highlight</textcolor>
+                        <textcolor>highlightText</textcolor>
                         <label>[B]$INFO[ListItem.label][/B]</label>
                         <shadowcolor></shadowcolor>
                     </control>
@@ -376,7 +377,7 @@
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
                     <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="bb1a1a1a">masks/menuTitle.png</texturenofocus>
+                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
                     <focusedcolor>textActive</focusedcolor>
     				<label>184</label>
                     <onright>10</onright>
@@ -390,7 +391,7 @@
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
                     <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="bb1a1a1a">masks/menuTitle.png</texturenofocus>
+                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
                     <focusedcolor>textActive</focusedcolor>
     				<label>13405</label>
                     <onleft>6</onleft>
@@ -419,7 +420,7 @@
 				<width>10-col</width>
 				<height>fullscreenHeight</height>
 				<texture>colors/black.png</texture>
-				<colordiffuse>cc111111</colordiffuse>
+				<colordiffuse>scrimMedium</colordiffuse>
 				<aspectratio>stretch</aspectratio>
 			</control>
 			<!--title and synopsis-->
@@ -484,7 +485,7 @@
                             <posy>0</posy>
                             <width>252</width>
                             <font>itemSubTitle</font>
-                            <textcolor>highlight</textcolor>
+                            <textcolor>highlightText</textcolor>
                             <label>[B]$INFO[ListItem.label][/B]</label>
                             <shadowcolor></shadowcolor>
                         </control>
@@ -536,7 +537,7 @@
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
                     <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="bb1a1a1a">masks/menuTitle.png</texturenofocus>
+                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
                     <focusedcolor>textActive</focusedcolor>
                     <label>208</label>
                 </control>
@@ -545,7 +546,7 @@
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
                     <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="bb1a1a1a">masks/menuTitle.png</texturenofocus>
+                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
                     <focusedcolor>textActive</focusedcolor>
                     <label>21891</label>
                 </control>
@@ -561,7 +562,7 @@
 			<control type="image">
 				<include>dimensionsFullscreen</include>
 				<texture>colors/black.png</texture>
-				<colordiffuse>e9FFFFFF</colordiffuse>
+				<colordiffuse>scrimHeavy</colordiffuse>
 				<aspectratio>stretch</aspectratio>
 			</control>
 			<control type="image">
@@ -629,7 +630,7 @@
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
                     <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="bb1a1a1a">masks/menuTitle.png</texturenofocus>
+                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
                     <focusedcolor>textActive</focusedcolor>
                     <label>208</label>
                 </control>
@@ -638,7 +639,7 @@
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
                     <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="bb1a1a1a">masks/menuTitle.png</texturenofocus>
+                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
                     <focusedcolor>textActive</focusedcolor>
                     <label>10523</label>
                 </control>

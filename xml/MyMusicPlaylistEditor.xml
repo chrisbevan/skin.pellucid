@@ -59,7 +59,8 @@
                     <posy>0</posy>
                     <width>9-col</width>
                     <height>71</height>
-                    <texture>colors/white.png</texture>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>scrimMedium</colordiffuse>
                     <aspectratio>stretch</aspectratio>
                 </control>
                 <control type="label">
@@ -70,7 +71,7 @@
                     <width>8-col-gutter</width>
                     <label>31022</label>
                     <font>settingsCategoryTitle</font>
-                    <textcolor>black</textcolor>
+                    <textcolor>textActive</textcolor>
                     <shadowcolor></shadowcolor>
                 </control>
                 <!--left file list-->
@@ -94,7 +95,8 @@
                         <control type="image">
                             <width>9-col</width>
                             <height>2-row</height>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
                             <animation effect="fade" start="100" end="50" condition="!Control.HasFocus(50)">Conditional</animation>
                         </control>
                         <control type="label">
@@ -103,8 +105,8 @@
                             <height>2-row</height>
                             <aligny>center</aligny>
                             <info>ListItem.Label</info>
-                            <font>itemTitle</font>
-                            <textcolor>black</textcolor>
+                            <font>itemTitleFocus</font>
+                            <textcolor>focusText</textcolor>
                         </control>
                     </focusedlayout>
                 </control>
@@ -118,7 +120,8 @@
                     <posy>0</posy>
                     <width>13-col</width>
                     <height>71</height>
-                    <texture>colors/white.png</texture>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>scrimMedium</colordiffuse>
                     <aspectratio>stretch</aspectratio>
                 </control>
                 <control type="label">
@@ -129,7 +132,7 @@
                     <height>2-row</height>
                     <label>13350</label>
                     <font>settingsCategoryTitle</font>
-                    <textcolor>black</textcolor>
+                    <textcolor>textActive</textcolor>
                 </control>
                 <control type="list" id="100">
                     <posx>0</posx>
@@ -152,7 +155,8 @@
                         <control type="image">
                             <width>9-col</width>
                             <height>2-row</height>
-                            <texture>colors/white.png</texture>
+                            <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
                             <animation effect="fade" start="100" end="50" condition="!Control.HasFocus(100)">Conditional</animation>
                         </control>
                         <control type="label">
@@ -161,8 +165,8 @@
                             <height>2-row</height>
                             <aligny>center</aligny>
                             <info>ListItem.Label</info>
-                            <font>itemTitle</font>
-                            <textcolor>black</textcolor>
+                            <font>itemTitleFocus</font>
+                            <textcolor>focusText</textcolor>
                         </control>
                     </focusedlayout>
                 </control>
@@ -207,7 +211,7 @@
                                 <width>1-col-textbox</width>
                                 <height>2-row</height>
                                 <aspectratio>stretch</aspectratio>
-                                <texture>colors/white.png</texture>
+                                <texture border="16">UIControls/rounded.png</texture>
                                 <colordiffuse>highlight</colordiffuse>
                                 <include>spinFocusIcon</include>
                             </control>
@@ -217,7 +221,8 @@
                                 <width>3-col</width>
                                 <height>2-row</height>
                                 <aspectratio>stretch</aspectratio>
-                                <texture>colors/white.png</texture>
+                                <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
                             </control>
                             <control type="label">
                                 <posx>0</posx>
@@ -238,7 +243,7 @@
                                 <height>2-row</height>
                                 <aligny>center</aligny>
                                 <font>buttonTitle</font>
-                                <textcolor>black</textcolor>
+                                <textcolor>focusText</textcolor>
                                 <label>$INFO[ListItem.label]</label>
                                 <shadowcolor></shadowcolor>
                             </control>

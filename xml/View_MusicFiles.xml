@@ -32,7 +32,7 @@
                         <height>71</height>
                         <aspectratio>stretch</aspectratio>
 						<texture border="0">masks/tvChannel.png</texture>
-						<colordiffuse>d0000000</colordiffuse>
+						<colordiffuse>scrimLight</colordiffuse>
                     </control>
                     <control type="label">
                         <posx>96</posx>
@@ -74,7 +74,7 @@
                         <width>23-col-gutter</width>
                         <height>2-row</height>
                         <aligny>center</aligny>
-                        <font>itemTitle</font>
+                        <font>itemTitleFocus</font>
                         <textcolor>textActive</textcolor>
                         <shadowcolor></shadowcolor>
                         <label>$INFO[ListItem.Label]</label>

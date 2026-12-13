@@ -2,7 +2,7 @@
 <fonts>
     <fontset id="default">
         <!--Roboto fontset-->
-        <!--proportional font sizes for reference 6,8,9,10,11,12,14,18,24,30,36,48,60,72 -->
+        <!--type scale: 24 / 28 / 32 / 40 / 52 / 64 / 96 (nothing that carries meaning below 24). Rows medium, focused rows bold.-->
         <font>
             <name>veryLarge</name>
             <filename>roboto/black.ttf</filename>
@@ -12,31 +12,31 @@
         <font>
             <name>large</name>
             <filename>roboto/regular.ttf</filename>
-            <size>60</size>
+            <size>64</size>
             <linespacing>1.0</linespacing>
         </font>
         <font>
             <name>largeLight</name>
             <filename>roboto/light.ttf</filename>
-            <size>54</size>
+            <size>52</size>
             <linespacing>0.9</linespacing>
         </font>
         <font>
             <name>mediumStrong</name>
             <filename>roboto/bold.ttf</filename>
-            <size>48</size>
+            <size>52</size>
             <linespacing>1</linespacing>
         </font>
         <font>
             <name>regular</name>
             <filename>roboto/regular.ttf</filename>
-            <size>36</size>
+            <size>32</size>
             <linespacing>0.9</linespacing>
         </font>
         <font>
             <name>smallStrong</name>
             <filename>roboto/bold.ttf</filename>
-            <size>22</size>
+            <size>24</size>
             <linespacing>1.0</linespacing>
         </font>
         <font>
@@ -48,27 +48,26 @@
         <!--element specific-->
         <font>
             <name>textbox</name>
-            <filename>roboto/medium.ttf</filename>
-            <size>30</size>
-            <linespacing>1.1</linespacing>
+            <filename>roboto/regular.ttf</filename>
+            <size>28</size>
+            <linespacing>1.3</linespacing>
         </font>
         <font>
             <name>pageTitle</name>
             <filename>roboto/condensedBold.ttf</filename>
-            <size>48</size>
+            <size>52</size>
             <linespacing>1.0</linespacing>
         </font>
 		<font>
             <name>sectionTitle</name>
             <filename>roboto_slab/bold.ttf</filename>
-            <size>36</size>
+            <size>40</size>
             <linespacing>1.0</linespacing>
-			<style>capitalize</style>
         </font>
         <font>
             <name>pageSubTitle</name>
             <filename>roboto/medium.ttf</filename>
-            <size>30</size>
+            <size>28</size>
             <linespacing>1.0</linespacing>
         </font>
         <font>
@@ -76,19 +75,17 @@
             <filename>roboto_slab/bold.ttf</filename>
             <size>32</size>
             <linespacing>1.0</linespacing>
-            <style>capitalize</style>
         </font>
 		<font>
             <name>confirmTitle</name>
             <filename>roboto_slab/bold.ttf</filename>
-            <size>34</size>
+            <size>32</size>
             <linespacing>1.0</linespacing>
-            <style>capitalize</style>
         </font>
         <font>
             <name>largeTitle</name>
             <filename>roboto_slab/regular.ttf</filename>
-            <size>60</size>
+            <size>64</size>
             <linespacing>0.8</linespacing>
         </font>
 		<font>
@@ -99,8 +96,14 @@
         </font>
         <font>
             <name>itemTitle</name>
+            <filename>roboto/medium.ttf</filename>
+            <size>28</size>
+            <linespacing>1.0</linespacing>
+        </font>
+        <font>
+            <name>itemTitleFocus</name>
             <filename>roboto/bold.ttf</filename>
-            <size>30</size>
+            <size>28</size>
             <linespacing>1.0</linespacing>
         </font>
         <font>
@@ -118,19 +121,19 @@
         <font>
             <name>menuTitle</name>
             <filename>roboto_slab/bold.ttf</filename>
-            <size>30</size>
+            <size>32</size>
             <linespacing>1.0</linespacing>
         </font>
 		<font>
             <name>menuTitle2</name>
             <filename>roboto_slab/bold.ttf</filename>
-            <size>27</size>
+            <size>28</size>
             <linespacing>1.0</linespacing>
         </font>
 		<font>
             <name>menuTitle3</name>
             <filename>roboto_slab/bold.ttf</filename>
-            <size>38</size>
+            <size>40</size>
             <linespacing>0.85</linespacing>
         </font>
         <font>
@@ -142,25 +145,25 @@
 		<font>
             <name>buttonTitle2</name>
             <filename>roboto/black.ttf</filename>
-            <size>22</size>
+            <size>24</size>
             <linespacing>1.0</linespacing>
         </font>
 		<font>
             <name>settingsCategory</name>
             <filename>roboto_slab/bold.ttf</filename>
-            <size>30</size>
+            <size>28</size>
             <linespacing>1.0</linespacing>
         </font>
         <font>
             <name>settingsCategoryTitle</name>
             <filename>roboto/black.ttf</filename>
-            <size>22</size>
+            <size>24</size>
             <linespacing>1.0</linespacing>
         </font>
         <font>
             <name>thumbTitle</name>
             <filename>roboto/bold.ttf</filename>
-            <size>23</size>
+            <size>24</size>
             <linespacing>1</linespacing>
         </font>
         <font>
@@ -176,6 +179,17 @@
             <style/>
         </font>
         <font>
+            <name>caption</name>
+            <filename>roboto/bold.ttf</filename>
+            <size>24</size>
+            <style>uppercase</style>
+        </font>
+        <font>
+            <name>symbolTitle</name>
+            <filename>symbol.ttf</filename>
+            <size>40</size>
+        </font>
+		<font>
             <name>symbolVeryLarge</name>
             <filename>symbol.ttf</filename>
             <size>72</size>

@@ -18,7 +18,7 @@
 					<aspectratio scalediffuse="false">stretch</aspectratio>
 					<texture border="0">$INFO[Container(52).Art(fanart)]</texture>
 					<fadetime>0</fadetime>
-					<colordiffuse>66ffffff</colordiffuse>
+					<colordiffuse>cardDim</colordiffuse>
 				</control>
 				<control type="image">
 					<visible>!string.isempty(Container(52).Art(fanart))</visible>
@@ -85,7 +85,7 @@
 		                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
 		            </animation>
 					<visible>$EXP[isMusicArtistCatalogue]</visible>
-					<posx>84</posx>
+					<posx>96</posx>
 					<posy>696</posy>
 					<width>24-col</width>
 					<height>19-row</height>
@@ -111,7 +111,7 @@
 							<height>4-col-gutter</height>
 							<aspectratio>stretch</aspectratio>
 							<texture diffuse="masks/albumThumb.png">$INFO[ListItem.Art(thumb)]</texture>
-							<colordiffuse>88FFFFFF</colordiffuse>
+							<colordiffuse>cardDim</colordiffuse>
 						</control>
 						<control type="textbox">
 							<visible>String.IsEmpty(listitem.title)</visible>

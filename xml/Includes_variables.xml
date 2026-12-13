@@ -3,33 +3,33 @@
 <includes>
     <!--folder titles-->
     <variable name="listTitle">
-        <value condition="Window.isactive(Videos) + Container.Content(musicvideos)">$LOCALIZE[20389] [LOWERCASE][COLOR highlight]$LOCALIZE[31054] $INFO[container.sortmethod] $INFO[Container.SortOrder,(,)][/COLOR][/LOWERCASE]</value>
-        <value condition="Window.isactive(Videos) + [Container.Content(movies) | container.content(tvshows)] + String.Contains(Container.folderpath,special://profile/playlists/video)">[CAPITALIZE]$INFO[container.foldername][/CAPITALIZE] [LOWERCASE][COLOR highlight]$LOCALIZE[31054] $INFO[container.sortmethod] $INFO[Container.SortOrder,(,)][/COLOR][/LOWERCASE]</value>
+        <value condition="Window.isactive(Videos) + Container.Content(musicvideos)">$LOCALIZE[20389] [LOWERCASE][COLOR highlightText]$LOCALIZE[31054] $INFO[container.sortmethod] $INFO[Container.SortOrder,(,)][/COLOR][/LOWERCASE]</value>
+        <value condition="Window.isactive(Videos) + [Container.Content(movies) | container.content(tvshows)] + String.Contains(Container.folderpath,special://profile/playlists/video)">$INFO[container.foldername] [LOWERCASE][COLOR highlightText]$LOCALIZE[31054] $INFO[container.sortmethod] $INFO[Container.SortOrder,(,)][/COLOR][/LOWERCASE]</value>
         <value condition="Window.isactive(Videos) + String.Contains(Container.folderpath,plugin)">$INFO[container.foldername] $INFO[ListItem.TVShowTitle,- ,] $INFO[ListItem.season,$LOCALIZE[20373] ,]</value>
-        <value condition="Window.isactive(Videos) + Container.Content(movies)">$LOCALIZE[20342] [LOWERCASE][COLOR highlight]$LOCALIZE[31054] $INFO[container.sortmethod][/COLOR][/LOWERCASE]</value>
-        <value condition="Window.isactive(Videos) + Container.Content(tvshows)">$LOCALIZE[31216] [LOWERCASE][COLOR highlight]$LOCALIZE[31054] $INFO[container.sortmethod][/COLOR][/LOWERCASE]</value>
+        <value condition="Window.isactive(Videos) + Container.Content(movies)">$LOCALIZE[20342] [LOWERCASE][COLOR highlightText]$LOCALIZE[31054] $INFO[container.sortmethod][/COLOR][/LOWERCASE]</value>
+        <value condition="Window.isactive(Videos) + Container.Content(tvshows)">$LOCALIZE[31216] [LOWERCASE][COLOR highlightText]$LOCALIZE[31054] $INFO[container.sortmethod][/COLOR][/LOWERCASE]</value>
         <value condition="Window.isactive(Videos) + [Container.Content(seasons) | Container.Content(episodes)]">$LOCALIZE[20343]</value>
         <value condition="Window.isactive(Videos) + !String.IsEmpty(container.foldername)">$INFO[container.foldername]</value>
         <value condition="Window.isactive(Videos) + String.IsEmpty(container.foldername)">$LOCALIZE[31012]</value>
-        <value condition="Window.isactive(Music) + String.Contains(Container.folderpath,special://profile/playlists)">[CAPITALIZE]$INFO[container.foldername][/CAPITALIZE]</value>
-        <value condition="Window.isactive(Music) + Container.Content(albums) + String.Contains(Container.folderpath,special://profile/playlists/music)">[CAPITALIZE]$INFO[container.foldername][/CAPITALIZE] [LOWERCASE][COLOR highlight]$LOCALIZE[31054] $INFO[container.sortmethod] $INFO[Container.SortOrder,(,)][/COLOR][/LOWERCASE]</value>
-		<value condition="Window.isactive(Music) + String.contains(container.folderpath,spotify)">$INFO[container.foldername] [CAPITALIZE][COLOR highlight]$INFO[container.content][/COLOR][/CAPITALIZE]</value>
+        <value condition="Window.isactive(Music) + String.Contains(Container.folderpath,special://profile/playlists)">$INFO[container.foldername]</value>
+        <value condition="Window.isactive(Music) + Container.Content(albums) + String.Contains(Container.folderpath,special://profile/playlists/music)">$INFO[container.foldername] [LOWERCASE][COLOR highlightText]$LOCALIZE[31054] $INFO[container.sortmethod] $INFO[Container.SortOrder,(,)][/COLOR][/LOWERCASE]</value>
+		<value condition="Window.isactive(Music) + String.contains(container.folderpath,spotify)">$INFO[container.foldername] [COLOR highlightText]$INFO[container.content][/COLOR]</value>
 		<value condition="Window.isactive(Music) + String.Contains(container.folderpath,addons://)">$LOCALIZE[1038]</value>
         <value condition="Window.isactive(Music) + String.Contains(container.folderpath,plugin://)">$INFO[container.foldername]</value>
-        <value condition="Window.isactive(Music) + Container.Content(albums)">$LOCALIZE[132] [LOWERCASE][COLOR highlight]$LOCALIZE[31054] $INFO[container.sortmethod] $INFO[Container.SortOrder,(,)][/COLOR][/LOWERCASE]</value>
-        <value condition="Window.isactive(Music) + Container.Content(artists)">$LOCALIZE[133] [LOWERCASE][COLOR highlight]$LOCALIZE[31054] $INFO[container.sortmethod] $INFO[Container.SortOrder,(,)][/COLOR][/LOWERCASE]</value>
+        <value condition="Window.isactive(Music) + Container.Content(albums)">$LOCALIZE[132] [LOWERCASE][COLOR highlightText]$LOCALIZE[31054] $INFO[container.sortmethod] $INFO[Container.SortOrder,(,)][/COLOR][/LOWERCASE]</value>
+        <value condition="Window.isactive(Music) + Container.Content(artists)">$LOCALIZE[133] [LOWERCASE][COLOR highlightText]$LOCALIZE[31054] $INFO[container.sortmethod] $INFO[Container.SortOrder,(,)][/COLOR][/LOWERCASE]</value>
         <value condition="Window.isactive(Music) + Container.Content(songs)">$LOCALIZE[182]</value>
-        <value condition="Window.isactive(Music) + !container.content(genres) + String.Contains(container.folderpath,musicdb://genres)">$LOCALIZE[31199] [COLOR highlight]$INFO[container.foldername][/COLOR]</value>
+        <value condition="Window.isactive(Music) + !container.content(genres) + String.Contains(container.folderpath,musicdb://genres)">$LOCALIZE[31199] [COLOR highlightText]$INFO[container.foldername][/COLOR]</value>
         <value condition="Window.isactive(Music) + !String.IsEmpty(container.foldername)">$INFO[container.foldername]</value>
         <value condition="Window.isactive(Music) + String.IsEmpty(container.foldername)">$LOCALIZE[14237]</value>
     	<value condition="Window.isactive(Weather)">$LOCALIZE[8]</value>
-		<value condition="Window.isactive(TVchannels) | Window.isactive(TVGuide)">$LOCALIZE[19020] [COLOR highlight]$LOCALIZE[31078][/COLOR]</value>
-		<value condition="Window.isactive(RadioChannels)">$LOCALIZE[19021] [COLOR highlight]$LOCALIZE[31078][/COLOR]</value>
-		<value condition="Window.isactive(TVRecordings)">$LOCALIZE[19020] [COLOR highlight]$LOCALIZE[31165][/COLOR]</value>
+		<value condition="Window.isactive(TVchannels) | Window.isactive(TVGuide)">$LOCALIZE[19020] [COLOR highlightText]$LOCALIZE[31078][/COLOR]</value>
+		<value condition="Window.isactive(RadioChannels)">$LOCALIZE[19021] [COLOR highlightText]$LOCALIZE[31078][/COLOR]</value>
+		<value condition="Window.isactive(TVRecordings)">$LOCALIZE[19020] [COLOR highlightText]$LOCALIZE[31165][/COLOR]</value>
 		<value condition="Window.isactive(programs)">$LOCALIZE[10506]</value>
 		<value condition="Window.isactive(favouritesbrowser)">$LOCALIZE[1036]</value>
 		<value condition="Window.isactive(musicplaylist) | Window.isactive(videoplaylist)">$LOCALIZE[31123]</value>
-		<value condition="Window.isactive(games)">$LOCALIZE[31232] [LOWERCASE][COLOR highlight]All Games[/COLOR][/LOWERCASE]</value>
+		<value condition="Window.isactive(games)">$LOCALIZE[31232] [LOWERCASE][COLOR highlightText]All Games[/COLOR][/LOWERCASE]</value>
 	</variable>
     <variable name="listSubTitle">
         <value condition="Window.isactive(Videos)">$INFO[Container.NumAllItems,, $LOCALIZE[31014]]</value>
@@ -76,11 +76,38 @@
         <value>special://skin/extras/homeBackgrounds</value>
     </variable>
     <!--menu logos-->
-    <variable name="menuLogo">
+    <!--file manager: icon by type-->
+    <variable name="fileManagerGlyph">
+        <value condition="ListItem.IsFolder"></value>
+        <value condition="String.IsEqual(ListItem.FileExtension,jpg) | String.IsEqual(ListItem.FileExtension,jpeg) | String.IsEqual(ListItem.FileExtension,png) | String.IsEqual(ListItem.FileExtension,gif) | String.IsEqual(ListItem.FileExtension,webp) | String.IsEqual(ListItem.FileExtension,bmp) | String.IsEqual(ListItem.FileExtension,tif) | String.IsEqual(ListItem.FileExtension,tiff) | String.IsEqual(ListItem.FileExtension,heic)"></value>
+        <value condition="String.IsEqual(ListItem.FileExtension,mkv) | String.IsEqual(ListItem.FileExtension,mp4) | String.IsEqual(ListItem.FileExtension,m4v) | String.IsEqual(ListItem.FileExtension,avi) | String.IsEqual(ListItem.FileExtension,mov) | String.IsEqual(ListItem.FileExtension,ts) | String.IsEqual(ListItem.FileExtension,m2ts) | String.IsEqual(ListItem.FileExtension,wmv) | String.IsEqual(ListItem.FileExtension,webm) | String.IsEqual(ListItem.FileExtension,mpg) | String.IsEqual(ListItem.FileExtension,mpeg) | String.IsEqual(ListItem.FileExtension,iso)"></value>
+        <value condition="String.IsEqual(ListItem.FileExtension,mp3) | String.IsEqual(ListItem.FileExtension,flac) | String.IsEqual(ListItem.FileExtension,m4a) | String.IsEqual(ListItem.FileExtension,ogg) | String.IsEqual(ListItem.FileExtension,opus) | String.IsEqual(ListItem.FileExtension,wav) | String.IsEqual(ListItem.FileExtension,aac) | String.IsEqual(ListItem.FileExtension,wma) | String.IsEqual(ListItem.FileExtension,alac)"></value>
+        <value condition="String.IsEqual(ListItem.FileExtension,zip) | String.IsEqual(ListItem.FileExtension,rar) | String.IsEqual(ListItem.FileExtension,7z) | String.IsEqual(ListItem.FileExtension,gz) | String.IsEqual(ListItem.FileExtension,tar) | String.IsEqual(ListItem.FileExtension,bz2) | String.IsEqual(ListItem.FileExtension,xz)"></value>
+        <value></value>
+    </variable>
+    <!--settings section icon-->
+    <variable name="settingsSectionGlyph">
+        <value condition="Window.IsActive(playersettings)"></value>
+        <value condition="Window.IsActive(mediasettings)"></value>
+        <value condition="Window.IsActive(interfacesettings)"></value>
+        <value condition="Window.IsActive(systemsettings)"></value>
+        <value condition="Window.IsActive(servicesettings)"></value>
+        <value condition="Window.IsActive(pvrsettings)"></value>
+        <value condition="Window.IsActive(gamesettings)"></value>
+        <value></value>
+    </variable>
+    <!--side menu header-->
+    <variable name="hubMenuGlyph">
         <value condition="Window.IsActive(games)"></value>
-		<value condition="Window.IsActive(pictures)"></value>
-        <value condition="window.isactive(music) | window.isactive(radiochannels) | window.isactive(radioguide) | window.isactive(radiorecordings) | window.isactive(radiotimers) | window.isactive(musicplaylist) | window.isactive(1103)"></value>
-        <value condition="window.isactive(videos) | window.isactive(tvchannels) | window.isactive(tvrecordings) | window.isactive(tvguide) | window.isactive(tvtimers) | window.isactive(videoplaylist)"></value>
+        <value condition="Window.IsActive(pictures)"></value>
+        <value condition="String.Contains(container.folderpath,videodb://musicvideos/titles) | window.isactive(music) | window.isactive(radiochannels) | window.isactive(radioguide) | window.isactive(radiorecordings) | window.isactive(radiotimers) | window.isactive(musicplaylist) | window.isactive(1103)"></value>
+        <value condition="[window.isactive(videos) + !String.Contains(container.folderpath,videodb://musicvideos/titles)] | window.isactive(tvchannels) | window.isactive(tvrecordings) | window.isactive(tvguide) | window.isactive(tvtimers) | window.isactive(videoplaylist)"></value>
+    </variable>
+    <variable name="hubMenuTitle">
+        <value condition="Window.IsActive(games)">$LOCALIZE[31232]</value>
+        <value condition="Window.IsActive(pictures)">$LOCALIZE[1]</value>
+        <value condition="String.Contains(container.folderpath,videodb://musicvideos/titles) | window.isactive(music) | window.isactive(radiochannels) | window.isactive(radioguide) | window.isactive(radiorecordings) | window.isactive(radiotimers) | window.isactive(musicplaylist) | window.isactive(1103)">$LOCALIZE[2]</value>
+        <value condition="[window.isactive(videos) + !String.Contains(container.folderpath,videodb://musicvideos/titles)] | window.isactive(tvchannels) | window.isactive(tvrecordings) | window.isactive(tvguide) | window.isactive(tvtimers) | window.isactive(videoplaylist)">$LOCALIZE[3]</value>
     </variable>
     <!--extra fanart sourcing-->
     <variable name="extraFanartLocation">

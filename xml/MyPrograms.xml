@@ -34,7 +34,7 @@
                                 <height>69</height>
                                 <aspectratio scalediffuse="false">stretch</aspectratio>
                                 <texture diffuse="masks/iconEndCapLeft.png" border="0">colors/black.png</texture>
-            					<colordiffuse>d0000000</colordiffuse>
+            					<colordiffuse>scrimLight</colordiffuse>
                             </control>
                             <control type="image">
                                 <posx>1-col</posx>
@@ -43,7 +43,7 @@
                                 <height>69</height>
                                 <aspectratio>stretch</aspectratio>
                                 <texture>masks/tvChannel.png</texture>
-                                <colordiffuse>d0000000</colordiffuse>
+                                <colordiffuse>scrimLight</colordiffuse>
                             </control>
 			                <control type="label">
 			                    <posx>1-col-indent</posx>
@@ -97,7 +97,7 @@
 			                    <width>11-col-gutter</width>
 			                    <height>2-row</height>
 			                    <aligny>center</aligny>
-			                    <font>itemTitle</font>
+			                    <font>itemTitleFocus</font>
 			                    <textcolor>textActive</textcolor>
 			                    <shadowcolor></shadowcolor>
 			                    <label>$INFO[ListItem.Label]</label>

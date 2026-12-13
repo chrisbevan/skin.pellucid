@@ -16,10 +16,17 @@
                     <posy>0</posy>
                     <width>8-col</width>
                     <height>3-row</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <!--accent edge-->
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>24</posy>
+                    <width>6</width>
+                    <height>60</height>
                     <texture>colors/white.png</texture>
-                    <colordiffuse>FFFFFFFF</colordiffuse>
-                    <bordertexture colordiffuse="highlight">colors/white.png</bordertexture>
-                    <bordersize>6,0,0,0</bordersize>
+                    <colordiffuse>highlight</colordiffuse>
                 </control>
             </control>
             <control type="label">
@@ -31,7 +38,7 @@
                 <height>60</height>
                 <aligny>center</aligny>
                 <label>13376</label>
-                <textcolor>black</textcolor>
+                <textcolor>textActive</textcolor>
                 <shadowcolor></shadowcolor>
             </control>
 			<control type="label">
@@ -43,7 +50,7 @@
                 <align>center</align>
                 <aligny>center</aligny>
                 <font>symbolLarge</font>
-                <textcolor>black</textcolor>
+                <textcolor>textActive</textcolor>
                 <label></label>
             </control>
             <control type="label">
@@ -51,7 +58,7 @@
                 <posx>24</posx>
                 <posy>1-row</posy>
                 <font>dialogTitle</font>
-                <textcolor>black</textcolor>
+                <textcolor>textActive</textcolor>
                 <width>468</width>
                 <height>2-row</height>
                 <aligny>center</aligny>

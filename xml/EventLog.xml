@@ -118,7 +118,8 @@
                         <width>13-col</width>
                         <height>2-row</height>
                         <aspectratio>stretch</aspectratio>
-                        <texture border="0">colors/white.png</texture>
+                        <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
                     </control>
                     <control type="label">
                         <posx>12</posx>
@@ -127,7 +128,7 @@
                         <height>2-row</height>
                         <aligny>top</aligny>
                         <font>itemSubTitle</font>
-                        <textcolor>black</textcolor>
+                        <textcolor>focusText</textcolor>
                         <shadowcolor></shadowcolor>
                         <label>$INFO[ListItem.label2]</label>
                     </control>
@@ -137,8 +138,8 @@
                         <width>13-col-gutter</width>
                         <height>2-row</height>
                         <aligny>top</aligny>
-                        <font>itemTitle</font>
-                        <textcolor>black</textcolor>
+                        <font>itemTitleFocus</font>
+                        <textcolor>focusText</textcolor>
                         <shadowcolor></shadowcolor>
                         <label>[B]$INFO[ListItem.Label][/B] - $INFO[ListItem.Property(Event.Description)]</label>
                     </control>

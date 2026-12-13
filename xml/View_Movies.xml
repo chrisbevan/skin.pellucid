@@ -43,7 +43,7 @@
                         <height>2-row</height>
                         <aspectratio>stretch</aspectratio>
                         <texture>masks/menuBar.png</texture>
-                        <colordiffuse>77000000</colordiffuse>
+                        <colordiffuse>scrimLight</colordiffuse>
                     </control>
                     <control type="grouplist" id="9102">
     	                <posx>0</posx>
@@ -57,8 +57,8 @@
                             <description>Search</description>
                             <width>1-col</width>
                             <texturenofocus></texturenofocus>
-                            <texturefocus>masks/circle.png</texturefocus>
-                            <focusedcolor>black</focusedcolor>
+                            <texturefocus colordiffuse="highlight">masks/circle.png</texturefocus>
+                            <focusedcolor>focusText</focusedcolor>
                             <font>symbolLarge</font>
                             <textoffsetx>0</textoffsetx>
                             <align>center</align>
@@ -71,7 +71,7 @@
             	            </animation>
                             <label>31176</label>
                             <texturenofocus></texturenofocus>
-                            <texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+                            <texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
                             <font>thumbTitle</font>
                             <align>center</align>
                             <width>3-col</width>
@@ -85,7 +85,7 @@
             	            </animation>
                             <label>31127</label>
                             <texturenofocus></texturenofocus>
-                            <texturefocus colordiffuse="ffffffff">UIControls/button.png</texturefocus>
+                            <texturefocus colordiffuse="highlight">UIControls/button.png</texturefocus>
                             <font>thumbTitle</font>
                             <align>center</align>
                             <textoffsetx>0</textoffsetx>
@@ -95,33 +95,31 @@
                         <control type="button" id="3224">
                             <visible>System.Setting(hidewatched)</visible>
                             <description>Watched Toggle</description>
-                            <label>$LOCALIZE[31271]:</label>
+                            <label>$LOCALIZE[31271]:  $LOCALIZE[31015]</label>
                             <width>4-col</width>
                             <font>thumbTitle</font>
                             <align>center</align>
                             <textoffsetx>24</textoffsetx>
                             <texturenofocus></texturenofocus>
-                            <texturefocus>UIControls/button.png</texturefocus>
-                            <label2>[COLOR highlight]$LOCALIZE[31015][/COLOR]</label2>
+                            <texturefocus colordiffuse="highlight">UIControls/button.png</texturefocus>
                             <onclick>sendclick(14)</onclick>
                         </control>
                         <control type="button" id="3225">
                             <visible>!System.Setting(hidewatched)</visible>
                             <description>Watched Toggle</description>
-                            <label>$LOCALIZE[31271]:</label>
+                            <label>$LOCALIZE[31271]:  $LOCALIZE[31272]</label>
                             <width>4-col</width>
                             <font>thumbTitle</font>
                             <align>center</align>
                             <textoffsetx>24</textoffsetx>
                             <texturenofocus></texturenofocus>
-                            <texturefocus>UIControls/button.png</texturefocus>
-                            <label2>[COLOR highlight]$LOCALIZE[31272][/COLOR]</label2>
+                            <texturefocus colordiffuse="highlight">UIControls/button.png</texturefocus>
                             <onclick>sendclick(14)</onclick>
                         </control>
                         <control type="button" id="3222">
                             <description>Sort by</description>
                             <texturenofocus></texturenofocus>
-                            <texturefocus colordiffuse="ffffffff" border="24">UIControls/button.png</texturefocus>
+                            <texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
                             <font>thumbTitle</font>
                             <width>5-col</width>
                             <align>center</align>
@@ -133,11 +131,11 @@
                         </control>
                         <control type="togglebutton" id="3223">
                             <description>Sort direction</description>
-                            <focusedcolor>black</focusedcolor>
+                            <focusedcolor>focusText</focusedcolor>
                             <color>textActive</color>
                             <texturenofocus></texturenofocus>
-                            <texturefocus colordiffuse="ffffffff">masks/circle.png</texturefocus>
-                            <alttexturefocus colordiffuse="FFFFFFFF">masks/circle.png</alttexturefocus>
+                            <texturefocus colordiffuse="highlight">masks/circle.png</texturefocus>
+                            <alttexturefocus colordiffuse="highlight">masks/circle.png</alttexturefocus>
                             <alttexturenofocus></alttexturenofocus>
                             <textoffsetx>0</textoffsetx>
                             <width>1-col</width>
@@ -181,7 +179,7 @@
 	                        <height>311</height>
 	                        <aspectratio>stretch</aspectratio>
 	                        <texture diffuse="masks/latestLandscape.png">$INFO[ListItem.Art(fanart)]</texture>
-	                        <colordiffuse>99FFFFFF</colordiffuse>
+	                        <colordiffuse>cardDim</colordiffuse>
 	                    </control>
 						<control type="image">
 							<visible>string.isempty(ListItem.Art(fanart))</visible>
@@ -191,7 +189,7 @@
 	                        <height>311</height>
 	                        <aspectratio>scale</aspectratio>
 	                        <texture diffuse="masks/latestLandscape.png">$INFO[ListItem.Art(thumb)]</texture>
-	                        <colordiffuse>99ffffff</colordiffuse>
+	                        <colordiffuse>cardDim</colordiffuse>
 	                    </control>
 	                    <control type="label">
 	                        <visible>!controlgroup(9000).hasfocus</visible>
@@ -309,7 +307,7 @@
 	            </control>
 				<control type="panel" id="51">
 					<visible>$EXP[isMovie]</visible>
-					<posx>90</posx>
+					<posx>96</posx>
 					<posy>820</posy>
 					<width>1800</width>
 					<height>836</height>
@@ -336,7 +334,7 @@
 							<height>378</height>
 							<aspectratio>stretch</aspectratio>
 							<texture diffuse="masks/poster.png">$INFO[ListItem.Art(poster)]</texture>
-							<colordiffuse>88FFFFFF</colordiffuse>
+							<colordiffuse>cardDim</colordiffuse>
 						</control>
 						<control type="textbox">
 							<visible>!controlgroup(9000).hasfocus</visible>

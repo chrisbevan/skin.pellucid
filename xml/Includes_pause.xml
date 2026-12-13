@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Pause screen and seek bar pieces, used by DialogSeekBar.xml-->
+<includes>
+    <!--paused, and not seeking / skipping / buffering-->
+    <expression name="isPauseScreen">Player.Paused + !Player.Caching + !Player.Seeking + !Player.HasPerformedSeek(3) + !Player.Forwarding + !Player.Rewinding + String.IsEmpty(Player.SeekNumeric)</expression>
+    <expression name="isPlayingEpisode">VideoPlayer.Content(episodes) | !String.IsEmpty(VideoPlayer.TVShowTitle)</expression>
+
+    <!--labels-->
+    <variable name="pauseTitle">
+        <value condition="VideoPlayer.Content(LiveTV)">$INFO[VideoPlayer.ChannelName]</value>
+        <value condition="$EXP[isPlayingEpisode]">$INFO[VideoPlayer.TVShowTitle]</value>
+        <value>$INFO[Player.Title]</value>
+    </variable>
+    <variable name="pauseTimes">
+        <value condition="VideoPlayer.Content(LiveTV)">$INFO[PVR.EpgEventElapsedTime]  /  $INFO[PVR.EpgEventDuration]</value>
+        <value>$INFO[Player.Time]  /  $INFO[Player.Duration]</value>
+    </variable>
+    <variable name="pausePoster">
+        <value condition="$EXP[isPlayingEpisode] + !String.IsEmpty(Player.Art(tvshow.poster))">$INFO[Player.Art(tvshow.poster)]</value>
+        <value condition="$EXP[isPlayingEpisode]">$INFO[Player.Art(season.poster)]</value>
+        <value>$INFO[Player.Art(poster)]</value>
+    </variable>
+    <variable name="pauseRemaining">
+        <value condition="VideoPlayer.Content(LiveTV)">-$INFO[PVR.EpgEventRemainingTime]</value>
+        <value>-$INFO[Player.TimeRemaining]</value>
+    </variable>
+    <variable name="pauseLogo">
+        <value condition="$EXP[isPlayingEpisode] + !String.IsEmpty(Player.Art(tvshow.clearlogo))">$INFO[Player.Art(tvshow.clearlogo)]</value>
+        <value>$INFO[Player.Art(clearlogo)]</value>
+    </variable>
+    <!--details line: films year / genre / certificate / runtime, episodes aired / genre / certificate / runtime-->
+    <variable name="pauseMeta">
+        <value condition="VideoPlayer.Content(LiveTV)">$INFO[VideoPlayer.Title]$INFO[VideoPlayer.Genre,  ·  ,]</value>
+        <value condition="$EXP[isPlayingEpisode]">$INFO[VideoPlayer.Premiered,,  ·  ]$INFO[VideoPlayer.Genre,,  ·  ]$INFO[VideoPlayer.MPAA,,  ·  ]$INFO[Player.Duration(mins),, min]</value>
+        <value>$INFO[VideoPlayer.Year,,  ·  ]$INFO[VideoPlayer.Genre,,  ·  ]$INFO[VideoPlayer.MPAA,,  ·  ]$INFO[Player.Duration(mins),, min]</value>
+    </variable>
+    <variable name="pauseResolution">
+        <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(VideoPlayer.VideoResolution,8K)">$INFO[VideoPlayer.VideoResolution]</value>
+        <value>$INFO[VideoPlayer.VideoResolution,,p]</value>
+    </variable>
+    <variable name="pauseHDR">
+        <value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">Dolby Vision</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10)">HDR10</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hlg)">HLG</value>
+        <value>[UPPERCASE]$INFO[VideoPlayer.HdrType][/UPPERCASE]</value>
+    </variable>
+    <variable name="pauseAudio">
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,1)">Mono</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,2)">Stereo</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,6)">5.1</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,8)">7.1</value>
+        <value>$INFO[VideoPlayer.AudioChannels,, ch]</value>
+    </variable>
+
+    <variable name="seekIndicator">
+        <value condition="!String.IsEmpty(Player.SeekNumeric)">$INFO[Player.SeekNumeric]</value>
+        <value condition="Player.Forwarding | Player.Rewinding">$INFO[Player.PlaySpeed,,×]</value>
+        <value>$INFO[Player.SeekStepSize]</value>
+    </variable>
+
+    <!--progress: flat 6 px bar on a soft track (crisp at any length)-->
+    <include name="pauseProgress">
+        <param name="posy"/>
+        <definition>
+            <control type="progress">
+                <visible>!VideoPlayer.Content(LiveTV)</visible>
+                <posx>0</posx>
+                <posy>$PARAM[posy]</posy>
+                <width>24-col</width>
+                <height>6</height>
+                <texturebg colordiffuse="overlay">colors/white.png</texturebg>
+                <midtexture colordiffuse="highlight">colors/white.png</midtexture>
+                <info>Player.Progress</info>
+            </control>
+            <control type="progress">
+                <visible>VideoPlayer.Content(LiveTV)</visible>
+                <posx>0</posx>
+                <posy>$PARAM[posy]</posy>
+                <width>24-col</width>
+                <height>6</height>
+                <texturebg colordiffuse="overlay">colors/white.png</texturebg>
+                <midtexture colordiffuse="highlight">colors/white.png</midtexture>
+                <info>PVR.EpgEventProgress</info>
+            </control>
+        </definition>
+    </include>
+
+    <!--one small rounded tag (resolution, HDR, audio, rating)-->
+    <include name="pauseChip">
+        <param name="width"/>
+        <param name="label"/>
+        <param name="visible"/>
+        <definition>
+            <control type="group">
+                <visible>$PARAM[visible]</visible>
+                <width>$PARAM[width]</width>
+                <height>44</height>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>$PARAM[width]</width>
+                    <height>44</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="label">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>$PARAM[width]</width>
+                    <height>44</height>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <font>itemSubTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <label>$PARAM[label]</label>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="pauseScreen">
+        <!--soft shade over the paused frame: deep on the left and bottom, a light veil at the top-->
+        <control type="image">
+            <include>dimensionsFullscreen</include>
+            <texture>gradients/left.png</texture>
+            <aspectratio>stretch</aspectratio>
+        </control>
+        <control type="image">
+            <include>dimensionsFullscreen</include>
+            <texture>gradients/bottom.png</texture>
+            <aspectratio>stretch</aspectratio>
+        </control>
+        <control type="image">
+            <include>dimensionsFullscreen</include>
+            <texture>gradients/top.png</texture>
+            <aspectratio>stretch</aspectratio>
+        </control>
+
+        <!--paused marker-->
+        <control type="group">
+            <posx>col-1-begin</posx>
+            <posy>row-1-begin</posy>
+            <control type="image">
+                <posx>0</posx>
+                <posy>20</posy>
+                <width>8</width>
+                <height>32</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="image">
+                <posx>16</posx>
+                <posy>20</posy>
+                <width>8</width>
+                <height>32</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <control type="label">
+                <posx>44</posx>
+                <posy>0</posy>
+                <width>6-col</width>
+                <height>2-row</height>
+                <aligny>center</aligny>
+                <font>itemTitleFocus</font>
+                <textcolor>textActive</textcolor>
+                <label>$LOCALIZE[112]</label>
+            </control>
+        </control>
+
+        <!--clock and finish time-->
+        <control type="group">
+            <posx>col-13-begin</posx>
+            <posy>row-1-begin</posy>
+            <control type="label">
+                <left>0</left>
+                <posy>0</posy>
+                <width>12-col</width>
+                <height>2-row</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>sectionTitle</font>
+                <textcolor>textActive</textcolor>
+                <label>$INFO[System.Time]</label>
+            </control>
+            <control type="label">
+                <visible>!VideoPlayer.Content(LiveTV)</visible>
+                <left>0</left>
+                <posy>60</posy>
+                <width>12-col</width>
+                <height>1-row</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>itemTitle</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$LOCALIZE[31160] $INFO[Player.FinishTime]</label>
+            </control>
+        </control>
+
+        <!--poster: film poster, or the show's poster for episodes; bottom edge lines up with the text column-->
+        <control type="image">
+            <visible>!VideoPlayer.Content(LiveTV) + [!String.IsEmpty(Player.Art(poster)) | !String.IsEmpty(Player.Art(tvshow.poster)) | !String.IsEmpty(Player.Art(season.poster))]</visible>
+            <posx>col-20-begin</posx>
+            <posy>row-8-begin</posy>
+            <width>5-col</width>
+            <height>540</height>
+            <aspectratio>scale</aspectratio>
+            <fadetime>anim-slow</fadetime>
+            <texture diffuse="masks/poster.png">$VAR[pausePoster]</texture>
+        </control>
+
+        <!--details column, anchored to the bottom; rows close up when Kodi has nothing for them-->
+        <control type="grouplist">
+            <posx>col-1-begin</posx>
+            <posy>row-6-begin</posy>
+            <width>16-col</width>
+            <height>612</height>
+            <orientation>vertical</orientation>
+            <align>bottom</align>
+            <itemgap>0</itemgap>
+            <usecontrolcoords>true</usecontrolcoords>
+            <!--logo, or the title as text-->
+            <control type="image">
+                <visible>!String.IsEmpty(Player.Art(clearlogo)) | [$EXP[isPlayingEpisode] + !String.IsEmpty(Player.Art(tvshow.clearlogo))]</visible>
+                <width>8-col</width>
+                <height>180</height>
+                <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                <texture>$VAR[pauseLogo]</texture>
+            </control>
+            <control type="textbox">
+                <visible>String.IsEmpty(Player.Art(clearlogo)) + ![$EXP[isPlayingEpisode] + !String.IsEmpty(Player.Art(tvshow.clearlogo))]</visible>
+                <width>16-col</width>
+                <height>150</height>
+                <aligny>bottom</aligny>
+                <font>largeTitle</font>
+                <textcolor>textActive</textcolor>
+                <label>$VAR[pauseTitle]</label>
+            </control>
+            <!--episodes: season and episode, then the episode title-->
+            <control type="label">
+                <visible>$EXP[isPlayingEpisode] + !String.IsEmpty(VideoPlayer.Episode)</visible>
+                <posy>24</posy>
+                <width>16-col</width>
+                <height>44</height>
+                <aligny>center</aligny>
+                <font>itemTitleFocus</font>
+                <textcolor>highlightText</textcolor>
+                <label>$LOCALIZE[20373] $INFO[VideoPlayer.Season]  ·  $LOCALIZE[20359] $INFO[VideoPlayer.Episode]</label>
+            </control>
+            <control type="label">
+                <visible>$EXP[isPlayingEpisode] + !String.IsEmpty(VideoPlayer.Title)</visible>
+                <width>16-col</width>
+                <height>56</height>
+                <aligny>center</aligny>
+                <font>sectionTitle</font>
+                <textcolor>textActive</textcolor>
+                <label>$INFO[VideoPlayer.Title]</label>
+            </control>
+            <!--details-->
+            <control type="label">
+                <posy>16</posy>
+                <width>16-col</width>
+                <height>44</height>
+                <aligny>center</aligny>
+                <font>itemTitle</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$VAR[pauseMeta]</label>
+            </control>
+            <!--films: director-->
+            <control type="label">
+                <visible>!$EXP[isPlayingEpisode] + !VideoPlayer.Content(LiveTV) + !String.IsEmpty(VideoPlayer.Director)</visible>
+                <width>16-col</width>
+                <height>44</height>
+                <aligny>center</aligny>
+                <font>itemTitle</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$LOCALIZE[31279] $INFO[VideoPlayer.Director]</label>
+            </control>
+            <!--picture, sound and rating tags-->
+            <control type="grouplist">
+                <posy>20</posy>
+                <width>16-col</width>
+                <height>44</height>
+                <orientation>horizontal</orientation>
+                <itemgap>12</itemgap>
+                <include content="pauseChip">
+                    <param name="width" value="120"/>
+                    <param name="label" value="$VAR[pauseResolution]"/>
+                    <param name="visible" value="!String.IsEmpty(VideoPlayer.VideoResolution)"/>
+                </include>
+                <include content="pauseChip">
+                    <param name="width" value="180"/>
+                    <param name="label" value="$VAR[pauseHDR]"/>
+                    <param name="visible" value="!String.IsEmpty(VideoPlayer.HdrType)"/>
+                </include>
+                <include content="pauseChip">
+                    <param name="width" value="120"/>
+                    <param name="label" value="$VAR[pauseAudio]"/>
+                    <param name="visible" value="!String.IsEmpty(VideoPlayer.AudioChannels)"/>
+                </include>
+                <include content="pauseChip">
+                    <param name="width" value="150"/>
+                    <param name="label" value="$INFO[VideoPlayer.Rating,, / 10]"/>
+                    <param name="visible" value="!String.IsEmpty(VideoPlayer.Rating) + !String.IsEqual(VideoPlayer.Rating,0.0)"/>
+                </include>
+            </control>
+        </control>
+
+        <!--progress and times-->
+        <control type="group">
+            <posx>col-1-begin</posx>
+            <posy>row-26-begin</posy>
+            <include content="pauseProgress">
+                <param name="posy" value="0"/>
+            </include>
+            <control type="label">
+                <posx>0</posx>
+                <posy>18</posy>
+                <width>8-col</width>
+                <height>1-row</height>
+                <aligny>center</aligny>
+                <font>itemTitle</font>
+                <textcolor>textActive</textcolor>
+                <label>$INFO[Player.Time]</label>
+            </control>
+            <control type="label">
+                <left>16-col</left>
+                <posy>18</posy>
+                <width>8-col</width>
+                <height>1-row</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>itemTitle</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$VAR[pauseRemaining]</label>
+            </control>
+        </control>
+    </include>
+</includes>

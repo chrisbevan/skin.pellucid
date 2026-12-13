@@ -68,7 +68,7 @@
                 <align>center</align>
                 <aligny>center</aligny>
                 <font>itemSubTitle</font>
-                <label>$LOCALIZE[31107]: [COLOR highlight]$INFO[System.ProfileName][/COLOR]</label>
+                <label>$LOCALIZE[31107]: [COLOR highlightText]$INFO[System.ProfileName][/COLOR]</label>
                 <textcolor>textActive</textcolor>
                 <shadowcolor></shadowcolor>
             </control>
@@ -119,9 +119,9 @@
                         <width>7-col</width>
                         <height>69</height>
                         <aspectratio>stretch</aspectratio>
-                        <texture>colors/white.png</texture>
+                        <texture border="16">UIControls/rounded.png</texture>
                         <bordersize>0</bordersize>
-                        <colordiffuse>ffffffff</colordiffuse>
+                        <colordiffuse>highlight</colordiffuse>
                     </control>
                     <control type="image">
                         <posx>0</posx>
@@ -141,7 +141,7 @@
                         <height>2-row</height>
                         <aligny>center</aligny>
                         <font>buttonTitle</font>
-                        <textcolor>black</textcolor>
+                        <textcolor>focusText</textcolor>
                         <label>$INFO[ListItem.label]</label>
                     </control>
                 </focusedlayout>

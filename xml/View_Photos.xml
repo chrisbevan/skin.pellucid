@@ -71,7 +71,7 @@
                     <aspectratio>scale</aspectratio>
                     <texture>$INFO[Listitem.thumb]</texture>
                     <bordersize>6</bordersize>
-					<colordiffuse>77ffffff</colordiffuse>
+					<colordiffuse>cardDim</colordiffuse>
                 </control>
 				<control type="image">
 					<visible>ListItem.IsFolder</visible>
@@ -82,7 +82,7 @@
                     <aspectratio>scale</aspectratio>
                     <texture>colors/black.png</texture>
                     <bordersize>6</bordersize>
-                    <colordiffuse>77111111</colordiffuse>
+                    <colordiffuse>scrimLight</colordiffuse>
                 </control>
 				<control type="label">
 					<visible>ListItem.IsFolder + !ListItem.IsParentFolder</visible>
@@ -152,7 +152,7 @@
 	                    <aspectratio>scale</aspectratio>
 	                    <texture>colors/black.png</texture>
 	                    <bordersize>6</bordersize>
-	                    <colordiffuse>99FFFFFF</colordiffuse>
+	                    <colordiffuse>scrimMedium</colordiffuse>
 	                </control>
 					<control type="label">
 						<visible>ListItem.IsFolder + !ListItem.IsParentFolder</visible>
@@ -240,7 +240,7 @@
                     <width>23-col</width>
                     <height>2-row</height>
                     <aspectratio>stretch</aspectratio>
-                    <texture border="0">colors/white.png</texture>
+                    <texture border="16">UIControls/rounded.png</texture>
                     <colordiffuse>highlight</colordiffuse>
                 </control>
                 <control type="label">
@@ -249,7 +249,7 @@
                     <width>22-col-gutter</width>
                     <height>2-row</height>
                     <aligny>center</aligny>
-                    <font>itemTitle</font>
+                    <font>itemTitleFocus</font>
                     <textcolor>textActive</textcolor>
                     <shadowcolor></shadowcolor>
                     <label>$INFO[ListItem.Label]</label>

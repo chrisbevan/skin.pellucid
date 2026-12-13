@@ -22,7 +22,7 @@
 						<height>69</height>
 						<aspectratio>stretch</aspectratio>
 						<texture border="0">masks/tvChannel.png</texture>
-						<colordiffuse>d0000000</colordiffuse>
+						<colordiffuse>scrimLight</colordiffuse>
 					</control>
                     <control type="image">
                         <posx>0</posx>
@@ -32,7 +32,7 @@
                         <aspectratio>stretch</aspectratio>
                         <texture diffuse="masks/iconEndCapLeft.png">colors/black.png</texture>
                         <bordersize>0</bordersize>
-                        <colordiffuse>textboxInactive</colordiffuse>
+                        <colordiffuse>scrimLight</colordiffuse>
                     </control>
                     <control type="label">
                         <posx>0</posx>
@@ -134,7 +134,7 @@
                         <height>2-row</height>
                         <align>center</align>
                         <aligny>center</aligny>
-                        <font>itemTitle</font>
+                        <font>itemTitleFocus</font>
                         <textcolor>textActive</textcolor>
                         <shadowcolor></shadowcolor>
                         <label>$INFO[ListItem.ChannelNumberLabel]</label>
@@ -147,7 +147,7 @@
 						<height>2-row</height>
 						<aligny>center</aligny>
                         <scroll>false</scroll>
-						<font>itemTitle</font>
+						<font>itemTitleFocus</font>
 						<textcolor>textActive</textcolor>
 						<label>$INFO[ListItem.Label]</label>
 					</control>
@@ -158,7 +158,7 @@
 						<height>2-row</height>
 						<aligny>center</aligny>
 						<align>right</align>
-						<font>itemTitle</font>
+						<font>itemTitleFocus</font>
 						<textcolor>textActive</textcolor>
 						<shadowcolor></shadowcolor>
 						<label>[B]$INFO[ListItem.starttime][/B]</label>
@@ -170,7 +170,7 @@
                         <scroll>false</scroll>
 						<height>2-row</height>
 						<aligny>center</aligny>
-						<font>itemTitle</font>
+						<font>itemTitleFocus</font>
 						<textcolor>textActive</textcolor>
 						<shadowcolor></shadowcolor>
 						<label>$INFO[ListItem.Title]</label>
@@ -182,7 +182,7 @@
 						<height>2-row</height>
 						<aligny>center</aligny>
 						<align>right</align>
-						<font>itemTitle</font>
+						<font>itemTitleFocus</font>
 						<textcolor>textActive</textcolor>
 						<shadowcolor></shadowcolor>
 						<label>[B]$INFO[ListItem.nextstarttime][/B]</label>
@@ -194,7 +194,7 @@
 						<height>2-row</height>
 						<aligny>center</aligny>
                         <scroll>false</scroll>
-						<font>itemTitle</font>
+						<font>itemTitleFocus</font>
 						<textcolor>textActive</textcolor>
 						<shadowcolor></shadowcolor>
 						<label>$INFO[ListItem.nextTitle]</label>

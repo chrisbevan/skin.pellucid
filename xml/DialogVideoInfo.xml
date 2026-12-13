@@ -21,7 +21,7 @@
             <posy>0</posy>
             <include>dimensionsFullscreen</include>
             <texture>colors/black.png</texture>
-            <colordiffuse>ddffffff</colordiffuse>
+            <colordiffuse>scrimHeavy</colordiffuse>
             <aspectratio>stretch</aspectratio>
         </control>
         <!--movie / tv show fanart-->

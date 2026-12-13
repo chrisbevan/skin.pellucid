@@ -73,7 +73,7 @@
 					<aspectratio>stretch</aspectratio>
 					<texture diffuse="masks/iconEndCapLeft.png">colors/black.png</texture>
 					<bordersize>0</bordersize>
-					<colordiffuse>textboxInactive</colordiffuse>
+					<colordiffuse>scrimLight</colordiffuse>
 				</control>
 				<control type="image">
 					<animation type="focus">
@@ -173,7 +173,7 @@
 					<aspectratio>stretch</aspectratio>
 					<texture diffuse="masks/songList2.png">colors/black.png</texture>
 					<bordersize>0</bordersize>
-					<colordiffuse>textboxInactive</colordiffuse>
+					<colordiffuse>scrimLight</colordiffuse>
 				</control>
 				<control type="label">
 					<visible>ListItem.IsParentFolder</visible>
@@ -255,7 +255,7 @@
 					<height>2-row</height>
 					<align>center</align>
 					<aligny>center</aligny>
-					<font>itemTitle</font>
+					<font>itemTitleFocus</font>
 					<textcolor>textActive</textcolor>
 					<shadowcolor/>
 					<label>$INFO[ListItem.TrackNumber]</label>
@@ -269,7 +269,7 @@
 					<width>864</width>
 					<height>69</height>
 					<aspectratio>stretch</aspectratio>
-					<texture>colors/white.png</texture>
+					<texture border="16">UIControls/rounded.png</texture>
 					<bordersize>0</bordersize>
 					<colordiffuse>highlight</colordiffuse>
 				</control>
@@ -293,7 +293,7 @@
 					<width>11-col-gutter</width>
 					<height>2-row</height>
 					<aligny>center</aligny>
-					<font>itemTitle</font>
+					<font>itemTitleFocus</font>
 					<textcolor>textActive</textcolor>
 					<shadowcolor/>
 					<label>..</label>
@@ -304,7 +304,7 @@
 					<width>11-col-gutter</width>
 					<height>2-row</height>
 					<aligny>center</aligny>
-					<font>itemTitle</font>
+					<font>itemTitleFocus</font>
 					<textcolor>textActive</textcolor>
 					<shadowcolor/>
 					<label>$INFO[ListItem.Title]</label>
@@ -316,7 +316,7 @@
 					<height>2-row</height>
 					<aligny>center</aligny>
 					<align>center</align>
-					<font>itemTitle</font>
+					<font>itemTitleFocus</font>
 					<textcolor>textActive</textcolor>
 					<shadowcolor/>
 					<label>$INFO[ListItem.duration]</label>

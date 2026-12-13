@@ -35,7 +35,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                     <width>18-col</width>
                     <font>sectionTitle</font>
                     <textcolor>textActive</textcolor>
-                    <label>$LOCALIZE[31278] [LOWERCASE][COLOR highlight]$VAR[quickFindMedia][/COLOR][/LOWERCASE]</label>
+                    <label>$LOCALIZE[31278] [LOWERCASE][COLOR highlightText]$VAR[quickFindMedia][/COLOR][/LOWERCASE]</label>
                 </control>
                 <control type="label">
                     <posx>0</posx>
@@ -66,7 +66,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                 <aligny>center</aligny>
                 <font>largeTitle2</font>
                 <textcolor>textActive</textcolor>
-                <label>$INFO[Window.Property(query)][COLOR highlight]_[/COLOR]</label>
+                <label>$INFO[Window.Property(query)][COLOR highlightText]_[/COLOR]</label>
             </control>
 
             <!--letters-->
@@ -83,7 +83,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                     <textoffsetx>0</textoffsetx>
                     <font>smallMedium</font>
                     <label>31275</label>
-                    <texturenofocus colordiffuse="77000000" border="24">UIControls/button.png</texturenofocus>
+                    <texturenofocus colordiffuse="scrimLight" border="24">UIControls/button.png</texturenofocus>
                     <texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
                     <focusedcolor>textActive</focusedcolor>
                     <ondown>100</ondown>
@@ -111,7 +111,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                             <align>center</align>
                             <aligny>center</aligny>
                             <font>menuTitle</font>
-                            <textcolor>textDisabled</textcolor>
+                            <textcolor>textSecondary</textcolor>
                             <label>$INFO[ListItem.Label]</label>
                         </control>
                     </itemlayout>
@@ -149,7 +149,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                 <width>12-col</width>
                 <height>2-row</height>
                 <font>menuTitle</font>
-                <textcolor>textDisabled</textcolor>
+                <textcolor>textSecondary</textcolor>
                 <label>31096</label>
             </control>
             <control type="list" id="200">
@@ -169,7 +169,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                         <height>69</height>
                         <aspectratio>stretch</aspectratio>
                         <texture>masks/tvChannel.png</texture>
-                        <colordiffuse>d0000000</colordiffuse>
+                        <colordiffuse>scrimLight</colordiffuse>
                     </control>
                     <control type="label">
                         <posx>24</posx>
@@ -189,7 +189,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                         <align>right</align>
                         <aligny>center</aligny>
                         <font>itemSubTitle</font>
-                        <textcolor>textDisabled</textcolor>
+                        <textcolor>textSecondary</textcolor>
                         <label>$INFO[ListItem.Label2]</label>
                     </control>
                 </itemlayout>
@@ -211,7 +211,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                         <height>69</height>
                         <aspectratio>stretch</aspectratio>
                         <texture>masks/tvChannel.png</texture>
-                        <colordiffuse>d0000000</colordiffuse>
+                        <colordiffuse>scrimLight</colordiffuse>
                         <visible>!Control.HasFocus(200)</visible>
                     </control>
                     <control type="label">
@@ -220,7 +220,7 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                         <width>8-col</width>
                         <height>2-row</height>
                         <aligny>center</aligny>
-                        <font>itemTitle</font>
+                        <font>itemTitleFocus</font>
                         <textcolor>textActive</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                     </control>
