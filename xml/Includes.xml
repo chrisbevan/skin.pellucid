@@ -6,6 +6,7 @@
     <include file="Includes_animations.xml"/>
     <include file="Includes_hubMenu.xml"/>
     <include file="Includes_settings.xml"/>
+    <include file="Includes_gameInfo.xml"/>
     <include file="View_FileList.xml"/>
     <include file="View_LiveTVChannels.xml"/>
     <include file="View_Seasons.xml"/>

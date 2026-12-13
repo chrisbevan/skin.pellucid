@@ -85,6 +85,11 @@
         <value condition="String.IsEqual(ListItem.FileExtension,zip) | String.IsEqual(ListItem.FileExtension,rar) | String.IsEqual(ListItem.FileExtension,7z) | String.IsEqual(ListItem.FileExtension,gz) | String.IsEqual(ListItem.FileExtension,tar) | String.IsEqual(ListItem.FileExtension,bz2) | String.IsEqual(ListItem.FileExtension,xz)"></value>
         <value></value>
     </variable>
+    <!--game information: favourite button-->
+    <variable name="gameInfoFavouriteLabel">
+        <value condition="String.IsEmpty(Window(home).Property(game.favourite))">$LOCALIZE[14076]</value>
+        <value>$LOCALIZE[14077]</value>
+    </variable>
     <!--settings section icon-->
     <variable name="settingsSectionGlyph">
         <value condition="Window.IsActive(playersettings)"></value>

@@ -276,6 +276,9 @@ Skin strings / settings used:
 					<label>31269</label>
 				</control>
 				<control type="panel" id="9303">
+					<include content="gameInfoOpen">
+						<param name="container" value="9303"/>
+					</include>
 					<posx>96</posx>
 					<posy>288</posy>
 					<width>1740</width>
@@ -353,6 +356,9 @@ Skin strings / settings used:
 					<label>31269</label>
 				</control>
 				<control type="panel" id="51">
+					<include content="gameInfoOpen">
+						<param name="container" value="51"/>
+					</include>
 					<posx>96</posx>
 					<posy>820</posy>
 					<width>1800</width>

@@ -1,0 +1,1107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Game information: opened with Info on a game (see gameInfoOpen in Includes_gameInfo.xml).
+    Same two states as the video information window:
+      details (buttons focused): faint backdrop, box art beside the details column, Play and Favourite
+      gallery (left from the buttons): every image the game has, one page each; pages without an image don't exist.
+    Everything is read from Window(home) properties game.* and game.art.*.-->
+<window type="dialog" id="1120">
+    <defaultcontrol always="true">8001</defaultcontrol>
+    <animation type="WindowOpen">
+        <effect type="fade" start="0" end="100" time="anim-std" tween="sine" easing="inout"/>
+    </animation>
+    <animation type="WindowClose">
+        <effect type="fade" start="100" end="0" time="anim-close" delay="anim-delay" tween="sine" easing="inout"/>
+    </animation>
+    <controls>
+        <control type="image">
+            <include>dimensionsFullscreen</include>
+            <texture>colors/black.png</texture>
+            <aspectratio>stretch</aspectratio>
+        </control>
+        <control type="image">
+            <visible>!String.IsEmpty(Window(home).Property(game.art.fanart))</visible>
+            <include>dimensionsFullscreen</include>
+            <aspectratio>scale</aspectratio>
+            <texture background="true">$INFO[Window(home).Property(game.art.fanart)]</texture>
+            <colordiffuse>40FFFFFF</colordiffuse>
+        </control>
+        <control type="image">
+            <include>dimensionsFullscreen</include>
+            <texture>vignette.png</texture>
+            <aspectratio>stretch</aspectratio>
+        </control>
+
+        <!--details state: box art (or a landscape image) against the details column-->
+        <control type="group">
+            <animation type="WindowOpen">
+                <effect type="fade" start="0" end="100" delay="anim-delay" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
+            <animation type="Conditional" condition="ControlGroup(99998).HasFocus">
+                <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
+                <effect type="slide" start="0" end="-120,0" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
+            <control type="image">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.poster))</visible>
+                <posx>col-1-begin</posx>
+                <posy>row-3-begin</posy>
+                <width>1056</width>
+                <height>756</height>
+                <aspectratio align="right">keep</aspectratio>
+                <fadetime>anim-std</fadetime>
+                <texture>$INFO[Window(home).Property(game.art.poster)]</texture>
+            </control>
+            <control type="image">
+                <visible>String.IsEmpty(Window(home).Property(game.art.poster))</visible>
+                <posx>col-1-begin</posx>
+                <posy>row-3-begin</posy>
+                <width>1056</width>
+                <height>756</height>
+                <aspectratio align="right">keep</aspectratio>
+                <fadetime>anim-std</fadetime>
+                <texture>$INFO[Window(home).Property(game.art.landscape)]</texture>
+            </control>
+            <control type="image">
+                <posx>col-1-begin</posx>
+                <posy>886</posy>
+                <width>5-col</width>
+                <height>140</height>
+                <aspectratio align="left" aligny="center">keep</aspectratio>
+                <texture>$INFO[Window(home).Property(game.art.clearlogo)]</texture>
+            </control>
+        </control>
+
+        <!--gallery state-->
+        <control type="group">
+            <animation type="Conditional" condition="!ControlGroup(99998).HasFocus">
+                <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
+            <animation type="Conditional" condition="ControlGroup(99998).HasFocus">
+                <effect type="fade" start="0" end="100" time="anim-std" tween="sine" easing="inout"/>
+                <effect type="slide" start="120,0" end="0" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
+            <control type="grouplist" id="99998">
+                <posx>col-1-begin</posx>
+                <posy>row-3-begin</posy>
+                <width>1728</width>
+                <height>756</height>
+                <orientation>horizontal</orientation>
+                <itemgap>48</itemgap>
+                <scrolltime tween="sine" easing="inout">550</scrolltime>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <onup>8000</onup>
+                <ondown>8000</ondown>
+                <onback>8000</onback>
+            <control type="group" id="99821">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.poster))</visible>
+                <width>576</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99831)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>576</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.poster)]</texture>
+                </control>
+                <control type="button" id="99831">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>576</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>noop</onleft>
+                    <onright>99822</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99822">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.back))</visible>
+                <width>576</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99832)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>576</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.back)]</texture>
+                </control>
+                <control type="button" id="99832">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>576</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99821</onleft>
+                    <onright>99823</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99823">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.box3d))</visible>
+                <width>576</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99833)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>576</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.box3d)]</texture>
+                </control>
+                <control type="button" id="99833">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>576</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99822</onleft>
+                    <onright>99824</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99824">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99834)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture diffuse="masks/showcaseFanart.png">$INFO[Window(home).Property(game.art.fanart)]</texture>
+                </control>
+                <control type="button" id="99834">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99823</onleft>
+                    <onright>99841</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99841">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.fanart1)) + !String.IsEqual(Window(home).Property(game.art.fanart1),Window(home).Property(game.art.fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99851)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.fanart1)]</texture>
+                </control>
+                <control type="button" id="99851">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99824</onleft>
+                    <onright>99842</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99842">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.fanart2)) + !String.IsEqual(Window(home).Property(game.art.fanart2),Window(home).Property(game.art.fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99852)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.fanart2)]</texture>
+                </control>
+                <control type="button" id="99852">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99841</onleft>
+                    <onright>99843</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99843">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.fanart3)) + !String.IsEqual(Window(home).Property(game.art.fanart3),Window(home).Property(game.art.fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99853)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.fanart3)]</texture>
+                </control>
+                <control type="button" id="99853">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99842</onleft>
+                    <onright>99844</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99844">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.fanart4)) + !String.IsEqual(Window(home).Property(game.art.fanart4),Window(home).Property(game.art.fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99854)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.fanart4)]</texture>
+                </control>
+                <control type="button" id="99854">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99843</onleft>
+                    <onright>99845</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99845">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.fanart5)) + !String.IsEqual(Window(home).Property(game.art.fanart5),Window(home).Property(game.art.fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99855)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.fanart5)]</texture>
+                </control>
+                <control type="button" id="99855">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99844</onleft>
+                    <onright>99846</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99846">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.fanart6)) + !String.IsEqual(Window(home).Property(game.art.fanart6),Window(home).Property(game.art.fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99856)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.fanart6)]</texture>
+                </control>
+                <control type="button" id="99856">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99845</onleft>
+                    <onright>99847</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99847">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.fanart7)) + !String.IsEqual(Window(home).Property(game.art.fanart7),Window(home).Property(game.art.fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99857)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.fanart7)]</texture>
+                </control>
+                <control type="button" id="99857">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99846</onleft>
+                    <onright>99848</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99848">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.fanart8)) + !String.IsEqual(Window(home).Property(game.art.fanart8),Window(home).Property(game.art.fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99858)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.fanart8)]</texture>
+                </control>
+                <control type="button" id="99858">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99847</onleft>
+                    <onright>99849</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99849">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.fanart9)) + !String.IsEqual(Window(home).Property(game.art.fanart9),Window(home).Property(game.art.fanart))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99859)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.fanart9)]</texture>
+                </control>
+                <control type="button" id="99859">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99848</onleft>
+                    <onright>99825</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99825">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.landscape)) + !String.IsEqual(Window(home).Property(game.art.landscape),Window(home).Property(game.art.fanart)) + !String.IsEqual(Window(home).Property(game.art.landscape),Window(home).Property(game.art.fanart1))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99835)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.landscape)]</texture>
+                </control>
+                <control type="button" id="99835">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99849</onleft>
+                    <onright>99826</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99826">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.mix))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99836)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.mix)]</texture>
+                </control>
+                <control type="button" id="99836">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99825</onleft>
+                    <onright>99827</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99827">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.header)) + !String.IsEqual(Window(home).Property(game.art.header),Window(home).Property(game.art.fanart)) + !String.IsEqual(Window(home).Property(game.art.header),Window(home).Property(game.art.landscape))</visible>
+                <width>1344</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99837)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>64</posy>
+                    <width>1344</width>
+                    <height>628</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.header)]</texture>
+                </control>
+                <control type="button" id="99837">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>1344</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99826</onleft>
+                    <onright>99828</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            <control type="group" id="99828">
+                <visible>!String.IsEmpty(Window(home).Property(game.art.discart))</visible>
+                <width>756</width>
+                <height>756</height>
+                <animation effect="fade" start="100" end="35" time="anim-std" tween="sine" easing="inout" condition="!Control.HasFocus(99838)">conditional</animation>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>756</width>
+                    <height>756</height>
+                    <aspectratio>keep</aspectratio>
+                    <fadetime>anim-std</fadetime>
+                    <texture>$INFO[Window(home).Property(game.art.discart)]</texture>
+                </control>
+                <control type="button" id="99838">
+                    <posx>0</posx>
+                    <posy>0</posy>
+                    <width>756</width>
+                    <height>756</height>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <label/>
+                    <onleft>99827</onleft>
+                    <onright>noop</onright>
+                    <onup>8000</onup>
+                    <ondown>8000</ondown>
+                    <onback>8000</onback>
+                </control>
+            </control>
+            </control>
+            <control type="grouplist">
+                <posx>0</posx>
+                <posy>918</posy>
+                <width>fullscreenWidth</width>
+                <height>6</height>
+                <orientation>horizontal</orientation>
+                <align>center</align>
+                <itemgap>10</itemgap>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.poster)) + Control.HasFocus(99831)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.poster)) + !Control.HasFocus(99831)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.back)) + Control.HasFocus(99832)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.back)) + !Control.HasFocus(99832)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.box3d)) + Control.HasFocus(99833)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.box3d)) + !Control.HasFocus(99833)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart)) + Control.HasFocus(99834)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart)) + !Control.HasFocus(99834)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart1)) + !String.IsEqual(Window(home).Property(game.art.fanart1),Window(home).Property(game.art.fanart)) + Control.HasFocus(99851)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart1)) + !String.IsEqual(Window(home).Property(game.art.fanart1),Window(home).Property(game.art.fanart)) + !Control.HasFocus(99851)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart2)) + !String.IsEqual(Window(home).Property(game.art.fanart2),Window(home).Property(game.art.fanart)) + Control.HasFocus(99852)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart2)) + !String.IsEqual(Window(home).Property(game.art.fanart2),Window(home).Property(game.art.fanart)) + !Control.HasFocus(99852)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart3)) + !String.IsEqual(Window(home).Property(game.art.fanart3),Window(home).Property(game.art.fanart)) + Control.HasFocus(99853)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart3)) + !String.IsEqual(Window(home).Property(game.art.fanart3),Window(home).Property(game.art.fanart)) + !Control.HasFocus(99853)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart4)) + !String.IsEqual(Window(home).Property(game.art.fanart4),Window(home).Property(game.art.fanart)) + Control.HasFocus(99854)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart4)) + !String.IsEqual(Window(home).Property(game.art.fanart4),Window(home).Property(game.art.fanart)) + !Control.HasFocus(99854)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart5)) + !String.IsEqual(Window(home).Property(game.art.fanart5),Window(home).Property(game.art.fanart)) + Control.HasFocus(99855)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart5)) + !String.IsEqual(Window(home).Property(game.art.fanart5),Window(home).Property(game.art.fanart)) + !Control.HasFocus(99855)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart6)) + !String.IsEqual(Window(home).Property(game.art.fanart6),Window(home).Property(game.art.fanart)) + Control.HasFocus(99856)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart6)) + !String.IsEqual(Window(home).Property(game.art.fanart6),Window(home).Property(game.art.fanart)) + !Control.HasFocus(99856)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart7)) + !String.IsEqual(Window(home).Property(game.art.fanart7),Window(home).Property(game.art.fanart)) + Control.HasFocus(99857)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart7)) + !String.IsEqual(Window(home).Property(game.art.fanart7),Window(home).Property(game.art.fanart)) + !Control.HasFocus(99857)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart8)) + !String.IsEqual(Window(home).Property(game.art.fanart8),Window(home).Property(game.art.fanart)) + Control.HasFocus(99858)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart8)) + !String.IsEqual(Window(home).Property(game.art.fanart8),Window(home).Property(game.art.fanart)) + !Control.HasFocus(99858)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart9)) + !String.IsEqual(Window(home).Property(game.art.fanart9),Window(home).Property(game.art.fanart)) + Control.HasFocus(99859)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.fanart9)) + !String.IsEqual(Window(home).Property(game.art.fanart9),Window(home).Property(game.art.fanart)) + !Control.HasFocus(99859)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.landscape)) + !String.IsEqual(Window(home).Property(game.art.landscape),Window(home).Property(game.art.fanart)) + !String.IsEqual(Window(home).Property(game.art.landscape),Window(home).Property(game.art.fanart1)) + Control.HasFocus(99835)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.landscape)) + !String.IsEqual(Window(home).Property(game.art.landscape),Window(home).Property(game.art.fanart)) + !String.IsEqual(Window(home).Property(game.art.landscape),Window(home).Property(game.art.fanart1)) + !Control.HasFocus(99835)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.mix)) + Control.HasFocus(99836)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.mix)) + !Control.HasFocus(99836)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.header)) + !String.IsEqual(Window(home).Property(game.art.header),Window(home).Property(game.art.fanart)) + !String.IsEqual(Window(home).Property(game.art.header),Window(home).Property(game.art.landscape)) + Control.HasFocus(99837)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.header)) + !String.IsEqual(Window(home).Property(game.art.header),Window(home).Property(game.art.fanart)) + !String.IsEqual(Window(home).Property(game.art.header),Window(home).Property(game.art.landscape)) + !Control.HasFocus(99837)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.discart)) + Control.HasFocus(99838)</visible>
+                    <width>40</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="image">
+                    <visible>!String.IsEmpty(Window(home).Property(game.art.discart)) + !Control.HasFocus(99838)</visible>
+                    <width>12</width>
+                    <height>6</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+            </control>
+        </control>
+
+        <!--details column-->
+        <control type="group">
+            <posx>1200</posx>
+            <posy>0</posy>
+            <animation type="WindowOpen">
+                <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
+                <effect type="slide" start="800" end="0" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
+            </animation>
+            <animation type="WindowClose">
+                <effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
+                <effect type="slide" start="0" end="900" time="anim-close" tween="sine" easing="inout"/>
+            </animation>
+            <animation type="Conditional" condition="![Control.HasFocus(8001) | Control.HasFocus(8002) | Control.HasFocus(61)]">
+                <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
+                <effect type="slide" start="0" end="900" time="anim-std" tween="sine" easing="inout"/>
+            </animation>
+            <control type="image">
+                <posx>0</posx>
+                <posy>0</posy>
+                <width>10-col</width>
+                <height>fullscreenHeight</height>
+                <texture>colors/black.png</texture>
+                <colordiffuse>scrimMedium</colordiffuse>
+            </control>
+            <control type="label">
+                <posx>24</posx>
+                <posy>48</posy>
+                <width>648</width>
+                <height>115</height>
+                <aligny>center</aligny>
+                <font>largeTitle</font>
+                <textcolor>textActive</textcolor>
+                <wrapmultiline>true</wrapmultiline>
+                <label>$INFO[Window(home).Property(game.title)]</label>
+            </control>
+            <!--details: only the ones the game has-->
+            <control type="panel">
+                <posx>12</posx>
+                <posy>180</posy>
+                <width>10-col</width>
+                <height>304</height>
+                <enable>false</enable>
+                <itemlayout width="5-col-gutter" height="76">
+                    <control type="label">
+                        <posx>12</posx>
+                        <posy>0</posy>
+                        <width>320</width>
+                        <font>itemSubTitle</font>
+                        <textcolor>highlightText</textcolor>
+                        <label>[B]$INFO[ListItem.Label][/B]</label>
+                    </control>
+                    <control type="label">
+                        <posx>12</posx>
+                        <posy>30</posy>
+                        <width>320</width>
+                        <font>itemSubTitle</font>
+                        <textcolor>textActive</textcolor>
+                        <label>[B]$INFO[ListItem.Label2][/B]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout/>
+                <content>
+                    <item>
+                        <visible>!String.IsEmpty(Window(home).Property(game.platform))</visible>
+                        <label>$LOCALIZE[31290]</label>
+                        <label2>$INFO[Window(home).Property(game.platform)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(home).Property(game.year))</visible>
+                        <label>$LOCALIZE[562]</label>
+                        <label2>$INFO[Window(home).Property(game.year)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(home).Property(game.genre))</visible>
+                        <label>$LOCALIZE[515]</label>
+                        <label2>$INFO[Window(home).Property(game.genre)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(home).Property(game.developer))</visible>
+                        <label>$LOCALIZE[31291]</label>
+                        <label2>$INFO[Window(home).Property(game.developer)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(home).Property(game.publisher))</visible>
+                        <label>$LOCALIZE[31292]</label>
+                        <label2>$INFO[Window(home).Property(game.publisher)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(home).Property(game.players))</visible>
+                        <label>$LOCALIZE[31293]</label>
+                        <label2>$INFO[Window(home).Property(game.players)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(home).Property(game.rating))</visible>
+                        <label>$LOCALIZE[563]</label>
+                        <label2>$INFO[Window(home).Property(game.rating)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(home).Property(game.lastplayed))</visible>
+                        <label>$LOCALIZE[568]</label>
+                        <label2>$INFO[Window(home).Property(game.lastplayed)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(home).Property(game.playtime))</visible>
+                        <label>$LOCALIZE[31294]</label>
+                        <label2>$INFO[Window(home).Property(game.playtime)]</label2>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(home).Property(game.playcount))</visible>
+                        <label>$LOCALIZE[567]</label>
+                        <label2>$INFO[Window(home).Property(game.playcount)]</label2>
+                    </item>
+                </content>
+            </control>
+            <control type="textbox">
+                <posx>24</posx>
+                <posy>500</posy>
+                <width>8-col</width>
+                <height>416</height>
+                <font>textbox</font>
+                <textcolor>textActive</textcolor>
+                <pagecontrol>61</pagecontrol>
+                <autoscroll>false</autoscroll>
+                <label fallback="31205">$INFO[Window(home).Property(game.plot)]</label>
+            </control>
+            <control type="scrollbar" id="61">
+                <posx>12r</posx>
+                <posy>528</posy>
+                <width>6</width>
+                <height>360</height>
+                <texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
+                <texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
+                <texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
+                <onleft>8000</onleft>
+                <ondown>8000</ondown>
+            </control>
+            <control type="grouplist" id="8000">
+                <posx>24</posx>
+                <posy>948</posy>
+                <width>10-col</width>
+                <height>2-row</height>
+                <orientation>horizontal</orientation>
+                <itemgap>12</itemgap>
+                <onup>61</onup>
+                <onleft condition="Control.IsVisible(99821)">SetFocus(99831)</onleft>
+                <onleft condition="Control.IsVisible(99822)">SetFocus(99832)</onleft>
+                <onleft condition="Control.IsVisible(99823)">SetFocus(99833)</onleft>
+                <onleft condition="!Control.IsVisible(99821) + !Control.IsVisible(99822) + !Control.IsVisible(99823)">99998</onleft>
+                <control type="button" id="8001">
+                    <width>4-col</width>
+                    <font>thumbTitle</font>
+                    <align>center</align>
+                    <textoffsetx>0</textoffsetx>
+                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
+                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
+                    <focusedcolor>focusText</focusedcolor>
+                    <label>208</label>
+                    <onclick>Dialog.Close(1120)</onclick>
+                    <onclick>RunPlugin($INFO[Window(home).Property(game.launch)])</onclick>
+                </control>
+                <control type="button" id="8002">
+                    <visible>!String.IsEmpty(Window(home).Property(game.togglefavourite))</visible>
+                    <width>5-col</width>
+                    <font>thumbTitle</font>
+                    <align>center</align>
+                    <textoffsetx>0</textoffsetx>
+                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
+                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
+                    <focusedcolor>focusText</focusedcolor>
+                    <label>$VAR[gameInfoFavouriteLabel]</label>
+                    <onclick>RunPlugin($INFO[Window(home).Property(game.togglefavourite)])</onclick>
+                    <onclick condition="String.IsEmpty(Window(home).Property(game.favourite))">SetProperty(game.favourite,true,home)</onclick>
+                    <onclick condition="!String.IsEmpty(Window(home).Property(game.favourite))">ClearProperty(game.favourite,home)</onclick>
+                </control>
+            </control>
+        </control>
+
+        <control type="label">
+            <posx>col-1-begin</posx>
+            <posy>1014</posy>
+            <width>24-col</width>
+            <height>1-row</height>
+            <align>center</align>
+            <font>smallStrong</font>
+            <textcolor>textSecondary</textcolor>
+            <label>$INFO[Window(home).Property(game.platform)]</label>
+            <visible>ControlGroup(99998).HasFocus</visible>
+        </control>
+    </controls>
+</window>

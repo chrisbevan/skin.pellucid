@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Game information (custom_gameInfo.xml, window 1120).
+    The games come from plugin.program.mygames, not the library, so Info copies the focused game's details
+    into Window(home) properties game.* and game.art.* and then opens the window.-->
+<includes>
+    <include name="gameInfoOpen">
+        <param name="container"/>
+        <definition>
+            <oninfo>SetProperty(game.title,$ESCINFO[Container($PARAM[container]).ListItem.Label],home)</oninfo>
+            <oninfo>SetProperty(game.platform,$ESCINFO[Container($PARAM[container]).ListItem.Property(platform)],home)</oninfo>
+            <oninfo>SetProperty(game.year,$ESCINFO[Container($PARAM[container]).ListItem.Property(year)],home)</oninfo>
+            <oninfo>SetProperty(game.plot,$ESCINFO[Container($PARAM[container]).ListItem.Property(plot)],home)</oninfo>
+            <oninfo>SetProperty(game.developer,$ESCINFO[Container($PARAM[container]).ListItem.Property(developer)],home)</oninfo>
+            <oninfo>SetProperty(game.publisher,$ESCINFO[Container($PARAM[container]).ListItem.Property(publisher)],home)</oninfo>
+            <oninfo>SetProperty(game.genre,$ESCINFO[Container($PARAM[container]).ListItem.Property(genre)],home)</oninfo>
+            <oninfo>SetProperty(game.players,$ESCINFO[Container($PARAM[container]).ListItem.Property(players)],home)</oninfo>
+            <oninfo>SetProperty(game.rating,$ESCINFO[Container($PARAM[container]).ListItem.Property(rating)],home)</oninfo>
+            <oninfo>SetProperty(game.playcount,$ESCINFO[Container($PARAM[container]).ListItem.Property(playcount)],home)</oninfo>
+            <oninfo>SetProperty(game.playtime,$ESCINFO[Container($PARAM[container]).ListItem.Property(playtime)],home)</oninfo>
+            <oninfo>SetProperty(game.lastplayed,$ESCINFO[Container($PARAM[container]).ListItem.Property(lastplayed)],home)</oninfo>
+            <oninfo>SetProperty(game.favourite,$ESCINFO[Container($PARAM[container]).ListItem.Property(favourite)],home)</oninfo>
+            <oninfo>SetProperty(game.launch,$ESCINFO[Container($PARAM[container]).ListItem.Property(launch)],home)</oninfo>
+            <oninfo>SetProperty(game.togglefavourite,$ESCINFO[Container($PARAM[container]).ListItem.Property(togglefavourite)],home)</oninfo>
+            <oninfo>SetProperty(game.source,$ESCINFO[Container($PARAM[container]).ListItem.Property(source)],home)</oninfo>
+            <oninfo>SetProperty(game.art.poster,$ESCINFO[Container($PARAM[container]).ListItem.Art(poster)],home)</oninfo>
+            <oninfo>SetProperty(game.art.fanart,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart)],home)</oninfo>
+            <oninfo>SetProperty(game.art.landscape,$ESCINFO[Container($PARAM[container]).ListItem.Art(landscape)],home)</oninfo>
+            <oninfo>SetProperty(game.art.clearlogo,$ESCINFO[Container($PARAM[container]).ListItem.Art(clearlogo)],home)</oninfo>
+            <oninfo>SetProperty(game.art.back,$ESCINFO[Container($PARAM[container]).ListItem.Art(back)],home)</oninfo>
+            <oninfo>SetProperty(game.art.box3d,$ESCINFO[Container($PARAM[container]).ListItem.Art(box3d)],home)</oninfo>
+            <oninfo>SetProperty(game.art.discart,$ESCINFO[Container($PARAM[container]).ListItem.Art(discart)],home)</oninfo>
+            <oninfo>SetProperty(game.art.mix,$ESCINFO[Container($PARAM[container]).ListItem.Art(mix)],home)</oninfo>
+            <oninfo>SetProperty(game.art.hero,$ESCINFO[Container($PARAM[container]).ListItem.Art(hero)],home)</oninfo>
+            <oninfo>SetProperty(game.art.header,$ESCINFO[Container($PARAM[container]).ListItem.Art(header)],home)</oninfo>
+            <oninfo>SetProperty(game.art.fanart1,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart1)],home)</oninfo>
+            <oninfo>SetProperty(game.art.fanart2,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart2)],home)</oninfo>
+            <oninfo>SetProperty(game.art.fanart3,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart3)],home)</oninfo>
+            <oninfo>SetProperty(game.art.fanart4,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart4)],home)</oninfo>
+            <oninfo>SetProperty(game.art.fanart5,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart5)],home)</oninfo>
+            <oninfo>SetProperty(game.art.fanart6,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart6)],home)</oninfo>
+            <oninfo>SetProperty(game.art.fanart7,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart7)],home)</oninfo>
+            <oninfo>SetProperty(game.art.fanart8,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart8)],home)</oninfo>
+            <oninfo>SetProperty(game.art.fanart9,$ESCINFO[Container($PARAM[container]).ListItem.Art(fanart9)],home)</oninfo>
+            <oninfo>ActivateWindow(1120)</oninfo>
+        </definition>
+    </include>
+</includes>

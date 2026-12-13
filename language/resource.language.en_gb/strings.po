@@ -495,3 +495,23 @@ msgstr ""
 msgctxt "#31288"
 msgid "Updated"
 msgstr ""
+
+msgctxt "#31290"
+msgid "Platform"
+msgstr ""
+
+msgctxt "#31291"
+msgid "Developer"
+msgstr ""
+
+msgctxt "#31292"
+msgid "Publisher"
+msgstr ""
+
+msgctxt "#31293"
+msgid "Players"
+msgstr ""
+
+msgctxt "#31294"
+msgid "Time played"
+msgstr ""
