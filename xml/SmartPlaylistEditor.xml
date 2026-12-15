@@ -15,19 +15,18 @@
                     <posy>-12</posy>
                     <width>888</width>
                     <height>22-row</height>
-                    <texture border="24">dialogBackground.png</texture>
-                    <border></border>
-                    <colordiffuse>overlay</colordiffuse>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
                     <aspectratio>stretch</aspectratio>
                 </control>
+                <!--accent edge beside the title (was a pink title bar)-->
                 <control type="image">
-                    <posx>0</posx>
-                    <posy>0</posy>
-                    <width>12-col</width>
-                    <height>2-row</height>
-                    <texture border="10">masks/menuTitle.png</texture>
+                    <posx>-12</posx>
+                    <posy>14</posy>
+                    <width>5</width>
+                    <height>44</height>
+                    <texture>colors/white.png</texture>
                     <colordiffuse>highlight</colordiffuse>
-                    <aspectratio>stretch</aspectratio>
                 </control>
                 <control type="label">
                     <posx>24</posx>
@@ -262,9 +261,9 @@
                         <align>center</align>
                         <textoffsetx>0</textoffsetx>
                         <width>3-col</width>
-                        <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
-                        <focusedcolor>textActive</focusedcolor>
+                        <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                        <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                        <focusedcolor>focusText</focusedcolor>
                     </control>
                     <control type="button" id="21">
                         <description>Cancel Button</description>
@@ -272,9 +271,9 @@
                         <align>center</align>
                         <textoffsetx>0</textoffsetx>
                         <width>3-col</width>
-                        <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
-                        <focusedcolor>textActive</focusedcolor>
+                        <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                        <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                        <focusedcolor>focusText</focusedcolor>
                     </control>
                 </control>
         

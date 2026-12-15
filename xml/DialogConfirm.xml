@@ -21,6 +21,16 @@
 	                <textcolor>textActive</textcolor>
 					<label>$INFO[System.Progressbar,,%]</label>
 				</control>
+			<!--progress bar (Kodi shows it only for progress dialogs)-->
+			<control type="progress" id="20">
+				<posx>0</posx>
+				<posy>-12</posy>
+				<width>8-col</width>
+				<height>6</height>
+				<texturebg colordiffuse="overlay">colors/white.png</texturebg>
+				<midtexture colordiffuse="highlight">colors/white.png</midtexture>
+				<info>System.Progressbar</info>
+			</control>
 			<!--text-->
             <control type="label" id="1">
                 <description>heading</description>
@@ -31,7 +41,6 @@
                 <height>2-row</height>
                 <wrapmultiline>true</wrapmultiline>
                 <font>confirmTitle</font>
-                <textcolor>highlightText</textcolor>
                 <textcolor>textActive</textcolor>
             </control>
             <control type="textbox" id="9">
@@ -51,7 +60,7 @@
                <posy>228</posy>
                <width>8-col</width>
                <height>8-row</height>
-               <itemgap>0</itemgap>
+               <itemgap>8</itemgap>
                <orientation>vertical</orientation>
                
                <control type="button" id="10">
@@ -59,27 +68,27 @@
                    <align>center</align>
                    <textoffsetx>0</textoffsetx>
                    <width>8-col</width>
-                   <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                   <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
-                   <focusedcolor>textActive</focusedcolor>
+                   <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                   <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                   <focusedcolor>focusText</focusedcolor>
                </control>
                <control type="button" id="11">
                      <description>Yes</description>
                      <align>center</align>
                      <textoffsetx>0</textoffsetx>
                      <width>8-col</width>
-                     <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                     <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
-                     <focusedcolor>textActive</focusedcolor>
+                     <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                     <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                     <focusedcolor>focusText</focusedcolor>
                  </control>
                <control type="button" id="12">
                    <description>Custom</description>
                    <align>center</align>
                    <textoffsetx>0</textoffsetx>
                    <width>8-col</width>
-                   <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                   <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
-                   <focusedcolor>textActive</focusedcolor>
+                   <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                   <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                   <focusedcolor>focusText</focusedcolor>
                </control>
            </control>
        </control>

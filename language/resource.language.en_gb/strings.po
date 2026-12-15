@@ -515,3 +515,83 @@ msgstr ""
 msgctxt "#31294"
 msgid "Time played"
 msgstr ""
+
+msgctxt "#31295"
+msgid "Home screen"
+msgstr ""
+
+msgctxt "#31296"
+msgid "Menus and screens"
+msgstr ""
+
+msgctxt "#31297"
+msgid "Performance"
+msgstr ""
+
+msgctxt "#31300"
+msgid "Choose a folder of images to show behind the home screen."
+msgstr ""
+
+msgctxt "#31301"
+msgid "Go back to the background images that come with the skin."
+msgstr ""
+
+msgctxt "#31302"
+msgid "Choose a folder of videos to play behind the home screen. Needs the Random Video add-on."
+msgstr ""
+
+msgctxt "#31303"
+msgid "Stop using background videos and go back to images."
+msgstr ""
+
+msgctxt "#31304"
+msgid "Open Movies straight to the full list, without the recently added row."
+msgstr ""
+
+msgctxt "#31305"
+msgid "Open TV shows straight to the full list, without the recently added row."
+msgstr ""
+
+msgctxt "#31306"
+msgid "Open Albums straight to the full list, without the recently added row."
+msgstr ""
+
+msgctxt "#31307"
+msgid "Put Exit at the top of the power menu, above Power off, Suspend and Reboot."
+msgstr ""
+
+msgctxt "#31308"
+msgid "Stop a playing video when you go back to the menus, instead of keeping it playing in a small window."
+msgstr ""
+
+msgctxt "#31309"
+msgid "Show only the main backdrop in information screens, not the extra backdrops."
+msgstr ""
+
+msgctxt "#31310"
+msgid "Turn off the slow pan and zoom on backgrounds to save processing power. Reloads the skin."
+msgstr ""
+
+msgctxt "#31311"
+msgid "Show the layout grid used to design the skin over every screen."
+msgstr ""
+
+msgctxt "#31312"
+msgid "Show each window's file name and ID in the corner of the screen."
+msgstr ""
+
+msgctxt "#31313"
+msgid "Reload the skin's files, for example after copying in changes."
+msgstr ""
+
+msgctxt "#31314"
+msgid "Backgrounds, home sections, menus and performance."
+msgstr ""
+
+msgctxt "#31315"
+msgid "Tools for working on the skin."
+msgstr ""
+
+msgctxt "#31322"
+msgid "Services"
+msgstr ""

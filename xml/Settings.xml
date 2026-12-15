@@ -10,24 +10,22 @@
             <posy>row-7-begin</posy>
             <!--animations-->
             <include>modalDialogInOutVertical</include>
+            <!--panel, with the accent edge beside the title (as the other dialogs)-->
             <control type="image">
                 <posx>-12</posx>
                 <posy>-12</posy>
                 <width>1324</width>
                 <height>504</height>
-                <texture border="24">dialogBackground.png</texture>
-                <border></border>
-                <colordiffuse>overlay</colordiffuse>
-                <aspectratio>stretch</aspectratio>
+                <texture border="16">UIControls/rounded.png</texture>
+                <colordiffuse>panel</colordiffuse>
             </control>
             <control type="image">
-                <posx>0</posx>
-                <posy>0</posy>
-                <width>18-col</width>
-                <height>2-row</height>
-                <texture border="10">masks/menuTitle.png</texture>
+                <posx>-12</posx>
+                <posy>14</posy>
+                <width>5</width>
+                <height>44</height>
+                <texture>colors/white.png</texture>
                 <colordiffuse>highlight</colordiffuse>
-                <aspectratio>stretch</aspectratio>
             </control>
             <control type="label">
                 <posx>24</posx>
@@ -53,9 +51,8 @@
                         <posy>18</posy>
                         <width>1-col</width>
                         <height>1-col</height>
-                        <aspectratio scalediffuse="false">strech</aspectratio>
-                        <texture border="0">masks/square.png</texture>
-                        <colordiffuse>scrimMedium</colordiffuse>
+                        <texture border="16">UIControls/rounded.png</texture>
+                        <colordiffuse>overlay</colordiffuse>
                     </control>
                     <control type="label">
                         <posx>0</posx>
@@ -95,9 +92,8 @@
                         <posy>18</posy>
                         <width>1-col</width>
                         <height>1-col</height>
-                        <aspectratio scalediffuse="false">stretch</aspectratio>
-                        <texture border="0">masks/square.png</texture>
-                        <colordiffuse>textActive</colordiffuse>
+                        <texture border="16">UIControls/rounded.png</texture>
+                        <colordiffuse>highlight</colordiffuse>
                     </control>
                     <control type="label">
                         <posx>0</posx>
@@ -107,7 +103,7 @@
                         <align>center</align>
                         <aligny>center</aligny>
                         <font>symbolLarge</font>
-                        <textcolor>ff222222</textcolor>
+                        <textcolor>focusText</textcolor>
                         <label>$INFO[ListItem.label2]</label>
                     </control>
                     <control type="label">
@@ -226,8 +222,11 @@
 				<posx>6-col</posx>
                 <posy>15-row</posy>
                 <width>6-col</width>
+				<height>52</height>
 				<align>center</align>
-				<texturenofocus>colors/offblack.png</texturenofocus>
+				<textoffsetx>0</textoffsetx>
+				<font>smallStrong</font>
+				<texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
 				<onclick>RunAddon(service.libreelec.settings)</onclick>
 				<onup>9000</onup>
 			</control>

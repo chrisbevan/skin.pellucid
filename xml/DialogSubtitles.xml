@@ -1,241 +1,245 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--Subtitle search. Centred panel in the dialog style: heading (Subtitles) with the accent edge and the playing
+    file under it; left: Manual search (160) and the subtitle services (150); right: status (140) and the results
+    (120, file name with language and rating on the right). Rows sit 24 px in from the panel and column edges.-->
 <window>
     <defaultcontrol>160</defaultcontrol>
     <controls>
         <control type="group" id="250">
-            <posx>col-3-begin</posx>
-            <posy>row-3-begin</posy>
-            <!--animations-->
-            <include>modalDialogInOutVertical</include>
-            <!--dialog background-->
+            <posx>240</posx>
+            <posy>114</posy>
+            <animation type="WindowOpen">
+                <effect type="fade" start="0" end="100" time="anim-std" tween="sine" easing="out"/>
+                <effect type="zoom" start="96" end="100" center="960,540" time="anim-std" tween="sine" easing="out"/>
+            </animation>
+            <animation type="WindowClose">
+                <effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
+            </animation>
             <control type="image">
-                <posx>-12</posx>
-                <posy>-12</posy>
-                <width>1464</width>
-                <height>23-row</height>
-                <texture border="24">dialogBackground.png</texture>
-                <colordiffuse>scrimMedium</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-			<control type="image">
                 <posx>0</posx>
                 <posy>0</posy>
-                <width>20-col</width>
-                <height>2-row</height>
-                <texture border="10">masks/menuTitle2.png</texture>
+                <width>1440</width>
+                <height>852</height>
+                <texture border="16">UIControls/rounded.png</texture>
+                <colordiffuse>panel</colordiffuse>
+            </control>
+            <control type="image">
+                <posx>0</posx>
+                <posy>24</posy>
+                <width>5</width>
+                <height>56</height>
+                <texture>colors/white.png</texture>
                 <colordiffuse>highlight</colordiffuse>
-                <aspectratio>stretch</aspectratio>
             </control>
-            <!--title-->
             <control type="label">
-                <posx>24</posx>
-                <posy>0</posy>
-                <width>20-col-gutter</width>
-                <height>2-row</height>
-                <font>dialogTitle</font>
-                <label>$LOCALIZE[287] - $INFO[Player.Filename]</label>
+                <posx>48</posx>
+                <posy>20</posy>
+                <width>1344</width>
+                <height>64</height>
+                <aligny>center</aligny>
+                <font>sectionTitle</font>
                 <textcolor>textActive</textcolor>
+                <label>$LOCALIZE[287]</label>
             </control>
-            <!-- ** Required ** Do not change <id>or<type>-->
-            <control type="group">
-                <!--options-->
-                <control type="label" id="140">
-                    <posx>col-4-begin</posx>
-                    <posy>84</posy>
-                    <width>12-col</width>
-                    <height>2-row</height>
-                    <aligny>center</aligny>
-                    <font>itemTitle</font>
-                    <textcolor>textActive</textcolor>
-                    <wrapmultiline>true</wrapmultiline>
-                </control>
-                <!--subtitle file selection-->
-                <control type="panel" id="120">
-                    <posx>4-col</posx>
-                    <posy>156</posy>
-                    <width>16-col</width>
-                    <height>19-row</height>
-                    <onleft>150</onleft>
-                    <onright>60</onright>
-                    <scrolltime tween="sine" easing="out">400</scrolltime>
-                    <pagecontrol>60</pagecontrol>
-                    <itemlayout width="16-col" height="2-row">
-                        <!--filename-->
-                        <control type="label">
-                            <posx>24</posx>
-                            <posy>0</posy>
-                            <width>12-col-gutter</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <font>itemTitle</font>
-                            <textcolor>textActive</textcolor>
-                            <selectedcolor>textActive</selectedcolor>
-                            <shadowcolor></shadowcolor>
-                            <info>ListItem.Label2</info>
-                        </control>
-                        <!--language / rating / sync / CC-->
-                        <control type="label">
-                            <posx>13-col</posx>
-                            <posy>0</posy>
-                            <width>3-col-gutter</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <font>itemSubTitle</font>
-                            <textcolor>textActive</textcolor>
-                            <selectedcolor>textActive</selectedcolor>
-                            <shadowcolor></shadowcolor>
-                            <label>$INFO[ListItem.Label] - $INFO[ListItem.ActualIcon]*</label>
-                        </control>
-                    </itemlayout>
-                    <focusedlayout width="16-col" height="2-row">
-                        <control type="image">
-                            <posx>0</posx>
-                            <posy>0</posy>
-                            <width>16-col</width>
-                            <height>2-row</height>
-                            <aspectratio>stretch</aspectratio>
-                            <texture border="16">UIControls/rounded.png</texture>
-                            <bordersize>0</bordersize>
-                            <colordiffuse>highlight</colordiffuse>
-                        </control>
-                        <!--filename-->
-                        <control type="label">
-                            <posx>24</posx>
-                            <posy>0</posy>
-                            <width>12-col-gutter</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <font>itemTitleFocus</font>
-                            <textcolor>focusText</textcolor>
-                            <selectedcolor>focusText</selectedcolor>
-                            <shadowcolor></shadowcolor>
-                            <info>ListItem.Label2</info>
-                        </control>
-                        <!--language / rating / sync / CC-->
-                        <control type="label">
-                            <posx>13-col</posx>
-                            <posy>0</posy>
-                            <width>3-col-gutter</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <font>itemSubTitle</font>
-                            <textcolor>focusText</textcolor>
-                            <selectedcolor>focusText</selectedcolor>
-                            <shadowcolor></shadowcolor>
-                            <label>$INFO[ListItem.Label] - $INFO[ListItem.ActualIcon]*</label>
-                        </control>
-                    </focusedlayout>
-                </control>
-                <!--page scrollbar-->
-                <control type="group" id="8000">
-                    <visible>Control.IsVisible(60)</visible>
-                    <animation effect="fade" start="100" end="70" time="anim-fast" condition="!controlgroup(8000).hasfocus" tween="sine" easing="inout">conditional</animation>
-                    <control type="scrollbar" id="60">
-                        <right>3-col</right>
-                        <posy>2-row</posy>
-                        <height>21-row</height>
-                        <onleft>120</onleft>
-                    </control>
-                </control>
-            </control>
-            <!--manual search button-->
-            <control type="button" id="160">
+            <control type="label">
+                <posx>48</posx>
                 <posy>84</posy>
-                <width>4-col</width>
+                <width>1344</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>itemSubTitle</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$INFO[Player.Filename]</label>
+            </control>
+            <!--left: manual search and services-->
+            <control type="button" id="160">
+                <posx>24</posx>
+                <posy>148</posy>
+                <width>376</width>
+                <height>64</height>
+                <textoffsetx>24</textoffsetx>
+                <aligny>center</aligny>
+                <font>buttonTitle</font>
+                <textcolor>textActive</textcolor>
+                <focusedcolor>focusText</focusedcolor>
+                <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
                 <label>31134</label>
+                <onup>noop</onup>
+                <onleft>noop</onleft>
                 <ondown>150</ondown>
                 <onright>120</onright>
-                <textoffsetx>24</textoffsetx>
             </control>
-            <!--subtitle service choice-->
-            <control type="group">
-                <control type="list" id="150">
-                    <posx>0</posx>
-                    <posy>168</posy>
-                    <width>4-col</width>
-                    <height>11-row</height>
-                    <onright>120</onright>
-                    <onup>160</onup>
-                    <scrolltime tween="sine" easing="out">400</scrolltime>
-                    <itemlayout width="4-col" height="84">
+            <control type="label">
+                <posx>48</posx>
+                <posy>236</posy>
+                <width>328</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>caption</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$LOCALIZE[31322]</label>
+            </control>
+            <control type="list" id="150">
+                <posx>24</posx>
+                <posy>276</posy>
+                <width>376</width>
+                <height>544</height>
+                <scrolltime tween="sine" easing="out">200</scrolltime>
+                <onup>160</onup>
+                <onleft>noop</onleft>
+                <onright>120</onright>
+                <ondown>noop</ondown>
+                <itemlayout width="376" height="68">
                         <control type="label">
                             <posx>24</posx>
                             <posy>0</posy>
-                            <width>252</width>
-                            <height>2-row</height>
+                            <width>328</width>
+                            <height>64</height>
                             <aligny>center</aligny>
                             <font>buttonTitle</font>
                             <textcolor>textActive</textcolor>
-                            <selectedcolor>textActive</selectedcolor>
-                            <shadowcolor></shadowcolor>
-                            <info>ListItem.Label</info>
-                            <visible>!ListItem.property(man)</visible>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                </itemlayout>
+                <focusedlayout width="376" height="68">
+                        <control type="image">
+                            <visible>Control.HasFocus(150)</visible>
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>376</width>
+                            <height>64</height>
+                            <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <visible>!Control.HasFocus(150)</visible>
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>376</width>
+                            <height>64</height>
+                            <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>overlay</colordiffuse>
                         </control>
                         <control type="label">
                             <posx>24</posx>
                             <posy>0</posy>
-                            <width>4-col-gutter</width>
-                            <height>2-row</height>
+                            <width>328</width>
+                            <height>64</height>
+                            <aligny>center</aligny>
+                            <font>buttonTitle</font>
+                            <textcolor>focusText</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                </focusedlayout>
+            </control>
+            <!--divider between the columns-->
+            <control type="image">
+                <posx>423</posx>
+                <posy>148</posy>
+                <width>2</width>
+                <height>656</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <!--right: status and results-->
+            <control type="label" id="140">
+                <posx>472</posx>
+                <posy>148</posy>
+                <width>920</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>itemSubTitle</font>
+                <textcolor>textSecondary</textcolor>
+            </control>
+            <control type="list" id="120">
+                <posx>448</posx>
+                <posy>192</posy>
+                <width>968</width>
+                <height>612</height>
+                <pagecontrol>60</pagecontrol>
+                <scrolltime tween="sine" easing="out">200</scrolltime>
+                <onup>noop</onup>
+                <onleft>150</onleft>
+                <onright>60</onright>
+                <ondown>noop</ondown>
+                <itemlayout width="968" height="68">
+                        <control type="label">
+                            <posx>24</posx>
+                            <posy>0</posy>
+                            <width>636</width>
+                            <height>64</height>
                             <aligny>center</aligny>
                             <font>buttonTitle</font>
                             <textcolor>textActive</textcolor>
-                            <selectedcolor>textActive</selectedcolor>
-                            <shadowcolor></shadowcolor>
-                            <info>ListItem.Label</info>
-                            <visible>ListItem.property(man)</visible>
-                        </control>
-                    </itemlayout>
-                    <focusedlayout width="4-col" height="84">
-                        <control type="image">
-                            <visible>control.hasfocus(150)</visible>
-                            <posx>0</posx>
-                            <posy>0</posy>
-                            <width>4-col</width>
-                            <height>2-row</height>
-                            <aspectratio>stretch</aspectratio>
-                            <texture border="16">UIControls/rounded.png</texture>
-                            <bordersize>0</bordersize>
-                            <colordiffuse>ffFFFFFF</colordiffuse>
-                        </control>
-                        <control type="image">
-                            <visible>!control.hasfocus(150)</visible>
-                            <posx>0</posx>
-                            <posy>0</posy>
-                            <width>4-col</width>
-                            <height>2-row</height>
-                            <aspectratio>stretch</aspectratio>
-                            <texture border="16">UIControls/rounded.png</texture>
-                            <bordersize>0</bordersize>
-                            <colordiffuse>aaFFFFFF</colordiffuse>
+                            <label>$INFO[ListItem.Label2]</label>
                         </control>
                         <control type="label">
-                            <posx>12</posx>
+                            <posx>684</posx>
                             <posy>0</posy>
-                            <width>252</width>
-                            <height>2-row</height>
+                            <width>260</width>
+                            <height>64</height>
+                            <align>right</align>
+                            <aligny>center</aligny>
+                            <font>buttonTitle</font>
+                            <textcolor>textSecondary</textcolor>
+                            <label>$INFO[ListItem.Label]$INFO[ListItem.ActualIcon,  ·  ,/5]</label>
+                        </control>
+                </itemlayout>
+                <focusedlayout width="968" height="68">
+                        <control type="image">
+                            <visible>Control.HasFocus(120)</visible>
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>968</width>
+                            <height>64</height>
+                            <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <visible>!Control.HasFocus(120)</visible>
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>968</width>
+                            <height>64</height>
+                            <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>overlay</colordiffuse>
+                        </control>
+                        <control type="label">
+                            <posx>24</posx>
+                            <posy>0</posy>
+                            <width>636</width>
+                            <height>64</height>
                             <aligny>center</aligny>
                             <font>buttonTitle</font>
                             <textcolor>focusText</textcolor>
-                            <selectedcolor>focusText</selectedcolor>
-                            <shadowcolor></shadowcolor>
-                            <info>ListItem.Label</info>
-                            <visible>!ListItem.property(man)</visible>
+                            <label>$INFO[ListItem.Label2]</label>
                         </control>
                         <control type="label">
-                            <posx>12</posx>
+                            <posx>684</posx>
                             <posy>0</posy>
-                            <width>252</width>
-                            <height>2-row</height>
+                            <width>260</width>
+                            <height>64</height>
+                            <align>right</align>
                             <aligny>center</aligny>
                             <font>buttonTitle</font>
                             <textcolor>focusText</textcolor>
-                            <selectedcolor>focusText</selectedcolor>
-                            <shadowcolor></shadowcolor>
-                            <info>ListItem.Label</info>
-                            <visible>ListItem.property(man)</visible>
+                            <label>$INFO[ListItem.Label]$INFO[ListItem.ActualIcon,  ·  ,/5]</label>
                         </control>
-                    </focusedlayout>
-                </control>
+                </focusedlayout>
+            </control>
+            <control type="scrollbar" id="60">
+                <posx>1425</posx>
+                <posy>378</posy>
+                <width>6</width>
+                <height>240</height>
+                <texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
+                <texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
+                <texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
+                <onleft>120</onleft>
+                <onright>noop</onright>
+                <onup>noop</onup>
+                <ondown>noop</ondown>
             </control>
         </control>
         <!--debugging-->

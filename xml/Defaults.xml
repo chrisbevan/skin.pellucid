@@ -206,10 +206,11 @@
         <righttexture></righttexture>
         <overlaytexture></overlaytexture>
     </default>
+    <!--flat thin scrollbar, as in the settings and info dialogs: faint track, grey bar, pink when focused-->
     <default type="scrollbar">
-        <width>12</width>
-        <texturesliderbar></texturesliderbar>
-        <texturesliderbackground colordiffuse="overlay">colors/black.png</texturesliderbackground>
+        <width>6</width>
+        <texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
+        <texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
         <texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
         <showonepage>false</showonepage>
         <orientation>vertical</orientation>

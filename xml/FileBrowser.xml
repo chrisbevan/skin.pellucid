@@ -1,147 +1,151 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--File browser (choose a folder or file). Centred panel in the dialog style: heading (411) with the accent edge,
+    current path (412) under it, list (450) in the settings row style, buttons New folder (415), Cancel (414) and
+    OK (413) along the bottom right. Rows sit 24 px in from the panel edges so their text lines up with the
+    heading and buttons (48 px in).-->
 <window>
     <defaultcontrol always="true">450</defaultcontrol>
-
     <include>fadeInOut</include>
     <controls>
-        <!--background-->
         <include>globalBackground</include>
-
-        <!--file list-->
         <control type="group">
-            <posx>col-6-begin</posx>
-            <posy>row-3-begin</posy>
-            <!--animations-->
-            <include>modalDialogInOutVertical</include>
+            <posx>456</posx>
+            <posy>138</posy>
+            <animation type="WindowOpen">
+                <effect type="zoom" start="96" end="100" center="960,540" time="anim-std" tween="sine" easing="out"/>
+            </animation>
             <control type="image">
-                <posx>-12</posx>
-                <posy>-12</posy>
-                <width>1178</width>
-                <height>792</height>
-                <texture border="24">dialogBackground.png</texture>
-                <colordiffuse>overlay</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-			<control type="image">
                 <posx>0</posx>
                 <posy>0</posy>
-                <width>16-col</width>
-                <height>2-row</height>
-                <texture border="10">masks/menuTitle2.png</texture>
+                <width>1008</width>
+                <height>804</height>
+                <texture border="16">UIControls/rounded.png</texture>
+                <colordiffuse>panel</colordiffuse>
+            </control>
+            <control type="image">
+                <posx>0</posx>
+                <posy>24</posy>
+                <width>5</width>
+                <height>56</height>
+                <texture>colors/white.png</texture>
                 <colordiffuse>highlight</colordiffuse>
-                <aspectratio>stretch</aspectratio>
             </control>
             <control type="label" id="411">
-                <posx>24</posx>
-                <posy>0</posy>
-                <width>16-col-gutter</width>
-                <height>2-row</height>
+                <posx>48</posx>
+                <posy>20</posy>
+                <width>912</width>
+                <height>64</height>
                 <aligny>center</aligny>
-                <font>dialogTitle</font>
-                <label>10126</label>
+                <font>sectionTitle</font>
                 <textcolor>textActive</textcolor>
-                <shadowcolor></shadowcolor>
+                <label>10126</label>
             </control>
-			<!--page scrollbar-->
-            <control type="group" id="8000">
-                <visible>Control.IsVisible(60)</visible>
-                <animation effect="fade" start="100" end="0" time="anim-fast" condition="!controlgroup(8000).hasfocus" tween="sine" easing="inout">conditional</animation>
-                <control type="scrollbar" id="60">
-                    <posx>-36</posx>
-                    <posy>6-row</posy>
-                    <height>11-row</height>
-                    <onright>450</onright>
-                    <onback>450</onback>
-                </control>
+            <control type="label" id="412">
+                <posx>48</posx>
+                <posy>84</posy>
+                <width>912</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>itemSubTitle</font>
+                <textcolor>textSecondary</textcolor>
+                <label/>
             </control>
-            <control type="panel" id="450">
-                <posx>0</posx>
-                <posy>76</posy>
-                <width>12-col</width>
-                <height>19-row</height>
-                <onright>9000</onright>
-				<onleft>60</onleft>
-				<pagecontrol>60</pagecontrol>
-                <itemlayout height="84" width="12-col">
-                    <control type="label">
-                        <visible>ListItem.IsSelected</visible>
-                        <posx>0</posx>
-                        <posy>3</posy>
-                        <width>66</width>
-                        <height>66</height>
-                        <align>center</align>
-                        <aligny>center</aligny>
-                        <font>symbolLarge</font>
-                        <textcolor>textActive</textcolor>
-                        <selectedcolor>textActive</selectedcolor>
-                        <label>✓</label>
-                    </control>
-                    <control type="label">
-                        <posx>1-col</posx>
-                        <posy>0</posy>
-                        <width>11-col-gutter</width>
-                        <height>2-row</height>
-                        <aligny>center</aligny>
-                        <font>itemTitle</font>
-                        <textcolor>textActive</textcolor>
-                        <shadowcolor></shadowcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
+            <!--list-->
+            <control type="list" id="450">
+                <posx>24</posx>
+                <posy>140</posy>
+                <width>960</width>
+                <height>544</height>
+                <pagecontrol>60</pagecontrol>
+                <scrolltime tween="sine" easing="out">200</scrolltime>
+                <onup>noop</onup>
+                <onleft>noop</onleft>
+                <onright>60</onright>
+                <ondown>9000</ondown>
+                <itemlayout width="960" height="68">
+                    <include content="settingsListRow">
+                        <param name="list" value="450"/>
+                        <param name="width" value="960"/>
+                        <param name="label2" value=""/>
+                        <param name="labelwidth" value="912"/>
+                    </include>
                 </itemlayout>
-                <focusedlayout height="84" width="12-col">
-                    <control type="image">
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>12-col</width>
-                        <height>69</height>
-                        <aspectratio>stretch</aspectratio>
-                        <texture border="16">UIControls/rounded.png</texture>
-                        <bordersize>0</bordersize>
-                        <colordiffuse>highlight</colordiffuse>
-                    </control>
-                    <control type="label">
-                        <visible>ListItem.IsSelected</visible>
-                        <posx>0</posx>
-                        <posy>3</posy>
-                        <width>66</width>
-                        <height>66</height>
-                        <align>center</align>
-                        <aligny>center</aligny>
-                        <font>symbolLarge</font>
-                        <textcolor>focusText</textcolor>
-                        <selectedcolor>focusText</selectedcolor>
-                        <shadowcolor></shadowcolor>
-                        <label>✓</label>
-                    </control>
-                    <control type="label">
-                        <posx>1-col</posx>
-                        <posy>0</posy>
-                        <width>11-col-gutter</width>
-                        <height>2-row</height>
-                        <aligny>center</aligny>
-                        <font>itemTitleFocus</font>
-                        <textcolor>focusText</textcolor>
-                        <selectedcolor>focusText</selectedcolor>
-                        <shadowcolor></shadowcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
+                <focusedlayout width="960" height="68">
+                    <include content="settingsListRow">
+                        <param name="list" value="450"/>
+                        <param name="focused" value="true"/>
+                        <param name="width" value="960"/>
+                        <param name="label2" value=""/>
+                        <param name="labelwidth" value="912"/>
+                    </include>
                 </focusedlayout>
             </control>
-            <!--OK / Cancel / New folder buttons-->
-            <control type="grouplist" id="9000">
-                <posx>12-col</posx>
-                <posy>76</posy>
-                <width>4-col</width>
-                <height>10-row</height>
-                <orientation>vertical</orientation>
+            <control type="scrollbar" id="60">
+                <posx>993</posx>
+                <posy>292</posy>
+                <width>6</width>
+                <height>240</height>
+                <texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
+                <texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
+                <texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
                 <onleft>450</onleft>
-                <control type="button" id="413">
-                    <description>OK</description>
-                    <label>OK</label>
-                </control>
+                <onright>noop</onright>
+                <onup>noop</onup>
+                <ondown>9000</ondown>
+            </control>
+            <!--buttons-->
+            <control type="grouplist" id="9000">
+                <posx>48</posx>
+                <posy>712</posy>
+                <width>912</width>
+                <height>52</height>
+                <orientation>horizontal</orientation>
+                <align>right</align>
+                <itemgap>12</itemgap>
+                <onup>450</onup>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
                 <control type="button" id="415">
                     <description>New folder</description>
+                    <width min="176">auto</width>
+                    <height>52</height>
+                    <align>center</align>
+                    <textoffsetx>28</textoffsetx>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <disabledcolor>textDisabled</disabledcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
                     <label>$LOCALIZE[119]</label>
+                </control>
+                <control type="button" id="414">
+                    <description>Cancel</description>
+                    <width min="176">auto</width>
+                    <height>52</height>
+                    <align>center</align>
+                    <textoffsetx>28</textoffsetx>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <disabledcolor>textDisabled</disabledcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <label>$LOCALIZE[222]</label>
+                </control>
+                <control type="button" id="413">
+                    <description>OK</description>
+                    <width min="176">auto</width>
+                    <height>52</height>
+                    <align>center</align>
+                    <textoffsetx>28</textoffsetx>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <disabledcolor>textDisabled</disabledcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <label>$LOCALIZE[186]</label>
                 </control>
             </control>
         </control>

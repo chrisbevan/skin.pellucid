@@ -46,8 +46,8 @@
                         <posy>0</posy>
                         <width>252</width>
                         <font>itemSubTitle</font>
-                        <textcolor>highlightText</textcolor>
-                        <label>[B]$INFO[ListItem.label][/B]</label>
+                        <textcolor>textSecondary</textcolor>
+                        <label>$INFO[ListItem.label]</label>
                         <shadowcolor></shadowcolor>
                     </control>
                     <control type="label">
@@ -146,9 +146,9 @@
                     <font>thumbTitle</font>
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
-                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                    <focusedcolor>textActive</focusedcolor>
+                    <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                    <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                    <focusedcolor>focusText</focusedcolor>
                     <label>208</label>
                 </control>
                 <control type="button" id="11">
@@ -157,118 +157,187 @@
                     <font>thumbTitle</font>
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
-                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                    <focusedcolor>textActive</focusedcolor>
+                    <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                    <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                    <focusedcolor>focusText</focusedcolor>
                     <label>20410</label>
                 </control>
             </control>
         </control>
     </include>
     <include name="videoInfoEpisode">
-        <!--content is tvshow episode or content is from a plugin-->
+        <!--episodes and plugin items: centred panel with the episode still (or a placeholder), title, duration,
+            file name, plot and Play-->
         <control type="group">
             <visible>String.Contains(Container.folderpath,plugin) | container.content(episodes)</visible>
-            <!--animations-->
-            <include>modalDialogInOut</include>
-            <!--thumbnail if available-->
-            <control type="group">
-                <posx>col-7-begin</posx>
-                <posy>row-1-begin</posy>
-                <control type="image">
-                    <posx>0</posx>
-                    <posy>0</posy>
-                    <width>12-col</width>
-                    <height>486</height>
-                    <aspectratio aligny="top">stretch</aspectratio>
-                    <texture fallback="colors/black.png" diffuse="masks/episodeThumb.png">$INFO[Listitem.thumb]</texture>
-                </control>
+            <posx>360</posx>
+            <posy>215</posy>
+            <animation type="WindowOpen">
+                <effect type="fade" start="0" end="100" time="anim-std" tween="sine" easing="out"/>
+                <effect type="zoom" start="96" end="100" center="960,540" time="anim-std" tween="sine" easing="out"/>
+            </animation>
+            <control type="image">
+                <posx>0</posx>
+                <posy>0</posy>
+                <width>1200</width>
+                <height>650</height>
+                <texture border="16">UIControls/rounded.png</texture>
+                <colordiffuse>panel</colordiffuse>
             </control>
-            <!--content-->
-            <control type="group">
-                <posx>col-7-begin</posx>
-                <posy>row-15-begin</posy>
-                <!--titles-->
-                <control type="label">
-                    <description>Episode title</description>
-                    <posx>0</posx>
-                    <posy>2-row</posy>
-                    <width>11-col</width>
-                    <height>2-row</height>
-                    <align>left</align>
-                    <aligny>center</aligny>
-                    <font>largeTitle</font>
+            <control type="image">
+                <posx>0</posx>
+                <posy>48</posy>
+                <width>5</width>
+                <height>56</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <!--episode still; a quiet tile with a TV glyph when there isn't one-->
+            <control type="image">
+                <posx>48</posx>
+                <posy>48</posy>
+                <width>480</width>
+                <height>270</height>
+                <texture diffuse="masks/thumb16x9.png">colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <control type="label">
+                <visible>String.IsEmpty(ListItem.Thumb)</visible>
+                <posx>48</posx>
+                <posy>48</posy>
+                <width>480</width>
+                <height>270</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>symbolVeryLarge</font>
+                <textcolor>cardDim</textcolor>
+                <label></label>
+            </control>
+            <control type="image">
+                <posx>48</posx>
+                <posy>48</posy>
+                <width>480</width>
+                <height>270</height>
+                <aspectratio>scale</aspectratio>
+                <fadetime>anim-focus</fadetime>
+                <texture diffuse="masks/thumb16x9.png" background="true">$INFO[ListItem.Thumb]</texture>
+            </control>
+            <!--title, duration, file-->
+            <control type="label">
+                <posx>576</posx>
+                <posy>40</posy>
+                <width>576</width>
+                <height>104</height>
+                <aligny>center</aligny>
+                <font>sectionTitle</font>
+                <textcolor>textActive</textcolor>
+                <wrapmultiline>true</wrapmultiline>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+                <posx>576</posx>
+                <posy>164</posy>
+                <width>576</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>caption</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$LOCALIZE[180]</label>
+            </control>
+            <control type="label">
+                <posx>576</posx>
+                <posy>196</posy>
+                <width>576</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>itemSubTitle</font>
+                <textcolor>textActive</textcolor>
+                <label fallback="13205">$VAR[pvrInfoDuration]</label>
+            </control>
+            <control type="label">
+                <visible>!String.IsEmpty(ListItem.FileName)</visible>
+                <posx>576</posx>
+                <posy>250</posy>
+                <width>576</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>caption</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$LOCALIZE[31285]</label>
+            </control>
+            <control type="label">
+                <posx>576</posx>
+                <posy>282</posy>
+                <width>576</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>itemSubTitle</font>
+                <textcolor>textActive</textcolor>
+                <label>$INFO[ListItem.FileName]</label>
+            </control>
+            <control type="image">
+                <posx>48</posx>
+                <posy>342</posy>
+                <width>1104</width>
+                <height>2</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <!--plot-->
+            <control type="textbox">
+                <posx>48</posx>
+                <posy>366</posy>
+                <width>1104</width>
+                <height>160</height>
+                <font>textbox</font>
+                <textcolor>textSecondary</textcolor>
+                <label fallback="31205">$INFO[ListItem.Plot]</label>
+                <autoscroll>false</autoscroll>
+                <pagecontrol>62</pagecontrol>
+            </control>
+            <control type="scrollbar" id="62">
+                <posx>1173</posx>
+                <posy>386</posy>
+                <width>6</width>
+                <height>120</height>
+                <texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
+                <texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
+                <texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
+                <onup>noop</onup>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <ondown>8000</ondown>
+            </control>
+            <!--buttons-->
+            <control type="grouplist" id="8000">
+                <posx>48</posx>
+                <posy>558</posy>
+                <width>1104</width>
+                <height>52</height>
+                <orientation>horizontal</orientation>
+                <align>right</align>
+                <itemgap>12</itemgap>
+                <onup>62</onup>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <control type="button" id="8">
+                    <description>Play</description>
+                    <width min="176">auto</width>
+                    <height>52</height>
+                    <align>center</align>
+                    <textoffsetx>28</textoffsetx>
+                    <font>smallStrong</font>
                     <textcolor>textActive</textcolor>
-                    <shadowcolor></shadowcolor>
-                    <label>$INFO[ListItem.Label]</label>
-                    <wrapmultiline>true</wrapmultiline>
-                </control>
-                <control type="grouplist">
-                    <posx>0</posx>
-                    <posy>-20</posy>
-                    <width>12-col</width>
-                    <orientation>horizontal</orientation>
-                    <control type="label">
-                        <width>36</width>
-                        <height>2-row</height>
-                        <aligny>center</aligny>
-                        <font>symbolLarge</font>
-                        <textcolor>textActive</textcolor>
-                        <label></label>
-                    </control>
-                    <control type="label">
-                        <width>11-col</width>
-                        <height>2-row</height>
-                        <aligny>center</aligny>
-                        <font>itemTitle</font>
-                        <textcolor>textActive</textcolor>
-                        <label fallback="13205">$INFO[ListItem.duration(H)]hr $INFO[ListItem.duration(MM)]min    [COLOR textSecondary]$INFO[listitem.filename][/COLOR]</label>
-                    </control>
-                </control>
-                <!--synopsis-->
-                <control type="textbox">
-                    <posx>0</posx>
-                    <posy>5-row</posy>
-                    <font>textbox</font>
-                    <width>12-col-gutter</width>
-                    <align>left</align>
-                    <textcolor>textActive</textcolor>
-                    <shadowcolor></shadowcolor>
-                    <height>160</height>
-                    <label fallback="31205">$INFO[ListItem.plot]</label>
-                    <autoscroll>false</autoscroll>
-                    <pagecontrol>62</pagecontrol>
-                </control>
-                <control type="scrollbar" id="62">
-                    <posx>-36</posx>
-                    <posy>186</posy>
-                    <height>4-row</height>
-                    <ondown>8000</ondown>
-                </control>
-                <!--dialog controls-->
-                <control type="grouplist" id="8000">
-                    <posx>0</posx>
-                    <posy>11-row</posy>
-                    <width>12-col</width>
-                    <height>2-row</height>
-                    <orientation>horizontal</orientation>
-                
-                    <control type="button" id="8">
-                        <description>Play</description>
-                        <align>center</align>
-                        <textoffsetx>0</textoffsetx>
-                        <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                        <focusedcolor>textActive</focusedcolor>
-                        <label>208</label>
-                    </control>
-                    
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <label>208</label>
                 </control>
             </control>
         </control>
     </include>
     <include name="musicInfoArtist">
-		<!--content is artist-->
+		<!--side panel in the video OSD style: full height, slides in from the right, soft shadow on its left edge-->
 		<control type="group">
 			<visible>container.content(artists)</visible>
 			<posx>1200</posx>
@@ -282,126 +351,171 @@
 				<effect type="slide" start="0" end="900" time="anim-close" tween="sine" easing="inout"/>
 			</animation>
 			<control type="image">
-				<posx>0</posx>
+				<posx>-48</posx>
 				<posy>0</posy>
-				<width>10-col</width>
+				<width>48</width>
 				<height>fullscreenHeight</height>
-				<texture>colors/black.png</texture>
-				<colordiffuse>scrimMedium</colordiffuse>
+				<texture flipx="true">gradients/left.png</texture>
+				<colordiffuse>99FFFFFF</colordiffuse>
 				<aspectratio>stretch</aspectratio>
 			</control>
-			<!--content description-->
-			<control type="label">
-				<posx>24</posx>
-				<posy>66</posy>
-				<width>7-col</width>
-				<align>left</align>
-				<height>115</height>
-				<aligny>center</aligny>
-				<font>largeTitle</font>
-				<textcolor>textActive</textcolor>
-				<label>$INFO[listitem.artist]</label>
-				<wrapmultiline>true</wrapmultiline>
+			<control type="image">
+				<posx>0</posx>
+				<posy>0</posy>
+				<width>720</width>
+				<height>fullscreenHeight</height>
+				<texture>colors/white.png</texture>
+				<colordiffuse>panel</colordiffuse>
 			</control>
-			<!--synopsis-->
-			<control type="textbox">
-				<posx>24</posx>
-				<posy>row-9-begin</posy>
-				<font>textbox</font>
-				<width>8-col</width>
-				<align>left</align>
-				<textcolor>textActive</textcolor>
-				<height>612</height>
-				<label fallback="31205">$INFO[ListItem.Property(Artist_Description)]</label>
-				<autoscroll>false</autoscroll>
-				<pagecontrol>61</pagecontrol>
+			<control type="group">
+				<posx>48</posx>
+				<posy>0</posy>
+				<!--artist name-->
+				<control type="label">
+					<posx>0</posx>
+					<posy>54</posy>
+					<width>624</width>
+					<height>174</height>
+					<aligny>top</aligny>
+					<font>largeTitle2</font>
+					<textcolor>textActive</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$INFO[ListItem.Artist]</label>
+				</control>
+				<control type="image">
+					<posx>0</posx>
+					<posy>250</posy>
+					<width>624</width>
+					<height>2</height>
+					<texture>colors/white.png</texture>
+					<colordiffuse>overlay</colordiffuse>
+				</control>
+				<control type="label">
+					<posx>0</posx>
+					<posy>274</posy>
+					<width>300</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>caption</font>
+					<textcolor>textSecondary</textcolor>
+					<label>$LOCALIZE[21894]</label>
+				</control>
+				<control type="label">
+					<posx>0</posx>
+					<posy>308</posy>
+					<width>300</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>itemTitle</font>
+					<textcolor>textActive</textcolor>
+					<label fallback="31253">$INFO[ListItem.Property(Artist_Formed)]</label>
+				</control>
+				<control type="label">
+					<posx>324</posx>
+					<posy>274</posy>
+					<width>300</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>caption</font>
+					<textcolor>textSecondary</textcolor>
+					<label>$LOCALIZE[515]</label>
+				</control>
+				<control type="label">
+					<posx>324</posx>
+					<posy>308</posy>
+					<width>300</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>itemTitle</font>
+					<textcolor>textActive</textcolor>
+					<label fallback="31253">$INFO[ListItem.Property(Artist_Genre)]</label>
+				</control>
+				<control type="image">
+					<posx>0</posx>
+					<posy>368</posy>
+					<width>624</width>
+					<height>2</height>
+					<texture>colors/white.png</texture>
+					<colordiffuse>overlay</colordiffuse>
+				</control>
+				<!--description-->
+				<control type="textbox">
+					<posx>0</posx>
+					<posy>392</posy>
+					<width>624</width>
+					<height>480</height>
+					<font>textbox</font>
+					<textcolor>textSecondary</textcolor>
+					<label fallback="31205">$INFO[ListItem.Property(Artist_Description)]</label>
+					<autoscroll>false</autoscroll>
+					<pagecontrol>61</pagecontrol>
+				</control>
+				<control type="scrollbar" id="61">
+					<posx>645</posx>
+					<posy>552</posy>
+					<width>6</width>
+					<height>160</height>
+					<texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
+					<texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
+					<texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
+					<onup>noop</onup>
+					<onleft>8000</onleft>
+					<onright>noop</onright>
+					<ondown>8000</ondown>
+				</control>
+				<control type="image">
+					<posx>0</posx>
+					<posy>896</posy>
+					<width>624</width>
+					<height>2</height>
+					<texture>colors/white.png</texture>
+					<colordiffuse>overlay</colordiffuse>
+				</control>
+				<!--buttons, on the bottom margin-->
+				<control type="grouplist" id="8000">
+					<posx>0</posx>
+					<posy>974</posy>
+					<width>624</width>
+					<height>52</height>
+					<orientation>horizontal</orientation>
+					<itemgap>12</itemgap>
+					<onup>61</onup>
+					<onleft>noop</onleft>
+					<onright>noop</onright>
+				<control type="button" id="6">
+					<description>Refresh</description>
+					<visible>false</visible>
+					<width min="176">auto</width>
+					<height>52</height>
+					<align>center</align>
+					<textoffsetx>28</textoffsetx>
+					<font>smallStrong</font>
+					<textcolor>textActive</textcolor>
+					<focusedcolor>focusText</focusedcolor>
+					<texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+					<texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+					<label>184</label>
+				</control>
+				<control type="button" id="10">
+					<description>Get thumb</description>
+					<visible>false</visible>
+					<width min="176">auto</width>
+					<height>52</height>
+					<align>center</align>
+					<textoffsetx>28</textoffsetx>
+					<font>smallStrong</font>
+					<textcolor>textActive</textcolor>
+					<focusedcolor>focusText</focusedcolor>
+					<texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+					<texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+					<label>13405</label>
+				</control>
+				</control>
 			</control>
-			<control type="scrollbar" id="61">
-				<posx>12r</posx>
-				<posy>446</posy>
-				<height>10-row</height>
-				<ondown>6</ondown>
-                <onleft>6</onleft>
-			</control>
-			<!--meta-->
-			<control type="panel">
-				<posx>12</posx>
-				<posy>row-6-begin</posy>
-				<width>10-col</width>
-				<height>6-row</height>
-				<enable>false</enable>
-                <itemlayout width="5-col-gutter" height="76">
-                    <control type="label">
-                        <posx>12</posx>
-                        <posy>0</posy>
-                        <width>252</width>
-                        <font>itemSubTitle</font>
-                        <textcolor>highlightText</textcolor>
-                        <label>[B]$INFO[ListItem.label][/B]</label>
-                        <shadowcolor></shadowcolor>
-                    </control>
-                    <control type="label">
-                        <posx>12</posx>
-                        <posy>30</posy>
-                        <width>252</width>
-                        <font>itemSubTitle</font>
-                        <textcolor>textActive</textcolor>
-                        <label fallback="13205">[B]$INFO[ListItem.label2][/B]</label>
-                        <shadowcolor></shadowcolor>
-                    </control>
-                </itemlayout>
-                <focusedlayout/>
-				<content>
-					<item>
-						<label>$LOCALIZE[21894]</label>
-						<label2 fallback="31253">$INFO[ListItem.Property(Artist_Formed)]</label2>
-						<thumb></thumb>
-					</item>
-					<item>
-						<label>$LOCALIZE[515]</label>
-						<label2 fallback="31253">$INFO[ListItem.Property(Artist_Genre)]</label2>
-						<thumb></thumb>
-					</item>
-				</content>
-			</control>
-			<!--dialog controls-->
-            <control type="group" id="8000">
-				<posx>12</posx>
-				<posy>row-25-begin</posy>
-				<width>10-col</width>
-				<height>6-row</height>
-    			<control type="button" id="6">
-    				<description>Refresh button</description>
-                    <visible>false</visible>
-                    <font>thumbTitle</font>
-                    <align>center</align>
-                    <textoffsetx>0</textoffsetx>
-                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                    <focusedcolor>textActive</focusedcolor>
-    				<label>184</label>
-                    <onright>10</onright>
-                    <onup>61</onup>
-    			</control>
-    			<control type="button" id="10">
-    				<description>Get Thumb</description>
-                    <visible>false</visible>
-                    <posx>4-col</posx>
-                    <font>thumbTitle</font>
-                    <align>center</align>
-                    <textoffsetx>0</textoffsetx>
-                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                    <focusedcolor>textActive</focusedcolor>
-    				<label>13405</label>
-                    <onleft>6</onleft>
-                    <onup>61</onup>
-    			</control>
-            </control>
 		</control>
     </include>
     <include name="musicInfoAlbum">
-		<!--content is album-->
+		<!--side panel in the video OSD style: full height, slides in from the right, soft shadow on its left edge-->
 		<control type="group">
 			<visible>container.content(albums) + !container.content(artists)</visible>
 			<posx>1200</posx>
@@ -415,235 +529,360 @@
 				<effect type="slide" start="0" end="900" time="anim-close" tween="sine" easing="inout"/>
 			</animation>
 			<control type="image">
-				<posx>0</posx>
+				<posx>-48</posx>
 				<posy>0</posy>
-				<width>10-col</width>
+				<width>48</width>
 				<height>fullscreenHeight</height>
-				<texture>colors/black.png</texture>
-				<colordiffuse>scrimMedium</colordiffuse>
+				<texture flipx="true">gradients/left.png</texture>
+				<colordiffuse>99FFFFFF</colordiffuse>
 				<aspectratio>stretch</aspectratio>
 			</control>
-			<!--title and synopsis-->
+			<control type="image">
+				<posx>0</posx>
+				<posy>0</posy>
+				<width>720</width>
+				<height>fullscreenHeight</height>
+				<texture>colors/white.png</texture>
+				<colordiffuse>panel</colordiffuse>
+			</control>
 			<control type="group">
-				<posx>24</posx>
-				<posy>row-1-begin</posy>
-				<control type="grouplist">
-					<posx>0</posx>
-                    <posy>0</posy>
-					<orientation>vertical</orientation>
-					<itemgap>24</itemgap>
-					<control type="label">
-	                    <width>8-col</width>
-	                    <align>left</align>
-	                    <height>1-row</height>
-	                    <aligny>center</aligny>
-	                    <font>itemTitle</font>
-	                    <textcolor>textActive</textcolor>
-	                    <label>$INFO[listitem.artist]</label>
-	                </control>
-					<control type="label">
-	                    <width>8-col</width>
-	                    <align>left</align>
-	                    <height>3-row</height>
-	                    <aligny>center</aligny>
-	                    <font>largeTitle</font>
-	                    <textcolor>textActive</textcolor>
-						<wrapmultiline>true</wrapmultiline>
-	                    <label>$INFO[listitem.album]</label>
-	                </control>
+				<posx>48</posx>
+				<posy>0</posy>
+				<!--artist, then the album title-->
+				<control type="image">
+					<posx>-48</posx>
+					<posy>58</posy>
+					<width>5</width>
+					<height>28</height>
+					<texture>colors/white.png</texture>
+					<colordiffuse>highlight</colordiffuse>
 				</control>
-				<!--synopsis-->
+				<control type="label">
+					<posx>0</posx>
+					<posy>54</posy>
+					<width>624</width>
+					<height>36</height>
+					<aligny>center</aligny>
+					<font>itemSubTitle</font>
+					<textcolor>textSecondary</textcolor>
+					<label>$INFO[ListItem.Artist]</label>
+				</control>
+				<control type="label">
+					<posx>0</posx>
+					<posy>100</posy>
+					<width>624</width>
+					<height>128</height>
+					<aligny>top</aligny>
+					<font>largeTitle2</font>
+					<textcolor>textActive</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$INFO[ListItem.Album]</label>
+				</control>
+				<control type="image">
+					<posx>0</posx>
+					<posy>250</posy>
+					<width>624</width>
+					<height>2</height>
+					<texture>colors/white.png</texture>
+					<colordiffuse>overlay</colordiffuse>
+				</control>
+				<control type="label">
+					<posx>0</posx>
+					<posy>274</posy>
+					<width>300</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>caption</font>
+					<textcolor>textSecondary</textcolor>
+					<label>$LOCALIZE[31149]</label>
+				</control>
+				<control type="label">
+					<posx>0</posx>
+					<posy>308</posy>
+					<width>300</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>itemTitle</font>
+					<textcolor>textActive</textcolor>
+					<label fallback="31253">$INFO[ListItem.Year]</label>
+				</control>
+				<control type="label">
+					<posx>324</posx>
+					<posy>274</posy>
+					<width>300</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>caption</font>
+					<textcolor>textSecondary</textcolor>
+					<label>$LOCALIZE[21899]</label>
+				</control>
+				<control type="label">
+					<posx>324</posx>
+					<posy>308</posy>
+					<width>300</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>itemTitle</font>
+					<textcolor>textActive</textcolor>
+					<label fallback="31253">$INFO[ListItem.Property(Album_Label)]</label>
+				</control>
+				<control type="label">
+					<posx>0</posx>
+					<posy>358</posy>
+					<width>300</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>caption</font>
+					<textcolor>textSecondary</textcolor>
+					<label>$LOCALIZE[515]</label>
+				</control>
+				<control type="label">
+					<posx>0</posx>
+					<posy>392</posy>
+					<width>300</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>itemTitle</font>
+					<textcolor>textActive</textcolor>
+					<label fallback="31253">$INFO[ListItem.Genre]</label>
+				</control>
+				<control type="label">
+					<posx>324</posx>
+					<posy>358</posy>
+					<width>300</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>caption</font>
+					<textcolor>textSecondary</textcolor>
+					<label>$LOCALIZE[736]</label>
+				</control>
+				<control type="label">
+					<posx>324</posx>
+					<posy>392</posy>
+					<width>300</width>
+					<height>40</height>
+					<aligny>center</aligny>
+					<font>itemTitle</font>
+					<textcolor>textActive</textcolor>
+					<label fallback="31253">$INFO[ListItem.Property(Album_Style)]</label>
+				</control>
+				<control type="image">
+					<posx>0</posx>
+					<posy>452</posy>
+					<width>624</width>
+					<height>2</height>
+					<texture>colors/white.png</texture>
+					<colordiffuse>overlay</colordiffuse>
+				</control>
+				<!--description-->
 				<control type="textbox">
 					<posx>0</posx>
-					<posy>10-row</posy>
+					<posy>476</posy>
+					<width>624</width>
+					<height>396</height>
 					<font>textbox</font>
-					<width>8-col</width>
-					<align>left</align>
-					<textcolor>textActive</textcolor>
-					<height>482</height>
+					<textcolor>textSecondary</textcolor>
 					<label fallback="31205">$INFO[ListItem.Property(Album_Description)]</label>
 					<autoscroll>false</autoscroll>
 					<pagecontrol>61</pagecontrol>
 				</control>
 				<control type="scrollbar" id="61">
-					<posx>12r</posx>
-					<posy>row-10-begin</posy>
-					<height>10-row</height>
+					<posx>645</posx>
+					<posy>594</posy>
+					<width>6</width>
+					<height>160</height>
+					<texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
+					<texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
+					<texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
+					<onup>noop</onup>
+					<onleft>8000</onleft>
+					<onright>noop</onright>
 					<ondown>8000</ondown>
-                    <onleft>8000</onleft>
 				</control>
-				<!--meta-->
-				<control type="panel">
-					<posx>-12</posx>
-					<posy>row-5-begin</posy>
-					<width>10-col</width>
-					<height>6-row</height>
-					<enable>false</enable>
-                    <itemlayout width="5-col-gutter" height="76">
-                        <control type="label">
-                            <posx>12</posx>
-                            <posy>0</posy>
-                            <width>252</width>
-                            <font>itemSubTitle</font>
-                            <textcolor>highlightText</textcolor>
-                            <label>[B]$INFO[ListItem.label][/B]</label>
-                            <shadowcolor></shadowcolor>
-                        </control>
-                        <control type="label">
-                            <posx>12</posx>
-                            <posy>30</posy>
-                            <width>252</width>
-                            <font>itemSubTitle</font>
-                            <textcolor>textActive</textcolor>
-                            <label fallback="13205">[B]$INFO[ListItem.label2][/B]</label>
-                            <shadowcolor></shadowcolor>
-                        </control>
-                    </itemlayout>
-                    <focusedlayout/>
-					<content>
-						<item>
-							<label>$LOCALIZE[31149]</label>
-							<label2 fallback="31253">$INFO[ListItem.Year]</label2>
-							<thumb></thumb>
-						</item>
-						<item>
-							<label>$LOCALIZE[21899]</label>
-							<label2 fallback="31253">$INFO[ListItem.Property(Album_Label)]</label2>
-							<thumb></thumb>
-						</item>
-						<item>
-							<label>$LOCALIZE[515]</label>
-							<label2 fallback="31253">$INFO[ListItem.Genre]</label2>
-							<thumb></thumb>
-						</item>
-						<item>
-							<label>$LOCALIZE[736]</label>
-							<label2 fallback="31253">$INFO[ListItem.Property(Album_Style)]</label2>
-							<thumb></thumb>
-						</item>
-					</content>
+				<control type="image">
+					<posx>0</posx>
+					<posy>896</posy>
+					<width>624</width>
+					<height>2</height>
+					<texture>colors/white.png</texture>
+					<colordiffuse>overlay</colordiffuse>
+				</control>
+				<!--buttons, on the bottom margin-->
+				<control type="grouplist" id="8000">
+					<posx>0</posx>
+					<posy>974</posy>
+					<width>624</width>
+					<height>52</height>
+					<orientation>horizontal</orientation>
+					<itemgap>12</itemgap>
+					<onup>61</onup>
+					<onleft>noop</onleft>
+					<onright>noop</onright>
+				<control type="button" id="8">
+					<width min="176">auto</width>
+					<height>52</height>
+					<align>center</align>
+					<textoffsetx>28</textoffsetx>
+					<font>smallStrong</font>
+					<textcolor>textActive</textcolor>
+					<focusedcolor>focusText</focusedcolor>
+					<texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+					<texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+					<label>208</label>
+				</control>
+				<control type="button" id="12">
+					<width min="176">auto</width>
+					<height>52</height>
+					<align>center</align>
+					<textoffsetx>28</textoffsetx>
+					<font>smallStrong</font>
+					<textcolor>textActive</textcolor>
+					<focusedcolor>focusText</focusedcolor>
+					<texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+					<texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+					<label>21891</label>
+				</control>
 				</control>
 			</control>
-            <control type="grouplist" id="8000">
-				<posx>12</posx>
-				<posy>row-26-begin</posy>
-				<width>10-col</width>
-				<height>2-row</height>
-                <orientation>horizontal</orientation>
-                <onup>61</onup>
-                
-    			<control type="button" id="8">
-                    <font>thumbTitle</font>
-                    <align>center</align>
-                    <textoffsetx>0</textoffsetx>
-                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                    <focusedcolor>textActive</focusedcolor>
-                    <label>208</label>
-                </control>
-                <control type="button" id="12">
-                    <font>thumbTitle</font>
-                    <align>center</align>
-                    <textoffsetx>0</textoffsetx>
-                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                    <focusedcolor>textActive</focusedcolor>
-                    <label>21891</label>
-                </control>
-            </control>            
 		</control>
     </include>
     <include name="musicInfoSong">
-		<!--content is a song-->
+		<!--content is a song: centred panel like episode / PVR info, over a 90% dim of the artist fanart-->
 		<control type="group">
 			<visible>container.content(songs)</visible>
-			<posx>0</posx>
-			<posy>0</posy>
 			<control type="image">
 				<include>dimensionsFullscreen</include>
 				<texture>colors/black.png</texture>
 				<colordiffuse>scrimHeavy</colordiffuse>
-				<aspectratio>stretch</aspectratio>
 			</control>
-			<control type="image">
-				<posx>0</posx>
-				<posy>0</posy>
-				<include>dimensionsFullscreen</include>
-				<texture>vignette.png</texture>
-				<colordiffuse>ffffffff</colordiffuse>
-				<aspectratio>stretch</aspectratio>
-			</control>
-			<!--content-->
 			<control type="group">
-				<posx>708</posx>
-				<posy>row-4-begin</posy>
-				<include>modalDialogInOut</include>
-				<!--cover art-->
+				<posx>360</posx>
+				<posy>311</posy>
+				<animation type="WindowOpen">
+					<effect type="fade" start="0" end="100" time="anim-std" tween="sine" easing="out"/>
+					<effect type="zoom" start="96" end="100" center="960,540" time="anim-std" tween="sine" easing="out"/>
+				</animation>
 				<control type="image">
-	                <posx>0</posx>
+					<posx>0</posx>
 					<posy>0</posy>
-					<width>7-col</width>
-					<height>7-col</height>
-	                <aspectratio scalediffuse="false">stretch</aspectratio>
-	                <texture diffuse="masks/fullScreenAlbumArt.png" fallback="noAlbumCover.jpg">$INFO[listitem.art(thumb)]</texture>
-                    <colordiffuse>ffffffff</colordiffuse>
-	            </control>
-				<!--titles-->
-                <control type="group">
-                    <posy>13-row</posy>
-    				<control type="label">
-    					<posx>0</posx>
-    					<posy>50</posy>
-    					<width>7-col</width>
-    					<height>2-row</height>
-    					<align>center</align>
-    					<font>menuTitle3</font>
-    					<textcolor>textActive</textcolor>
-    					<scroll>true</scroll>
-    					<label>$INFO[listitem.Title]</label>
-    					<shadowcolor>99000000</shadowcolor>
-    					<wrapmultiline>true</wrapmultiline>
-    				</control>
-    				<control type="label">
-    					<posx>0</posx>
-    					<posy>112</posy>
-    					<width>7-col</width>
-    					<height>3-row</height>
-    					<align>center</align>
-    					<font>buttonTitle</font>
-    					<textcolor>textActive</textcolor>
-    					<scroll>true</scroll>
-    					<label>[B]$INFO[listitem.artist][/B][CR]$INFO[listitem.Album,, ]$INFO[listitem.year,(,)]</label>
-    					<shadowcolor>99000000</shadowcolor>
-    				</control>
-                </control>
-        	
-				<!--dialog controls-->
-                <control type="grouplist" id="8000">
-					<posx>-36</posx>
-					<posy>20-row</posy>
-					<width>10-col</width>
-					<height>2-row</height>
-                    <orientation>horizontal</orientation>
-        			<control type="button" id="8">
-                    <font>thumbTitle</font>
-                    <align>center</align>
-                    <textoffsetx>0</textoffsetx>
-                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                    <focusedcolor>textActive</focusedcolor>
-                    <label>208</label>
-                </control>
-                <control type="button" id="12">
-                    <font>thumbTitle</font>
-                    <align>center</align>
-                    <textoffsetx>0</textoffsetx>
-                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                    <focusedcolor>textActive</focusedcolor>
-                    <label>10523</label>
-                </control>
-                </control>    
+					<width>1200</width>
+					<height>458</height>
+					<texture border="16">UIControls/rounded.png</texture>
+					<colordiffuse>panel</colordiffuse>
+				</control>
+				<control type="image">
+					<posx>0</posx>
+					<posy>48</posy>
+					<width>5</width>
+					<height>56</height>
+					<texture>colors/white.png</texture>
+					<colordiffuse>highlight</colordiffuse>
+				</control>
+				<!--cover-->
+				<control type="image">
+					<posx>48</posx>
+					<posy>48</posy>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio>scale</aspectratio>
+					<texture diffuse="masks/cover.png" fallback="DefaultAlbumCover.png">$INFO[ListItem.Art(thumb)]</texture>
+				</control>
+				<!--title, artist, album (year)-->
+				<control type="label">
+					<posx>366</posx>
+					<posy>40</posy>
+					<width>786</width>
+					<height>104</height>
+					<aligny>center</aligny>
+					<font>sectionTitle</font>
+					<textcolor>textActive</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$INFO[ListItem.Title]</label>
+				</control>
+				<control type="label">
+					<posx>366</posx>
+					<posy>168</posy>
+					<width>786</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>caption</font>
+					<textcolor>textSecondary</textcolor>
+					<label>$LOCALIZE[557]</label>
+				</control>
+				<control type="label">
+					<posx>366</posx>
+					<posy>200</posy>
+					<width>786</width>
+					<height>36</height>
+					<aligny>center</aligny>
+					<font>itemSubTitle</font>
+					<textcolor>textActive</textcolor>
+					<label fallback="13205">$INFO[ListItem.Artist]</label>
+				</control>
+				<control type="label">
+					<posx>366</posx>
+					<posy>250</posy>
+					<width>786</width>
+					<height>30</height>
+					<aligny>center</aligny>
+					<font>caption</font>
+					<textcolor>textSecondary</textcolor>
+					<label>$LOCALIZE[558]</label>
+				</control>
+				<control type="label">
+					<posx>366</posx>
+					<posy>282</posy>
+					<width>786</width>
+					<height>36</height>
+					<aligny>center</aligny>
+					<font>itemSubTitle</font>
+					<textcolor>textActive</textcolor>
+					<label fallback="13205">$INFO[ListItem.Album]$INFO[ListItem.Year, (,)]</label>
+				</control>
+				<control type="image">
+					<posx>48</posx>
+					<posy>342</posy>
+					<width>1104</width>
+					<height>2</height>
+					<texture>colors/white.png</texture>
+					<colordiffuse>overlay</colordiffuse>
+				</control>
+				<!--buttons-->
+				<control type="grouplist" id="8000">
+					<posx>48</posx>
+					<posy>366</posy>
+					<width>1104</width>
+					<height>52</height>
+					<orientation>horizontal</orientation>
+					<align>right</align>
+					<itemgap>12</itemgap>
+					<onleft>noop</onleft>
+					<onright>noop</onright>
+				<control type="button" id="8">
+					<width min="176">auto</width>
+					<height>52</height>
+					<align>center</align>
+					<textoffsetx>28</textoffsetx>
+					<font>smallStrong</font>
+					<textcolor>textActive</textcolor>
+					<focusedcolor>focusText</focusedcolor>
+					<texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+					<texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+					<label>208</label>
+				</control>
+				<control type="button" id="12">
+					<width min="176">auto</width>
+					<height>52</height>
+					<align>center</align>
+					<textoffsetx>28</textoffsetx>
+					<font>smallStrong</font>
+					<textcolor>textActive</textcolor>
+					<focusedcolor>focusText</focusedcolor>
+					<texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+					<texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+					<label>10523</label>
+				</control>
+				</control>
 			</control>
 		</control>
     </include>

@@ -132,60 +132,10 @@
     <!--side menu items (inside grouplist 9001, see Includes_hubMenu.xml)-->
     <include name="menus-videomenu">
         <include content="hubMenuCaption">
-            <param name="id" value="9010"/>
-            <param name="label" value="$LOCALIZE[31280]"/>
-            <param name="visible" value="[Library.HasContent(Movies) | Library.HasContent(TVShows)] + System.HasPVRAddon + PVR.HasTVChannels"/>
-            <param name="posy" value="0"/>
-        </include>
-        <control type="list" id="9011">
-            <include content="hubMenuItem">
-                <param name="id" value="9011"/>
-                <param name="visible" value="Library.HasContent(Movies)"/>
-                <param name="current" value="Window.IsActive(videos) + String.StartsWith(Container.FolderPath,videodb://movies/)"/>
-            </include>
-            <content>
-                <item>
-                    <label>$LOCALIZE[342]</label>
-                    <label2></label2>
-                    <onclick condition="true">control.setfocus(9999)</onclick>
-                    <onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">ActivateWindow(Videos,videodb://movies/titles/)</onclick>
-                    <onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">control.setfocus(9103,0,absolute)</onclick>
-                    <onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">Container.Update(videodb://movies/titles/)</onclick>
-                    <onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">control.setfocus(9103,0,absolute)</onclick>
-                    <onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">ActivateWindow(Videos,videodb://movies/titles/)</onclick>
-                    <onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">control.setfocus(9104,0,absolute)</onclick>
-                    <onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">Container.Update(videodb://movies/titles/)</onclick>
-                    <onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">control.setfocus(9104,0,absolute)</onclick>
-                </item>
-            </content>
-        </control>
-        <control type="list" id="9012">
-            <include content="hubMenuItem">
-                <param name="id" value="9012"/>
-                <param name="visible" value="Library.HasContent(TVShows)"/>
-                <param name="current" value="Window.IsActive(videos) + String.StartsWith(Container.FolderPath,videodb://tvshows/)"/>
-            </include>
-            <content>
-                <item>
-                    <label>$LOCALIZE[20343]</label>
-                    <label2></label2>
-                    <onclick condition="true">control.setfocus(9999)</onclick>
-                    <onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">ActivateWindow(Videos,videodb://tvshows/titles/)</onclick>
-                    <onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">control.setfocus(9203,0,absolute)</onclick>
-                    <onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">Container.Update(videodb://tvshows/titles/)</onclick>
-                    <onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">control.setfocus(9203,0,absolute)</onclick>
-                    <onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">ActivateWindow(Videos,videodb://tvshows/titles/)</onclick>
-                    <onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">control.setfocus(9204,0,absolute)</onclick>
-                    <onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">Container.Update(videodb://tvshows/titles/)</onclick>
-                    <onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">control.setfocus(9204,0,absolute)</onclick>
-                </item>
-            </content>
-        </control>
-        <include content="hubMenuCaption">
             <param name="id" value="9016"/>
             <param name="label" value="$LOCALIZE[31281]"/>
             <param name="visible" value="[Library.HasContent(Movies) | Library.HasContent(TVShows)] + System.HasPVRAddon + PVR.HasTVChannels"/>
-            <param name="posy" value="20"/>
+            <param name="posy" value="0"/>
         </include>
         <control type="list" id="9013">
             <include content="hubMenuItem">
@@ -229,6 +179,56 @@
                     <label2></label2>
                     <onclick condition="true">control.setfocus(9999)</onclick>
                     <onclick>ActivateWindow(TVRecordings)</onclick>
+                </item>
+            </content>
+        </control>
+        <include content="hubMenuCaption">
+            <param name="id" value="9010"/>
+            <param name="label" value="$LOCALIZE[31280]"/>
+            <param name="visible" value="[Library.HasContent(Movies) | Library.HasContent(TVShows)] + System.HasPVRAddon + PVR.HasTVChannels"/>
+            <param name="posy" value="20"/>
+        </include>
+        <control type="list" id="9011">
+            <include content="hubMenuItem">
+                <param name="id" value="9011"/>
+                <param name="visible" value="Library.HasContent(Movies)"/>
+                <param name="current" value="Window.IsActive(videos) + String.StartsWith(Container.FolderPath,videodb://movies/)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[342]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">ActivateWindow(Videos,videodb://movies/titles/)</onclick>
+                    <onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">control.setfocus(9103,0,absolute)</onclick>
+                    <onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">Container.Update(videodb://movies/titles/)</onclick>
+                    <onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentMovies)">control.setfocus(9103,0,absolute)</onclick>
+                    <onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">ActivateWindow(Videos,videodb://movies/titles/)</onclick>
+                    <onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">control.setfocus(9104,0,absolute)</onclick>
+                    <onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">Container.Update(videodb://movies/titles/)</onclick>
+                    <onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentMovies)">control.setfocus(9104,0,absolute)</onclick>
+                </item>
+            </content>
+        </control>
+        <control type="list" id="9012">
+            <include content="hubMenuItem">
+                <param name="id" value="9012"/>
+                <param name="visible" value="Library.HasContent(TVShows)"/>
+                <param name="current" value="Window.IsActive(videos) + String.StartsWith(Container.FolderPath,videodb://tvshows/)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[20343]</label>
+                    <label2></label2>
+                    <onclick condition="true">control.setfocus(9999)</onclick>
+                    <onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">ActivateWindow(Videos,videodb://tvshows/titles/)</onclick>
+                    <onclick condition="!window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">control.setfocus(9203,0,absolute)</onclick>
+                    <onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">Container.Update(videodb://tvshows/titles/)</onclick>
+                    <onclick condition="window.isactive(videos) + !Skin.HasSetting(disableRecentTVShows)">control.setfocus(9203,0,absolute)</onclick>
+                    <onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">ActivateWindow(Videos,videodb://tvshows/titles/)</onclick>
+                    <onclick condition="!window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">control.setfocus(9204,0,absolute)</onclick>
+                    <onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">Container.Update(videodb://tvshows/titles/)</onclick>
+                    <onclick condition="window.isactive(videos) + Skin.HasSetting(disableRecentTVShows)">control.setfocus(9204,0,absolute)</onclick>
                 </item>
             </content>
         </control>

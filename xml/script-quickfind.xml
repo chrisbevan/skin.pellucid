@@ -83,8 +83,8 @@ Window properties from the script: media (movies|tvshows|albums|games), query, r
                     <textoffsetx>0</textoffsetx>
                     <font>smallMedium</font>
                     <label>31275</label>
-                    <texturenofocus colordiffuse="scrimLight" border="24">UIControls/button.png</texturenofocus>
-                    <texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
                     <focusedcolor>textActive</focusedcolor>
                     <ondown>100</ondown>
                     <onright>200</onright>

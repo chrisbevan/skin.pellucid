@@ -51,6 +51,7 @@
                 <param name="textid" value="6"/>
             </include>
         </control>
+        <include>settingsCategoryTemplate</include>
         <include>settingsTemplates</include>
         <!--debugging-->
         <include>DebugGrid</include>

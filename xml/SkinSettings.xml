@@ -1,279 +1,346 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--Skin settings, in the settings layout (Includes_settings.xml).
+    Left: General and Debugging (focusing one sets Window.Property(skincat)). Right: that section's settings
+    with captions, and a short description of the focused setting along the bottom (variable skinSettingsHelp).-->
 <window>
-    <defaultcontrol always="true">8000</defaultcontrol>
+    <defaultcontrol always="true">9001</defaultcontrol>
+    <onload>ClearProperty(skincat)</onload>
     <controls>
-        <!--background-->
         <include>globalBackground</include>
+        <include content="settingsPanel">
+            <param name="glyph" value=""/>
+            <param name="title" value="$LOCALIZE[20077]"/>
+        </include>
         <control type="group">
-            <posx>col-4-begin</posx>
-            <posy>row-5-begin</posy>
-            <!--animations-->
-            <include>modalDialogInOutVertical</include>
-            <control type="image">
-                <posx>-12</posx>
-                <posy>-12</posy>
-                <width>1320</width>
-                <height>720</height>
-                <texture border="24">dialogBackground.png</texture>
-                <colordiffuse>overlay</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-            <control type="image">
-                <posx>0</posx>
-                <posy>0</posy>
-                <width>18-col</width>
-                <height>2-row</height>
-                <texture border="10">masks/menuTitle2.png</texture>
-                <colordiffuse>highlight</colordiffuse>
-                <aspectratio>stretch</aspectratio>
-            </control>
-            <!--title-->
-            <control type="label">
-                <posx>24</posx>
-                <posy>0</posy>
-                <width>18-col-gutter</width>
-                <height>2-row</height>
-                <font>dialogTitle</font>
-                <label>$LOCALIZE[20077]</label>
-                <textcolor>textActive</textcolor>
-                <shadowcolor></shadowcolor>
-            </control>
-            <!--sub menu-->
-            <control type="group">
-                <posx>0</posx>
-                <posy>76</posy>
-                <!-- Category buttons -->
-                <control type="list" id="8000">
-                    <posx>0</posx>
-                    <posy>0</posy>
-                    <width>284</width>
-                    <height>18-row</height>
-                    <onright>200</onright>
-                    <itemlayout height="2-row" width="4-col">
-                        <control type="label">
-                            <posx>24</posx>
-                            <posy>2</posy>
-                            <width>4-col-gutter</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <font>buttonTitle</font>
-                            <textcolor>textActive</textcolor>
-                            <label>$INFO[ListItem.label]</label>
-                            <shadowcolor></shadowcolor>
-                        </control>
-                    </itemlayout>
-                    <focusedlayout height="2-row" width="4-col">
-                        <control type="image">
-                            <posx>0</posx>
-                            <posy>0</posy>
-                            <width>287</width>
-                            <height>2-row</height>
-                            <aspectratio>stretch</aspectratio>
-                            <texture border="16">UIControls/rounded.png</texture>
-                            <colordiffuse>highlight</colordiffuse>
-                        </control>
-                        <control type="label">
-                            <posx>24</posx>
-                            <posy>0</posy>
-                            <width>4-col-gutter</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <font>buttonTitle</font>
-                            <textcolor>focusText</textcolor>
-                            <label>$INFO[ListItem.label]</label>
-                            <shadowcolor></shadowcolor>
-                        </control>
-                    </focusedlayout>
+            <include>settingsPanelMotion</include>
+            <control type="grouplist" id="9001">
+                <posx>48</posx>
+                <posy>162</posy>
+                <width>384</width>
+                <height>864</height>
+                <orientation>vertical</orientation>
+                <itemgap>4</itemgap>
+                <onleft>noop</onleft>
+                <onright>200</onright>
+                <control type="list" id="8001">
+                    <include content="hubMenuItem">
+                        <param name="id" value="8001"/>
+                        <param name="current" value="!String.IsEqual(Window.Property(skincat),debug)"/>
+                    </include>
+                    <onfocus>SetProperty(skincat,general)</onfocus>
                     <content>
-                        <item id="1">
+                        <item>
                             <label>$LOCALIZE[128]</label>
+                            <label2></label2>
+                            <onclick>SetFocus(200)</onclick>
                         </item>
-                        <item id="3">
+                    </content>
+                </control>
+                <control type="list" id="8002">
+                    <include content="hubMenuItem">
+                        <param name="id" value="8002"/>
+                        <param name="current" value="String.IsEqual(Window.Property(skincat),debug)"/>
+                    </include>
+                    <onfocus>SetProperty(skincat,debug)</onfocus>
+                    <content>
+                        <item>
                             <label>$LOCALIZE[31044]</label>
+                            <label2></label2>
+                            <onclick>SetFocus(200)</onclick>
                         </item>
                     </content>
                 </control>
             </control>
-            <!--options-->
+        </control>
+        <control type="group">
+            <include>settingsContentMotion</include>
             <control type="grouplist" id="200">
-                <posx>4-col</posx>
-                <posy>76</posy>
-                <width>14-col</width>
-                <height>17-row</height>
-                <onleft>8000</onleft>
-                <itemgap>0</itemgap>
+                <posx>552</posx>
+                <posy>162</posy>
+                <width>1176</width>
+                <height>654</height>
                 <orientation>vertical</orientation>
+                <itemgap>4</itemgap>
+                <usecontrolcoords>true</usecontrolcoords>
+                <pagecontrol>60</pagecontrol>
+                <onleft>9001</onleft>
+                <onright>60</onright>
+                <onup>200</onup>
+                <ondown>200</ondown>
+                <control type="label">
+                    <visible>!String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <posy>0</posy>
+                    <posx>24</posx>
+                    <width>1128</width>
+                    <height>56</height>
+                    <aligny>center</aligny>
+                    <font>caption</font>
+                    <textcolor>textDisabled</textcolor>
+                    <label>$LOCALIZE[31295]</label>
+                </control>
                 <control type="button" id="2">
-                    <visible>Container(8000).Hasfocus(1) + String.IsEmpty(Skin.String(homeBackground))</visible>
-                    <description>Set home background image directory</description>
-                    <width>14-col</width>
-                    <align>left</align>
+                    <visible>!String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <width>1176</width>
+                    <height>64</height>
                     <textoffsetx>24</textoffsetx>
-                    <label>31116</label>
-                    <onclick>Skin.SetPath(homeBackground)</onclick>
-                    <textwidth>8-col</textwidth>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
+                    <aligny>center</aligny>
                     <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31116]</label>
+                    <label2>$VAR[skinBackgroundFolder]</label2>
+                    <onclick>Skin.SetPath(homeBackground)</onclick>
                 </control>
                 <control type="button" id="3">
-                    <visible>Container(8000).Hasfocus(1) + !String.IsEmpty(Skin.String(homeBackground))</visible>
-                    <description>Reset home background image directory</description>
-                    <width>14-col</width>
-                    <align>left</align>
+                    <visible>!String.IsEqual(Window.Property(skincat),debug) + !String.IsEmpty(Skin.String(homeBackground))</visible>
+                    <width>1176</width>
+                    <height>64</height>
                     <textoffsetx>24</textoffsetx>
-                    <label>31122</label>
-                    <onclick>Skin.Reset(homeBackground)</onclick>
-                    <textwidth>8-col</textwidth>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
+                    <aligny>center</aligny>
                     <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31122]</label>
+                    <onclick>Skin.Reset(homeBackground)</onclick>
                 </control>
                 <control type="button" id="4">
-                    <visible>Container(8000).Hasfocus(1) + String.IsEmpty(Skin.String(homeBackgroundVideos)) + System.AddonIsEnabled(script.randomvideo)</visible>
-                    <description>Set home background video directory</description>
-                    <width>14-col</width>
-                    <align>left</align>
+                    <visible>!String.IsEqual(Window.Property(skincat),debug) + System.AddonIsEnabled(script.randomvideo)</visible>
+                    <width>1176</width>
+                    <height>64</height>
                     <textoffsetx>24</textoffsetx>
-                    <label>31276</label>
-                    <onclick>Skin.SetPath(homeBackgroundVideos)</onclick>
-                    <textwidth>8-col</textwidth>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
+                    <aligny>center</aligny>
                     <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31276]</label>
+                    <label2>$INFO[Skin.String(homeBackgroundVideos)]</label2>
+                    <onclick>Skin.SetPath(homeBackgroundVideos)</onclick>
                 </control>
                 <control type="button" id="5">
-                    <visible>Container(8000).Hasfocus(1) + !String.IsEmpty(Skin.String(homeBackgroundVideos)) + System.AddonIsEnabled(script.randomvideo)</visible>
-                    <description>Reset home background video directory</description>
-                    <width>14-col</width>
-                    <align>left</align>
+                    <visible>!String.IsEqual(Window.Property(skincat),debug) + System.AddonIsEnabled(script.randomvideo) + !String.IsEmpty(Skin.String(homeBackgroundVideos))</visible>
+                    <width>1176</width>
+                    <height>64</height>
                     <textoffsetx>24</textoffsetx>
-                    <label>31277</label>
-                    <onclick>Skin.Reset(homeBackgroundVideos)</onclick>
-                    <textwidth>8-col</textwidth>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
+                    <aligny>center</aligny>
                     <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31277]</label>
+                    <onclick>Skin.Reset(homeBackgroundVideos)</onclick>
+                </control>
+                <control type="radiobutton" id="18">
+                    <visible>!String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <width>1176</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31238]</label>
+                    <selected>Skin.HasSetting(disableRecentMovies)</selected>
+                    <radioposx>0</radioposx>
+                    <radioposy>0</radioposy>
+                    <onclick>Skin.ToggleSetting(disableRecentMovies)</onclick>
+                </control>
+                <control type="radiobutton" id="19">
+                    <visible>!String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <width>1176</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31239]</label>
+                    <selected>Skin.HasSetting(disableRecentTVShows)</selected>
+                    <radioposx>0</radioposx>
+                    <radioposy>0</radioposy>
+                    <onclick>Skin.ToggleSetting(disableRecentTVShows)</onclick>
+                </control>
+                <control type="radiobutton" id="20">
+                    <visible>!String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <width>1176</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31240]</label>
+                    <selected>Skin.HasSetting(disableRecentAlbums)</selected>
+                    <radioposx>0</radioposx>
+                    <radioposy>0</radioposy>
+                    <onclick>Skin.ToggleSetting(disableRecentAlbums)</onclick>
+                </control>
+                <control type="label">
+                    <visible>!String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <posy>20</posy>
+                    <posx>24</posx>
+                    <width>1128</width>
+                    <height>56</height>
+                    <aligny>center</aligny>
+                    <font>caption</font>
+                    <textcolor>textDisabled</textcolor>
+                    <label>$LOCALIZE[31296]</label>
                 </control>
                 <control type="radiobutton" id="1">
-                    <visible>Container(8000).Hasfocus(1)</visible>
-                    <description>Reverse power down options</description>
-                    <width>14-col</width>
-                    <label>31142</label>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
-                    <onclick>Skin.ToggleSetting(exitFirst)</onclick>
-                    <selected>Skin.HasSetting(exitFirst)</selected>
-                    <font>buttonTitle</font>
-                </control>
-                <control type="radiobutton" id="7">
-                    <visible>Container(8000).Hasfocus(3)</visible>
-                    <description>Enable Debug Grid</description>
-                    <width>14-col</width>
-                    <label>31034</label>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
-                    <onclick>Skin.ToggleSetting(DebugGrid)</onclick>
-                    <selected>Skin.HasSetting(DebugGrid)</selected>
-                    <font>buttonTitle</font>
-                </control>
-                <control type="radiobutton" id="8">
-                    <visible>Container(8000).Hasfocus(3)</visible>
-                    <description>Enable Debug Info</description>
-                    <width>14-col</width>
-                    <label>31035</label>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
-                    <onclick>Skin.ToggleSetting(DebugInfo)</onclick>
-                    <selected>Skin.HasSetting(DebugInfo)</selected>
-                    <font>buttonTitle</font>
-                </control>
-                <control type="button" id="9">
-                    <visible>Container(8000).Hasfocus(3)</visible>
-                    <description>Reload skin</description>
-                    <width>14-col</width>
-                    <align>left</align>
+                    <visible>!String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <width>1176</width>
+                    <height>64</height>
                     <textoffsetx>24</textoffsetx>
-                    <label>31043</label>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
-                    <onclick>ReloadSkin()</onclick>
-                    <onclick>activateWindow(home)</onclick>
+                    <aligny>center</aligny>
                     <font>buttonTitle</font>
-                </control>
-                <control type="radiobutton" id="10">
-                    <visible>Container(8000).Hasfocus(1)</visible>
-                    <description>Disable fanart animation effect</description>
-                    <width>14-col</width>
-                    <label>31102</label>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
                     <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
-                    <onclick>Skin.ToggleSetting(lowPowerMode)</onclick>
-                    <onclick>ReloadSkin()</onclick>
-                    <selected>Skin.HasSetting(lowPowerMode)</selected>
-                    <font>buttonTitle</font>
-                </control>
-                <control type="radiobutton" id="17">
-                    <visible>Container(8000).Hasfocus(1)</visible>
-                    <description>Extended Fanart</description>
-                    <width>14-col</width>
-                    <label>31220</label>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
-                    <onclick>Skin.ToggleSetting(disableExtendedFanart)</onclick>
-                    <selected>Skin.HasSetting(disableExtendedFanart)</selected>
-                    <font>buttonTitle</font>
-                </control>
-				<control type="radiobutton" id="18">
-                    <visible>Container(8000).Hasfocus(1)</visible>
-                    <description>Disable recently added Movies</description>
-                    <width>14-col</width>
-                    <label>31238</label>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
-                    <onclick>Skin.ToggleSetting(disableRecentMovies)</onclick>
-                    <selected>Skin.HasSetting(disableRecentMovies)</selected>
-                    <font>buttonTitle</font>
-                </control>
-				<control type="radiobutton" id="19">
-                    <visible>Container(8000).Hasfocus(1)</visible>
-                    <description>Disable recently added TVShows</description>
-                    <width>14-col</width>
-                    <label>31239</label>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
-                    <onclick>Skin.ToggleSetting(disableRecentTVShows)</onclick>
-                    <selected>Skin.HasSetting(disableRecentTVShows)</selected>
-                    <font>buttonTitle</font>
-                </control>
-				<control type="radiobutton" id="20">
-                    <visible>Container(8000).Hasfocus(1)</visible>
-                    <description>Disable recently added Albums</description>
-                    <width>14-col</width>
-                    <label>31240</label>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
-                    <onclick>Skin.ToggleSetting(disableRecentAlbums)</onclick>
-                    <selected>Skin.HasSetting(disableRecentAlbums)</selected>
-                    <font>buttonTitle</font>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31142]</label>
+                    <selected>Skin.HasSetting(exitFirst)</selected>
+                    <radioposx>0</radioposx>
+                    <radioposy>0</radioposy>
+                    <onclick>Skin.ToggleSetting(exitFirst)</onclick>
                 </control>
                 <control type="radiobutton" id="21">
-                    <visible>Container(8000).Hasfocus(1)</visible>
-                    <description>Stop video when returning to a menu</description>
-                    <width>14-col</width>
-                    <label>31138</label>
-                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
-                    <texturenofocus></texturenofocus>
-                    <onclick>Skin.ToggleSetting(stopVideoOnMenu)</onclick>
-                    <selected>Skin.HasSetting(stopVideoOnMenu)</selected>
+                    <visible>!String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <width>1176</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
                     <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31138]</label>
+                    <selected>Skin.HasSetting(stopVideoOnMenu)</selected>
+                    <radioposx>0</radioposx>
+                    <radioposy>0</radioposy>
+                    <onclick>Skin.ToggleSetting(stopVideoOnMenu)</onclick>
+                </control>
+                <control type="radiobutton" id="17">
+                    <visible>!String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <width>1176</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31220]</label>
+                    <selected>Skin.HasSetting(disableExtendedFanart)</selected>
+                    <radioposx>0</radioposx>
+                    <radioposy>0</radioposy>
+                    <onclick>Skin.ToggleSetting(disableExtendedFanart)</onclick>
+                </control>
+                <control type="label">
+                    <visible>!String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <posy>20</posy>
+                    <posx>24</posx>
+                    <width>1128</width>
+                    <height>56</height>
+                    <aligny>center</aligny>
+                    <font>caption</font>
+                    <textcolor>textDisabled</textcolor>
+                    <label>$LOCALIZE[31297]</label>
+                </control>
+                <control type="radiobutton" id="10">
+                    <visible>!String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <width>1176</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31102]</label>
+                    <selected>Skin.HasSetting(lowPowerMode)</selected>
+                    <radioposx>0</radioposx>
+                    <radioposy>0</radioposy>
+                    <onclick>Skin.ToggleSetting(lowPowerMode)</onclick>
+                    <onclick>ReloadSkin()</onclick>
+                </control>
+                <control type="radiobutton" id="7">
+                    <visible>String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <width>1176</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31034]</label>
+                    <selected>Skin.HasSetting(DebugGrid)</selected>
+                    <radioposx>0</radioposx>
+                    <radioposy>0</radioposy>
+                    <onclick>Skin.ToggleSetting(DebugGrid)</onclick>
+                </control>
+                <control type="radiobutton" id="8">
+                    <visible>String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <width>1176</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31035]</label>
+                    <selected>Skin.HasSetting(DebugInfo)</selected>
+                    <radioposx>0</radioposx>
+                    <radioposy>0</radioposy>
+                    <onclick>Skin.ToggleSetting(DebugInfo)</onclick>
+                </control>
+                <control type="button" id="9">
+                    <visible>String.IsEqual(Window.Property(skincat),debug)</visible>
+                    <width>1176</width>
+                    <height>64</height>
+                    <textoffsetx>24</textoffsetx>
+                    <aligny>center</aligny>
+                    <font>buttonTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31043]</label>
+                    <onclick>ReloadSkin()</onclick>
+                    <onclick>ActivateWindow(home)</onclick>
                 </control>
             </control>
+            <include content="settingsScrollbar">
+                <param name="id" value="60"/>
+                <param name="onleft" value="200"/>
+            </include>
+            <include content="settingsHelp">
+                <param name="name" value="$INFO[System.CurrentControl]"/>
+                <param name="text" value="$VAR[skinSettingsHelp]"/>
+            </include>
         </control>
         <!--debugging-->
         <include>DebugGrid</include>
         <control type="label">
-            <include>DialogID</include>
+            <include>WindowID</include>
             <label>SkinSettings.xml</label>
         </control>
     </controls>

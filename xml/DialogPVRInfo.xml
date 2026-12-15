@@ -1,179 +1,262 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--PVR guide and recording info (Kodi uses this file for both).
+    Centred panel: title (wraps to two lines), channel / date / genre / duration, plot, and Kodi's buttons
+    (5 switch, 6 record (Kodi sets the label), 8 play recording, 4 find, 11 reminder; Kodi hides what doesn't apply).-->
 <window>
     <defaultcontrol always="true">8000</defaultcontrol>
+    <include>fadeInOut</include>
     <controls>
+        <!--heavy dim (90%): the screen behind shows through only faintly-->
+        <control type="image">
+            <include>dimensionsFullscreen</include>
+            <texture>colors/black.png</texture>
+            <colordiffuse>scrimHeavy</colordiffuse>
+        </control>
         <control type="group">
-            <!--background-->
-            <control type="group">
-                <include>fadeInOut</include>
-                <control type="image">
-                    <include>dimensionsFullscreen</include>
-                    <texture>colors/black.png</texture>
-                    <colordiffuse>scrimHeavy</colordiffuse>
-                    <aspectratio>stretch</aspectratio>
-                </control>
+            <posx>360</posx>
+            <posy>266</posy>
+            <animation type="WindowOpen">
+                <effect type="zoom" start="96" end="100" center="960,540" time="anim-std" tween="sine" easing="out"/>
+            </animation>
+            <control type="image">
+                <posx>0</posx>
+                <posy>0</posy>
+                <width>1200</width>
+                <height>548</height>
+                <texture border="16">UIControls/rounded.png</texture>
+                <colordiffuse>panel</colordiffuse>
             </control>
-            <!--content-->
-            <control type="group">
-               <posx>col-7-begin</posx>
-               <posy>row-5-begin</posy>
-               <include>modalDialogInOut</include>
-               <!--titles-->
-               <control type="label">
-                   <description>Episode title</description>
-                   <posx>0</posx>
-                   <posy>-6</posy>
-                   <width>11-col</width>
-                   <height>3-row</height>
-                   <align>left</align>
-                   <aligny>center</aligny>
-                   <font>largeTitle</font>
-                   <textcolor>textActive</textcolor>
-                   <shadowcolor></shadowcolor>
-                   <label>$INFO[ListItem.Label]</label>
-                   <wrapmultiline>true</wrapmultiline>
-               </control>
-               <!--meta-->
-               <control type="panel">
-                   <posx>0</posx>
-                   <posy>132</posy>
-                   <width>12-col</width>
-                   <height>6-row</height>
-                   <enable>false</enable>
-                   <itemlayout width="6-col" height="78">
-                       <control type="label">
-                           <posx>0</posx>
-                           <posy>0</posy>
-                           <width>5-col</width>
-                           <font>itemSubTitle</font>
-                           <textcolor>highlightText</textcolor>
-                           <label>[B]$INFO[ListItem.label][/B]</label>
-                           <shadowcolor></shadowcolor>
-                       </control>
-                       <control type="label">
-                           <posx>0</posx>
-                           <posy>30</posy>
-                           <width>5-col</width>
-                           <font>itemSubTitle</font>
-                           <textcolor>textActive</textcolor>
-                           <label fallback="13205">[B]$INFO[ListItem.label2][/B]</label>
-                           <shadowcolor></shadowcolor>
-                       </control>
-                   </itemlayout>
-                   <focusedlayout/>
-                   <content>
-                       <item>
-                           <label>$LOCALIZE[19029]</label>
-                           <label2>$INFO[ListItem.channelname]</label2>
-                           <thumb></thumb>
-                       </item>
-                       <item>
-                           <label>$LOCALIZE[552]</label>
-                           <label2>$INFO[ListItem.startdate]</label2>
-                           <thumb></thumb>
-                       </item>
-                       <item>
-                           <label>$LOCALIZE[515]</label>
-                           <label2 fallback="31253">$INFO[ListItem.genre]</label2>
-                           <thumb></thumb>
-                       </item>
-                       <item>
-                           <label>$LOCALIZE[180]</label>
-                           <label2>$INFO[ListItem.duration(H)]hr $INFO[ListItem.duration(MM)]min</label2>
-                           <thumb></thumb>
-                       </item>
-                   </content>
-               </control>
-               <!--synopsis-->
-               <control type="textbox">
-                   <posx>0</posx>
-                   <posy>292</posy>
-                   <font>textbox</font>
-                   <width>12-col-gutter</width>
-                   <align>left</align>
-                   <textcolor>textActive</textcolor>
-                   <shadowcolor></shadowcolor>
-                   <height>232</height>
-                   <label>$INFO[ListItem.plot]</label>
-                   <autoscroll>false</autoscroll>
-                   <pagecontrol>61</pagecontrol>
-               </control>
-               <control type="scrollbar" id="61">
-                   <posx>-36</posx>
-                   <posy>300</posy>
-                   <height>6-row</height>
-                   <ondown>8000</ondown>
-               </control>
-                <!--dialog controls-->
-                <control type="grouplist" id="8000">
-                    <posx>0</posx>
-                    <posy>16-row</posy>
-                    <width>16-col</width>
-                    <height>2-row</height>
-                    <orientation>horizontal</orientation>
-                    <onup>61</onup>
-                    <control type="button" id="5">
-                        <visible>!window.isactive(tvrecordings) + !window.isactive(radiorecordings)</visible>
-                        <description>Switch to Channel</description>
-                        <align>center</align>
-                        <textoffsetx>0</textoffsetx>
-                        <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                        <focusedcolor>textActive</focusedcolor>
-                        <label>208</label>
-                    </control>
-                    <control type="button" id="4">
-                        <visible>false</visible>
-                        <description>Find similar</description>
-                        <align>center</align>
-                        <textoffsetx>0</textoffsetx>
-                        <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                        <focusedcolor>textActive</focusedcolor>
-                        <label>19003</label>
-                    </control>
-                    <control type="button" id="6">
-                        <visible>!window.isactive(tvrecordings) + !window.isactive(radiorecordings)</visible>
-                        <description>Record</description>
-                        <align>center</align>
-                        <textoffsetx>0</textoffsetx>
-                        <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                        <focusedcolor>textActive</focusedcolor>
-                    </control>
-                    <control type="button" id="8">
-                        <description>Play recording</description>
-                        <align>center</align>
-                        <textoffsetx>0</textoffsetx>
-                        <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                        <focusedcolor>textActive</focusedcolor>
-                        <label>19687</label>
-                    </control>
-                    <control type="button" id="11">
-                        <visible>false</visible>
-                        <description>Set Reminder</description>
-                        <align>center</align>
-                        <textoffsetx>0</textoffsetx>
-                        <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                        <focusedcolor>textActive</focusedcolor>
-                        <label>826</label>
-                    </control>
-                    <control type="button" id="4110">
-                        <visible>!window.isactive(tvrecordings) + !window.isactive(radiorecordings)</visible>
-                        <description>TV Guide</description>
-                        <label>31073</label>
-                        <align>center</align>
-                        <textoffsetx>0</textoffsetx>
-                        <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                        <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                        <focusedcolor>textActive</focusedcolor>
-                        <onclick>dialog.close(all,true)</onclick>
-                        <onclick>ActivateWindow(TVGuide)</onclick>
-                        <onclick>Control.SetFocus(10)</onclick>
-                    </control>
-                </control>                
+            <control type="image">
+                <posx>0</posx>
+                <posy>48</posy>
+                <width>5</width>
+                <height>56</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>highlight</colordiffuse>
+            </control>
+            <!--title: one line sits centred beside the accent edge; long titles use both lines-->
+            <control type="label">
+                <posx>48</posx>
+                <posy>24</posy>
+                <width>1104</width>
+                <height>104</height>
+                <aligny>center</aligny>
+                <font>sectionTitle</font>
+                <textcolor>textActive</textcolor>
+                <wrapmultiline>true</wrapmultiline>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <!--details-->
+            <control type="label">
+                <posx>48</posx>
+                <posy>152</posy>
+                <width>252</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>caption</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$LOCALIZE[19029]</label>
+            </control>
+            <control type="label">
+                <posx>48</posx>
+                <posy>184</posy>
+                <width>252</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>itemSubTitle</font>
+                <textcolor>textActive</textcolor>
+                <label fallback="13205">$INFO[ListItem.ChannelName]</label>
+            </control>
+            <control type="label">
+                <posx>324</posx>
+                <posy>152</posy>
+                <width>252</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>caption</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$LOCALIZE[552]</label>
+            </control>
+            <control type="label">
+                <posx>324</posx>
+                <posy>184</posy>
+                <width>252</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>itemSubTitle</font>
+                <textcolor>textActive</textcolor>
+                <label fallback="13205">$INFO[ListItem.StartDate]</label>
+            </control>
+            <control type="label">
+                <posx>600</posx>
+                <posy>152</posy>
+                <width>252</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>caption</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$LOCALIZE[515]</label>
+            </control>
+            <control type="label">
+                <posx>600</posx>
+                <posy>184</posy>
+                <width>252</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>itemSubTitle</font>
+                <textcolor>textActive</textcolor>
+                <label fallback="13205">$INFO[ListItem.Genre]</label>
+            </control>
+            <control type="label">
+                <posx>876</posx>
+                <posy>152</posy>
+                <width>252</width>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>caption</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$LOCALIZE[180]</label>
+            </control>
+            <control type="label">
+                <posx>876</posx>
+                <posy>184</posy>
+                <width>252</width>
+                <height>36</height>
+                <aligny>center</aligny>
+                <font>itemSubTitle</font>
+                <textcolor>textActive</textcolor>
+                <label fallback="13205">$VAR[pvrInfoDuration]</label>
+            </control>
+            <control type="image">
+                <posx>48</posx>
+                <posy>240</posy>
+                <width>1104</width>
+                <height>2</height>
+                <texture>colors/white.png</texture>
+                <colordiffuse>overlay</colordiffuse>
+            </control>
+            <!--plot-->
+            <control type="textbox">
+                <posx>48</posx>
+                <posy>264</posy>
+                <width>1104</width>
+                <height>160</height>
+                <font>textbox</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$INFO[ListItem.Plot]</label>
+                <autoscroll>false</autoscroll>
+                <pagecontrol>61</pagecontrol>
+            </control>
+            <control type="scrollbar" id="61">
+                <posx>1173</posx>
+                <posy>284</posy>
+                <width>6</width>
+                <height>120</height>
+                <texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
+                <texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
+                <texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
+                <onup>noop</onup>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <ondown>8000</ondown>
+            </control>
+            <!--buttons-->
+            <control type="grouplist" id="8000">
+                <posx>48</posx>
+                <posy>456</posy>
+                <width>1104</width>
+                <height>52</height>
+                <orientation>horizontal</orientation>
+                <align>right</align>
+                <itemgap>12</itemgap>
+                <onup>61</onup>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <control type="button" id="5">
+                    <visible>!window.isactive(tvrecordings) + !window.isactive(radiorecordings)</visible>
+                    <description>Switch to Channel</description>
+                    <align>center</align>
+                    <textoffsetx>28</textoffsetx>
+                    <width min="176">auto</width>
+                    <height>52</height>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <label>208</label>
+                </control>
+                <control type="button" id="4">
+                    <visible>false</visible>
+                    <description>Find similar</description>
+                    <align>center</align>
+                    <textoffsetx>28</textoffsetx>
+                    <width min="176">auto</width>
+                    <height>52</height>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <label>19003</label>
+                </control>
+                <control type="button" id="6">
+                    <visible>!window.isactive(tvrecordings) + !window.isactive(radiorecordings)</visible>
+                    <description>Record</description>
+                    <align>center</align>
+                    <textoffsetx>28</textoffsetx>
+                    <width min="176">auto</width>
+                    <height>52</height>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                </control>
+                <control type="button" id="8">
+                    <description>Play recording</description>
+                    <align>center</align>
+                    <textoffsetx>28</textoffsetx>
+                    <width min="176">auto</width>
+                    <height>52</height>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <label>19687</label>
+                </control>
+                <control type="button" id="11">
+                    <visible>false</visible>
+                    <description>Set Reminder</description>
+                    <align>center</align>
+                    <textoffsetx>28</textoffsetx>
+                    <width min="176">auto</width>
+                    <height>52</height>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <label>826</label>
+                </control>
+                <control type="button" id="4110">
+                    <visible>!window.isactive(tvrecordings) + !window.isactive(radiorecordings)</visible>
+                    <description>TV Guide</description>
+                    <label>31073</label>
+                    <align>center</align>
+                    <textoffsetx>28</textoffsetx>
+                    <width min="176">auto</width>
+                    <height>52</height>
+                    <font>smallStrong</font>
+                    <textcolor>textActive</textcolor>
+                    <focusedcolor>focusText</focusedcolor>
+                    <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
+                    <texturenofocus colordiffuse="overlay" border="16">UIControls/rounded.png</texturenofocus>
+                    <onclick>dialog.close(all,true)</onclick>
+                    <onclick>ActivateWindow(TVGuide)</onclick>
+                    <onclick>Control.SetFocus(10)</onclick>
+                </control>
             </control>
         </control>
         <!--debugging-->

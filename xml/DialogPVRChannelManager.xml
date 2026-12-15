@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
     <defaultcontrol always="true">20</defaultcontrol>
-
     <controls>
         <!--background-->
         <include>globalBackground</include>
@@ -16,18 +15,17 @@
                     <posy>-12</posy>
                     <width>1608</width>
                     <height>864</height>
-                    <texture>colors/black.png</texture>
-                    <colordiffuse>overlay</colordiffuse>
-                    <aspectratio>stretch</aspectratio>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
                 </control>
+                <!--accent edge beside the title (was a pink title bar)-->
                 <control type="image">
-                    <posx>0</posx>
-                    <posy>0</posy>
-                    <width>22-col</width>
-                    <height>2-row</height>
+                    <posx>-12</posx>
+                    <posy>14</posy>
+                    <width>5</width>
+                    <height>44</height>
                     <texture>colors/white.png</texture>
                     <colordiffuse>highlight</colordiffuse>
-                    <aspectratio>stretch</aspectratio>
                 </control>
 				<control type="image">
                     <posx>0</posx>

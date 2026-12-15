@@ -13,10 +13,8 @@
                 <posy>-12</posy>
                 <width>456</width>
                 <height>408</height>
-                <aspectratio>stretch</aspectratio>
-                <texture>colors/black.png</texture>
-                <bordersize>0</bordersize>
-                <colordiffuse>overlay</colordiffuse>
+                <texture border="16">UIControls/rounded.png</texture>
+                <colordiffuse>panel</colordiffuse>
             </control>
 			<control type="image">
                 <posx>0</posx>

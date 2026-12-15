@@ -179,8 +179,9 @@
         </definition>
     </include>
 
-    <!--templates Kodi copies to build settings pages (settings and add-on settings)-->
-    <include name="settingsTemplates">
+    <!--category button template: only for windows that have a category list (grouplist 3).
+        If Kodi finds template 10 without grouplist 3 it builds no settings at all, so dialogs must not include it.-->
+    <include name="settingsCategoryTemplate">
         <control type="togglebutton" id="10">
             <description>Category</description>
             <width>384</width>
@@ -195,6 +196,15 @@
             <alttexturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</alttexturefocus>
             <alttexturenofocus border="16">UIControls/category-current.png</alttexturenofocus>
         </control>
+    </include>
+
+    <!--templates Kodi copies to build settings (settings pages, add-on settings, settings dialogs)-->
+    <include name="settingsTemplates">
+        <!--sliderwidth 0 (with no bar textures) drops the inline slider bar, so the value sits flush right like the other rows-->
+        <param name="sliderwidth" default="360"/>
+        <param name="sliderbar" default="UIControls/slider-bar.png"/>
+        <param name="slidernib" default="UIControls/slider-nib.png"/>
+        <definition>
         <control type="button" id="7">
             <description>Setting: button (value on the right)</description>
             <height>64</height>
@@ -258,6 +268,10 @@
             <disabledcolor>textDisabled</disabledcolor>
             <texturefocus colordiffuse="highlight" border="16">UIControls/rounded.png</texturefocus>
             <texturenofocus/>
+            <sliderwidth>$PARAM[sliderwidth]</sliderwidth>
+            <texturesliderbar colordiffuse="cardDim" border="12,0,12,0">$PARAM[sliderbar]</texturesliderbar>
+            <textureslidernib>$PARAM[slidernib]</textureslidernib>
+            <textureslidernibfocus>$PARAM[slidernib]</textureslidernibfocus>
         </control>
         <control type="colorbutton" id="15">
             <description>Setting: colour</description>
@@ -286,6 +300,7 @@
             <texture>UIControls/separator.png</texture>
             <colordiffuse>overlay</colordiffuse>
         </control>
+        </definition>
     </include>
 
     <!--a row in a settings-style list: label left, value right, faint pill when the list isn't focused-->

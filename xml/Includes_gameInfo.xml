@@ -961,8 +961,8 @@
                         <posy>0</posy>
                         <width>320</width>
                         <font>itemSubTitle</font>
-                        <textcolor>highlightText</textcolor>
-                        <label>[B]$INFO[ListItem.Label][/B]</label>
+                        <textcolor>textSecondary</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
                     </control>
                     <control type="label">
                         <posx>12</posx>
@@ -1066,8 +1066,8 @@
                     <font>thumbTitle</font>
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
-                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
+                    <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                    <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
                     <focusedcolor>focusText</focusedcolor>
                     <label>208</label>
                     <onclick>Dialog.Close(all,true)</onclick>
@@ -1079,10 +1079,10 @@
                     <font>thumbTitle</font>
                     <align>center</align>
                     <textoffsetx>0</textoffsetx>
-                    <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                    <texturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</texturenofocus>
-                    <alttexturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</alttexturefocus>
-                    <alttexturenofocus border="24" colordiffuse="scrimMedium">masks/menuTitle.png</alttexturenofocus>
+                    <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                    <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                    <alttexturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</alttexturefocus>
+                    <alttexturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</alttexturenofocus>
                     <focusedcolor>focusText</focusedcolor>
                     <label>14076</label>
                     <altlabel>14077</altlabel>

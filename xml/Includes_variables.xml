@@ -90,6 +90,39 @@
         <value condition="String.IsEqual(ListItem.FileExtension,zip) | String.IsEqual(ListItem.FileExtension,rar) | String.IsEqual(ListItem.FileExtension,7z) | String.IsEqual(ListItem.FileExtension,gz) | String.IsEqual(ListItem.FileExtension,tar) | String.IsEqual(ListItem.FileExtension,bz2) | String.IsEqual(ListItem.FileExtension,xz)"></value>
         <value></value>
     </variable>
+    <!--video OSD: channel for live TV, else show and season / episode-->
+    <variable name="videoOSDSubtitle">
+        <value condition="Pvr.IsPlayingTv">$INFO[VideoPlayer.ChannelName]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season,  ·  S]$INFO[VideoPlayer.Episode, E]</value>
+    </variable>
+    <!--PVR info: "45 min" or "1 hr 05 min"-->
+    <variable name="pvrInfoDuration">
+        <value condition="String.IsEmpty(ListItem.Duration(H)) | String.IsEqual(ListItem.Duration(H),0)">$INFO[ListItem.Duration(M),, min]</value>
+        <value>$INFO[ListItem.Duration(H),, hr ]$INFO[ListItem.Duration(MM),, min]</value>
+    </variable>
+    <!--skin settings: description of the focused setting-->
+    <variable name="skinSettingsHelp">
+        <value condition="Control.HasFocus(2)">$LOCALIZE[31300]</value>
+        <value condition="Control.HasFocus(3)">$LOCALIZE[31301]</value>
+        <value condition="Control.HasFocus(4)">$LOCALIZE[31302]</value>
+        <value condition="Control.HasFocus(5)">$LOCALIZE[31303]</value>
+        <value condition="Control.HasFocus(18)">$LOCALIZE[31304]</value>
+        <value condition="Control.HasFocus(19)">$LOCALIZE[31305]</value>
+        <value condition="Control.HasFocus(20)">$LOCALIZE[31306]</value>
+        <value condition="Control.HasFocus(1)">$LOCALIZE[31307]</value>
+        <value condition="Control.HasFocus(21)">$LOCALIZE[31308]</value>
+        <value condition="Control.HasFocus(17)">$LOCALIZE[31309]</value>
+        <value condition="Control.HasFocus(10)">$LOCALIZE[31310]</value>
+        <value condition="Control.HasFocus(7)">$LOCALIZE[31311]</value>
+        <value condition="Control.HasFocus(8)">$LOCALIZE[31312]</value>
+        <value condition="Control.HasFocus(9)">$LOCALIZE[31313]</value>
+        <value condition="Control.HasFocus(8001)">$LOCALIZE[31314]</value>
+        <value condition="Control.HasFocus(8002)">$LOCALIZE[31315]</value>
+    </variable>
+    <variable name="skinBackgroundFolder">
+        <value condition="String.IsEmpty(Skin.String(homeBackground))">$LOCALIZE[571]</value>
+        <value>$INFO[Skin.String(homeBackground)]</value>
+    </variable>
     <!--settings section icon-->
     <variable name="settingsSectionGlyph">
         <value condition="Window.IsActive(playersettings)"></value>

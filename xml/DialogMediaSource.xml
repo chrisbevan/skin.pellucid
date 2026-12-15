@@ -10,13 +10,21 @@
             <!--animations-->
             <include>modalDialogInOutVertical</include>
             <control type="image">
-                <posx>0</posx>
-                <posy>0</posy>
-                <width>12-col</width>
-                <height>2-row</height>
+                <posx>-24</posx>
+                <posy>-24</posy>
+                <width>912</width>
+                <height>432</height>
+                <texture border="16">UIControls/rounded.png</texture>
+                <colordiffuse>panel</colordiffuse>
+            </control>
+            <!--accent edge beside the title (was a pink title bar)-->
+            <control type="image">
+                <posx>-24</posx>
+                <posy>14</posy>
+                <width>5</width>
+                <height>44</height>
                 <texture>colors/white.png</texture>
                 <colordiffuse>highlight</colordiffuse>
-                <aspectratio>stretch</aspectratio>
             </control>
             <control type="label">
                 <posx>24</posx>
@@ -106,7 +114,6 @@
                     </content>
                 </control>
             </control>
-
             <control type="group">
                 <posx>0</posx>
                 <posy>96</posy>

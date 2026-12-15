@@ -14,19 +14,18 @@
                 <posy>-12</posy>
                 <width>1324</width>
                 <height>20-row</height>
-                <texture border="24">dialogBackground.png</texture>
-                <border></border>
-                <colordiffuse>overlay</colordiffuse>
+                <texture border="16">UIControls/rounded.png</texture>
+                <colordiffuse>panel</colordiffuse>
                 <aspectratio>stretch</aspectratio>
             </control>
+            <!--accent edge beside the title (was a pink title bar)-->
             <control type="image">
-                <posx>0</posx>
-                <posy>0</posy>
-                <width>18-col</width>
-                <height>2-row</height>
-                <texture border="10">masks/menuTitle2.png</texture>
+                <posx>-12</posx>
+                <posy>14</posy>
+                <width>5</width>
+                <height>44</height>
+                <texture>colors/white.png</texture>
                 <colordiffuse>highlight</colordiffuse>
-                <aspectratio>stretch</aspectratio>
             </control>
             <control type="label">
                 <posx>24</posx>

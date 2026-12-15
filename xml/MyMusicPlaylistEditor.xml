@@ -15,10 +15,18 @@
                     <posx>0</posx>
                     <posy>0</posy>
                     <width>22-col</width>
-                    <height>2-row</height>
+                    <height>21-row</height>
+                    <texture border="16">UIControls/rounded.png</texture>
+                    <colordiffuse>panel</colordiffuse>
+                </control>
+                <!--accent edge beside the title (was a pink title bar)-->
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>14</posy>
+                    <width>5</width>
+                    <height>44</height>
                     <texture>colors/white.png</texture>
                     <colordiffuse>highlight</colordiffuse>
-                    <aspectratio>stretch</aspectratio>
                 </control>
                 <!--title-->
                 <control type="label">
@@ -30,15 +38,6 @@
                     <label>31057</label>
                     <textcolor>textActive</textcolor>
                     <shadowcolor></shadowcolor>
-                </control>
-                <control type="image">
-                    <posx>0</posx>
-                    <posy>2-row</posy>
-                    <width>22-col</width>
-                    <height>19-row</height>
-                    <texture>colors/black.png</texture>
-                    <colordiffuse>overlay</colordiffuse>
-                    <aspectratio>stretch</aspectratio>
                 </control>
                 <control type="image">
                     <posx>18-col</posx>

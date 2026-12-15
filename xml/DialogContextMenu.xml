@@ -14,8 +14,8 @@
 		<control type="group">
 	        <control type="button" id="1000">
 	            <description>Buttons</description>
-                <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                <focusedcolor>textActive</focusedcolor>
+                <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                <focusedcolor>focusText</focusedcolor>
 	            <width>8-col</width>
                 <align>left</align>
                 <textoffsetx>24</textoffsetx>

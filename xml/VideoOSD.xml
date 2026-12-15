@@ -18,6 +18,7 @@
             <label>$INFO[System.Date(DDD)], $INFO[system.Date(mmm d)]</label>
             <textcolor>textActive</textcolor>
         </control>
+        <!--side panel: full height, slides in from the right-->
         <control type="group">
             <posx>1284</posx>
             <posy>0</posy>
@@ -34,213 +35,247 @@
                 <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
                 <effect type="slide" start="0" end="900" time="anim-std" tween="sine" easing="inout"/>
             </animation>
-            <!--overlay-->
             <control type="image">
                 <posx>0</posx>
                 <posy>0</posy>
-                <width>12-col</width>
+                <width>636</width>
                 <height>fullscreenHeight</height>
-                <texture>colors/black.png</texture>
-                <colordiffuse>scrimMedium</colordiffuse>
+                <texture>colors/white.png</texture>
+                <colordiffuse>panel</colordiffuse>
+            </control>
+            <!--soft edge shadow, as on the side menu (mirrored)-->
+            <control type="image">
+                <posx>-48</posx>
+                <posy>0</posy>
+                <width>48</width>
+                <height>fullscreenHeight</height>
+                <texture flipx="true">gradients/left.png</texture>
+                <colordiffuse>99FFFFFF</colordiffuse>
                 <aspectratio>stretch</aspectratio>
             </control>
             <control type="group">
-                <posx>36</posx>
-                <posy>row-1-begin</posy>
-                <control type="grouplist">
-					<posx>0</posx>
-                    <posy>0</posy>
-					<orientation>vertical</orientation>
-					<itemgap>32</itemgap>
-					<control type="label">
-                        <visible>!Pvr.IsPlayingTv</visible>
-	                    <width>8-col</width>
-	                    <align>left</align>
-	                    <height>1-row</height>
-	                    <font>menuTitle</font>
-	                    <textcolor>textActive</textcolor>
-	                    <label>$INFO[videoplayer.TVShowTitle] $INFO[videoplayer.season,(S,] $INFO[videoplayer.Episode,Ep,)]</label>
-	                </control>
-					<control type="label">
-                        <visible>Pvr.IsPlayingTv</visible>
-	                    <width>8-col</width>
-	                    <align>left</align>
-	                    <height>1-row</height>
-	                    <font>menuTitle</font>
-	                    <textcolor>textActive</textcolor>
-	                    <label>$INFO[VideoPlayer.ChannelName]</label>
-	                </control>
-					<control type="label">
-	                    <width>8-col-gutter</width>
-	                    <align>left</align>
-	                    <height>3-row</height>
-	                    <aligny>center</aligny>
-	                    <font>largeTitle</font>
-	                    <textcolor>textActive</textcolor>
-						<wrapmultiline>true</wrapmultiline>
-	                    <label>$INFO[videoplayer.title]</label>
-	                </control>
-				</control>
-				<!--player position-->
-				<control type="group">
-					<posx>0</posx>
-                    <posy>6-row</posy>
-					<control type="label">
-						<visible>!Pvr.IsPlayingTv</visible>
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>2-col</width>
-                        <font>itemSubTitle</font>
-                        <textcolor>highlightText</textcolor>
-                        <label>[B]$LOCALIZE[31143][/B]</label>
-                        <shadowcolor></shadowcolor>
-                    </control>
-					<control type="label">
-						<visible>!Pvr.IsPlayingTv</visible>
-                        <posx>0</posx>
-                        <posy>32</posy>
-                        <width>6-col</width>
-                        <font>itemTitle</font>
-                        <textcolor>textActive</textcolor>
-                        <label fallback="13205">[B]$INFO[player.timeremaining][/B]</label>
-                        <shadowcolor></shadowcolor>
-                    </control>
-
-					<control type="label">
-						<visible>!Pvr.IsPlayingTv</visible>
-                        <posx>3-col-gutter</posx>
-                        <posy>0</posy>
-                        <width>2-col</width>
-                        <font>itemSubTitle</font>
-                        <textcolor>highlightText</textcolor>
-                        <label>[B]$LOCALIZE[31245][/B]</label>
-                        <shadowcolor></shadowcolor>
-                    </control>
-					<control type="label">
-						<visible>!Pvr.IsPlayingTv</visible>
-                        <posx>3-col-gutter</posx>
-                        <posy>32</posy>
-                        <width>6-col</width>
-                        <font>itemTitle</font>
-                        <textcolor>textActive</textcolor>
-                        <label fallback="13205">[B]$INFO[VideoPlayer.FinishTime][/B]</label>
-                        <shadowcolor></shadowcolor>
-                    </control>
-
-					<control type="label">
-						<visible>Pvr.IsPlayingTv</visible>
-                        <posx>0</posx>
-                        <posy>0</posy>
-                        <width>2-col</width>
-                        <font>itemSubTitle</font>
-                        <textcolor>highlightText</textcolor>
-                        <label>[B]$LOCALIZE[31160][/B]</label>
-                        <shadowcolor></shadowcolor>
-                    </control>
-					<control type="label">
-						<visible>Pvr.IsPlayingTv</visible>
-                        <posx>0</posx>
-                        <posy>32</posy>
-                        <width>6-col</width>
-                        <font>itemTitle</font>
-                        <textcolor>textActive</textcolor>
-                        <label fallback="13205">$INFO[VideoPlayer.EndTime]</label>
-                        <shadowcolor></shadowcolor>
-                    </control>
-					<control type="label">
-						<visible>Pvr.IsPlayingTv</visible>
-                        <posx>3-col-gutter</posx>
-                        <posy>0</posy>
-                        <width>2-col</width>
-                        <font>itemSubTitle</font>
-                        <textcolor>highlightText</textcolor>
-                        <label>[B]$LOCALIZE[19031][/B]</label>
-                        <shadowcolor></shadowcolor>
-                    </control>
-					<control type="label">
-						<visible>Pvr.IsPlayingTv</visible>
-                        <posx>3-col-gutter</posx>
-                        <posy>32</posy>
-                        <width>5-col-gutter</width>
-                        <font>itemTitle</font>
-                        <textcolor>textActive</textcolor>
-                        <label fallback="13205">$INFO[VideoPlayer.NextTitle]</label>
-                        <shadowcolor></shadowcolor>
-                    </control>
-				</control>
-                <!--synopsis-->
+                <posx>48</posx>
+                <posy>0</posy>
+                <!--show (season, episode) or channel, then the title-->
+                <control type="image">
+                    <visible>Pvr.IsPlayingTv | !String.IsEmpty(VideoPlayer.TVShowTitle)</visible>
+                    <posx>-48</posx>
+                    <posy>58</posy>
+                    <width>5</width>
+                    <height>28</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
+                </control>
+                <control type="label">
+                    <posx>0</posx>
+                    <posy>54</posy>
+                    <width>540</width>
+                    <height>36</height>
+                    <aligny>center</aligny>
+                    <font>itemSubTitle</font>
+                    <textcolor>textSecondary</textcolor>
+                    <label>$VAR[videoOSDSubtitle]</label>
+                </control>
+                <control type="label">
+                    <posx>0</posx>
+                    <posy>100</posy>
+                    <width>540</width>
+                    <height>128</height>
+                    <aligny>top</aligny>
+                    <font>largeTitle2</font>
+                    <textcolor>textActive</textcolor>
+                    <wrapmultiline>true</wrapmultiline>
+                    <label>$INFO[VideoPlayer.Title]</label>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>250</posy>
+                    <width>540</width>
+                    <height>2</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <!--times-->
+                <control type="label">
+                    <visible>!Pvr.IsPlayingTv</visible>
+                    <posx>0</posx>
+                    <posy>274</posy>
+                    <width>246</width>
+                    <height>30</height>
+                    <aligny>center</aligny>
+                    <font>caption</font>
+                    <textcolor>textSecondary</textcolor>
+                    <label>$LOCALIZE[31143]</label>
+                </control>
+                <control type="label">
+                    <visible>!Pvr.IsPlayingTv</visible>
+                    <posx>0</posx>
+                    <posy>308</posy>
+                    <width>246</width>
+                    <height>40</height>
+                    <aligny>center</aligny>
+                    <font>itemTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <label fallback="13205">$INFO[Player.TimeRemaining]</label>
+                </control>
+                <control type="label">
+                    <visible>!Pvr.IsPlayingTv</visible>
+                    <posx>294</posx>
+                    <posy>274</posy>
+                    <width>246</width>
+                    <height>30</height>
+                    <aligny>center</aligny>
+                    <font>caption</font>
+                    <textcolor>textSecondary</textcolor>
+                    <label>$LOCALIZE[31245]</label>
+                </control>
+                <control type="label">
+                    <visible>!Pvr.IsPlayingTv</visible>
+                    <posx>294</posx>
+                    <posy>308</posy>
+                    <width>246</width>
+                    <height>40</height>
+                    <aligny>center</aligny>
+                    <font>itemTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <label fallback="13205">$INFO[VideoPlayer.FinishTime]</label>
+                </control>
+                <control type="label">
+                    <visible>Pvr.IsPlayingTv</visible>
+                    <posx>0</posx>
+                    <posy>274</posy>
+                    <width>246</width>
+                    <height>30</height>
+                    <aligny>center</aligny>
+                    <font>caption</font>
+                    <textcolor>textSecondary</textcolor>
+                    <label>$LOCALIZE[31160]</label>
+                </control>
+                <control type="label">
+                    <visible>Pvr.IsPlayingTv</visible>
+                    <posx>0</posx>
+                    <posy>308</posy>
+                    <width>246</width>
+                    <height>40</height>
+                    <aligny>center</aligny>
+                    <font>itemTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <label fallback="13205">$INFO[VideoPlayer.EndTime]</label>
+                </control>
+                <control type="label">
+                    <visible>Pvr.IsPlayingTv</visible>
+                    <posx>294</posx>
+                    <posy>274</posy>
+                    <width>246</width>
+                    <height>30</height>
+                    <aligny>center</aligny>
+                    <font>caption</font>
+                    <textcolor>textSecondary</textcolor>
+                    <label>$LOCALIZE[19031]</label>
+                </control>
+                <control type="label">
+                    <visible>Pvr.IsPlayingTv</visible>
+                    <posx>294</posx>
+                    <posy>308</posy>
+                    <width>246</width>
+                    <height>40</height>
+                    <aligny>center</aligny>
+                    <font>itemTitle</font>
+                    <textcolor>textActive</textcolor>
+                    <label fallback="13205">$INFO[VideoPlayer.NextTitle]</label>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>368</posy>
+                    <width>540</width>
+                    <height>2</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <!--plot-->
                 <control type="textbox">
                     <posx>0</posx>
-                    <posy>9-row</posy>
-                    <font>textbox</font>
+                    <posy>392</posy>
                     <width>540</width>
-                    <align>left</align>
-                    <textcolor>textActive</textcolor>
-                    <height>314</height>
-                    <label fallback="31205">$INFO[videoplayer.plot]</label>
+                    <height>464</height>
+                    <font>textbox</font>
+                    <textcolor>textSecondary</textcolor>
+                    <label fallback="31205">$INFO[VideoPlayer.Plot]</label>
                     <autoscroll>false</autoscroll>
-                    <shadowcolor></shadowcolor>
                     <pagecontrol>61</pagecontrol>
                 </control>
                 <control type="scrollbar" id="61">
-                    <posx>12r</posx>
-                    <posy>9-row</posy>
-                    <height>7-row</height>
+                    <posx>561</posx>
+                    <posy>544</posy>
+                    <width>6</width>
+                    <height>160</height>
+                    <texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
+                    <texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
+                    <texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
+                    <onup>noop</onup>
+                    <onleft>noop</onleft>
+                    <onright>noop</onright>
                     <ondown>8001</ondown>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>896</posy>
+                    <width>540</width>
+                    <height>2</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
                 </control>
             </control>
             <!--player controls-->
             <control type="panel" id="8001">
-                <posx>36</posx>
-                <posy>row-26-begin</posy>
-                <width>10-col</width>
-                <height>2-row</height>
-                <itemgap>0</itemgap>
-                <onup>Control.SetFocus(61)</onup>
+                <posx>48</posx>
+                <posy>954</posy>
+                <width>540</width>
+                <height>72</height>
                 <orientation>horizontal</orientation>
-                <itemlayout width="128" height="2-row">
-					<control type="image">
+                <onup>61</onup>
+                <onleft>noop</onleft>
+                <onright>noop</onright>
+                <itemlayout width="100" height="72">
+                    <control type="image">
                         <posx>0</posx>
                         <posy>0</posy>
-                        <width>116</width>
-                        <height>2-row</height>
-                        <aspectratio>stretch</aspectratio>
-                        <texture diffuse="masks/square.png">colors/black.png</texture>
+                        <width>88</width>
+                        <height>72</height>
+                        <texture border="16">UIControls/rounded.png</texture>
                         <colordiffuse>overlay</colordiffuse>
                     </control>
                     <control type="label">
                         <posx>0</posx>
                         <posy>0</posy>
-                        <width>116</width>
-                        <height>2-row</height>
+                        <width>88</width>
+                        <height>72</height>
                         <align>center</align>
                         <aligny>center</aligny>
                         <font>symbolLarge</font>
                         <textcolor>textActive</textcolor>
-                        <label>$INFO[ListItem.label2]</label>
+                        <label>$INFO[ListItem.Label2]</label>
                     </control>
                 </itemlayout>
-                <focusedlayout width="128" height="2-row">
+                <focusedlayout width="100" height="72">
                     <control type="image">
                         <posx>0</posx>
                         <posy>0</posy>
-                        <width>116</width>
-                        <height>2-row</height>
-                        <aspectratio>stretch</aspectratio>
-                        <texture diffuse="masks/square.png">colors/white.png</texture>
+                        <width>88</width>
+                        <height>72</height>
+                        <texture border="16">UIControls/rounded.png</texture>
                         <colordiffuse>highlight</colordiffuse>
                     </control>
                     <control type="label">
                         <posx>0</posx>
                         <posy>0</posy>
-                        <width>116</width>
-                        <height>2-row</height>
+                        <width>88</width>
+                        <height>72</height>
                         <align>center</align>
                         <aligny>center</aligny>
                         <font>symbolLarge</font>
-                        <textcolor>textActive</textcolor>
-                        <label>$INFO[ListItem.label2]</label>
-                        <shadowcolor></shadowcolor>
+                        <textcolor>focusText</textcolor>
+                        <label>$INFO[ListItem.Label2]</label>
                     </control>
                 </focusedlayout>
                 <content>     

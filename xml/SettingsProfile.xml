@@ -18,18 +18,17 @@
                 <posy>-12</posy>
                 <width>600</width>
                 <height>768</height>
-                <texture>colors/black.png</texture>
-                <colordiffuse>overlay</colordiffuse>
-                <aspectratio>stretch</aspectratio>
+                <texture border="16">UIControls/rounded.png</texture>
+                <colordiffuse>panel</colordiffuse>
             </control>
+            <!--accent edge beside the title (was a pink title bar)-->
             <control type="image">
-                <posx>0</posx>
-                <posy>0</posy>
-                <width>8-col</width>
-                <height>2-row</height>
+                <posx>-12</posx>
+                <posy>14</posy>
+                <width>5</width>
+                <height>44</height>
                 <texture>colors/white.png</texture>
                 <colordiffuse>highlight</colordiffuse>
-                <aspectratio>stretch</aspectratio>
             </control>
             <control type="label">
                 <posx>24</posx>
@@ -90,7 +89,6 @@
                 <height>204</height>
                 <onup>4</onup>
                 <itemlayout width="8-col" height="84">
-                    
                     <control type="image">
                         <posx>0</posx>
                         <posy>0</posy>
@@ -100,7 +98,6 @@
                         <texture fallback="colors/offblack.png">$INFO[listitem.icon]</texture>
                         <bordersize>0</bordersize>
                     </control>
-                 
                     <control type="label">
                         <posx>1-col-indent</posx>
                         <posy>0</posy>

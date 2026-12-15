@@ -323,7 +323,7 @@
                 <height>80</height>
                 <aspectratio>keep</aspectratio>
                 <animation effect="rotate" end="-45" center="auto" time="200" delay="600" loop="true" reversible="false" condition="true">Conditional</animation>
-                <texture colordiffuse="44ffffff">spinner.png</texture>
+                <texture colordiffuse="ccad1e4e">spinner.png</texture>
                 <animation effect="fade" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout">WindowOpen</animation>
             </control>
             <control type="image">

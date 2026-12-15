@@ -132,9 +132,9 @@
                             <textoffsetx>0</textoffsetx>
                             <label>Artist</label>
                             <width>3-col</width>
-                            <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                            <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
-                            <focusedcolor>textActive</focusedcolor>
+                            <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                            <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                            <focusedcolor>focusText</focusedcolor>
                             <onclick>activateWindow(Music,musicdb://artists/)</onclick>
                         </control>
                         <control type="button" id="2101">
@@ -142,9 +142,9 @@
                             <textoffsetx>0</textoffsetx>
                             <label>Album</label>
                             <width>3-col</width>
-                            <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                            <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
-                            <focusedcolor>textActive</focusedcolor>
+                            <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                            <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                            <focusedcolor>focusText</focusedcolor>
                             <onclick>activateWindow(Music,musicdb://albums/)</onclick>
                         </control>
                         <control type="button" id="2102">
@@ -152,9 +152,9 @@
                             <textoffsetx>0</textoffsetx>
                             <label>Queue</label>
                             <width>3-col</width>
-                            <texturefocus border="24" colordiffuse="highlight">masks/menuTitle.png</texturefocus>
-                            <texturenofocus border="24" colordiffuse="scrimLight">masks/menuTitle.png</texturenofocus>
-                            <focusedcolor>textActive</focusedcolor>
+                            <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                            <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                            <focusedcolor>focusText</focusedcolor>
                             <onclick>setfocus(59)</onclick>
                         </control>
                     </control>
