@@ -1,84 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--Now playing tab (music playing, away from home and the now playing screen): a dark tab hanging from the top
+    edge with rounded lower corners; pink status tile (equaliser, or play / pause glyph), title and artist,
+    and the time remaining on the right.-->
 <window type="dialog" id="1102">
     <visible>player.hasaudio + !Window.IsActive(visualisation) + !window.isactive(home) + !window.isactive(musicplaylist)</visible>
     <controls>
         <control type="group">
             <posx>col-12-begin</posx>
-            <posy>-2</posy>
+            <posy>0</posy>
             <animation type="windowopen">
                 <effect type="slide" start="0,-50" end="0,0" delay="anim-delay" time="anim-std" tween="sine" easing="inout"/>
                 <effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
             </animation>
+            <animation type="windowclose">
+                <effect type="slide" start="0,0" end="0,-50" time="anim-close" tween="sine" easing="inout"/>
+                <effect type="fade" start="100" end="0" time="anim-close" tween="sine" easing="inout"/>
+            </animation>
+            <!--tab: top corners sit off screen-->
             <control type="image">
-				<animation type="conditional" condition="true">
-					<effect type="fade" start="100" end="33" time="0"/>
-				</animation>
                 <posx>0</posx>
-                <posy>0</posy>
-                <width>72</width>
-                <height>54</height>
-                <texture diffuse="masks/nowPlaying1.png">colors/white.png</texture>
-                <colordiffuse>highlight</colordiffuse>
+                <posy>-16</posy>
+                <width>576</width>
+                <height>72</height>
+                <texture border="16">UIControls/rounded.png</texture>
+                <colordiffuse>panel</colordiffuse>
             </control>
-			<control type="image">
-                <posx>1-col</posx>
-                <posy>0</posy>
-                <width>504</width>
-                <height>54</height>
-                <texture diffuse="masks/nowPlaying2.png">colors/white.png</texture>
+            <!--status tile-->
+            <control type="image">
+                <posx>8</posx>
+                <posy>8</posy>
+                <width>40</width>
+                <height>40</height>
+                <texture border="8">UIControls/rounded8.png</texture>
                 <colordiffuse>highlight</colordiffuse>
             </control>
             <control type="image">
                 <visible>!player.paused + !Skin.HasSetting(lowPowerMode)</visible>
                 <posx>12</posx>
-                <posy>-10</posy>
-                <width>1-col-gutter</width>
-                <height>1-col-gutter</height>
+                <posy>12</posy>
+                <width>32</width>
+                <height>32</height>
                 <texture>equaliser.gif</texture>
             </control>
             <control type="label">
                 <visible>!player.paused + Skin.HasSetting(lowPowerMode)</visible>
-                <posx>3</posx>
-                <posy>-9</posy>
-                <width>1-col-textbox</width>
-                <height>2-row</height>
+                <posx>8</posx>
+                <posy>8</posy>
+                <width>40</width>
+                <height>40</height>
                 <align>center</align>
                 <aligny>center</aligny>
                 <font>symbol</font>
-                <textcolor>textActive</textcolor>
-                <shadowcolor></shadowcolor>
+                <textcolor>focusText</textcolor>
                 <label></label>
             </control>
             <control type="label">
                 <visible>player.paused</visible>
-                <posx>3</posx>
-                <posy>-9</posy>
-                <width>1-col-textbox</width>
-                <height>2-row</height>
+                <posx>8</posx>
+                <posy>8</posy>
+                <width>40</width>
+                <height>40</height>
                 <align>center</align>
                 <aligny>center</aligny>
                 <font>symbol</font>
-                <textcolor>textActive</textcolor>
-                <shadowcolor></shadowcolor>
+                <textcolor>focusText</textcolor>
                 <label></label>
                 <animation type="conditional" condition="true" loop="true">
-                    <effect type="fade" start="0" end="100" time="1000"/>
-                    <effect type="fade" start="100" end="0" time="1000" delay="1000"/>
+                    <effect type="fade" start="100" end="40" time="1000"/>
+                    <effect type="fade" start="40" end="100" time="1000" delay="1000"/>
                 </animation>
             </control>
+            <!--title and artist, time remaining-->
             <control type="label">
-                <description>Artist</description>
-                <posx>1-col-indent</posx>
+                <posx>64</posx>
                 <posy>0</posy>
-                <font>itemSubTitle</font>
-                <width>7-col-gutter</width>
-                <height>54</height>
-                <align>left</align>
+                <width>400</width>
+                <height>56</height>
                 <aligny>center</aligny>
-                <height>1-row</height>
-                <label>$INFO[MusicPlayer.TimeRemaining]  [B]$INFO[musicplayer.Artist,, ][/B]$INFO[MusicPlayer.Title]</label>
-                <scroll>false</scroll>
+                <font>itemSubTitle</font>
                 <textcolor>textActive</textcolor>
+                <scroll>true</scroll>
+                <label>$INFO[MusicPlayer.Title]$INFO[MusicPlayer.Artist,[COLOR textSecondary]  ·  ,[/COLOR]]</label>
+            </control>
+            <control type="label">
+                <left>464</left>
+                <posy>0</posy>
+                <width>96</width>
+                <height>56</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>itemSubTitle</font>
+                <textcolor>textSecondary</textcolor>
+                <label>$INFO[MusicPlayer.TimeRemaining]</label>
             </control>
         </control>
         <!--debugging-->

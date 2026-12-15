@@ -57,7 +57,7 @@
                     <posx>0</posx>
                     <posy>0</posy>
                     <width>9-col</width>
-                    <height>71</height>
+                    <height>72</height>
                     <texture border="16">UIControls/rounded.png</texture>
                     <colordiffuse>scrimMedium</colordiffuse>
                     <aspectratio>stretch</aspectratio>
@@ -118,7 +118,7 @@
                     <posx>0</posx>
                     <posy>0</posy>
                     <width>13-col</width>
-                    <height>71</height>
+                    <height>72</height>
                     <texture border="16">UIControls/rounded.png</texture>
                     <colordiffuse>scrimMedium</colordiffuse>
                     <aspectratio>stretch</aspectratio>

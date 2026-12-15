@@ -123,7 +123,7 @@
                 <label>$INFO[Container.FolderName]</label>
             </control>
             <control type="label">
-                <posx>1428</posx>
+                <left>1428</left>
                 <posy>162</posy>
                 <width>300</width>
                 <height>56</height>

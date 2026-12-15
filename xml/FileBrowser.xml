@@ -7,7 +7,7 @@
     <defaultcontrol always="true">450</defaultcontrol>
     <include>fadeInOut</include>
     <controls>
-        <include>globalBackground</include>
+        <include>dialogBackdrop</include>
         <control type="group">
             <posx>456</posx>
             <posy>138</posy>

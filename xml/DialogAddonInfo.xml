@@ -5,7 +5,7 @@
 <window>
     <defaultcontrol always="true">8000</defaultcontrol>
     <controls>
-        <include>globalBackground</include>
+        <include>dialogBackdrop</include>
         <include content="settingsPanel">
             <param name="glyph" value=""/>
             <param name="title" value="$INFO[ListItem.AddonType]"/>

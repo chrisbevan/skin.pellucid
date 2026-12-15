@@ -3,7 +3,7 @@
     <defaultcontrol always="true">20</defaultcontrol>
     <controls>
         <!--background-->
-        <include>globalBackground</include>
+        <include>dialogBackdrop</include>
         <control type="group">
             <!--animations-->
             <include>modalDialogInOutVertical</include>
@@ -31,7 +31,7 @@
                     <posx>0</posx>
                     <posy>84</posy>
                     <width>16-col</width>
-                    <height>71</height>
+                    <height>72</height>
                     <texture>colors/offblack.png</texture>
                     <aspectratio>stretch</aspectratio>
                 </control>

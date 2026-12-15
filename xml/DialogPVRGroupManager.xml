@@ -3,7 +3,7 @@
     <defaultcontrol always="true">13</defaultcontrol>
     <controls>
         <!--background-->
-        <include>globalBackground</include>
+        <include>dialogBackdrop</include>
         <control type="group">
             <posx>col-3-begin</posx>
             <posy>row-3-begin</posy>
@@ -31,7 +31,7 @@
                 <posx>0</posx>
                 <posy>84</posy>
                 <width>1140</width>
-                <height>71</height>
+                <height>72</height>
                 <texture>colors/offblack.png</texture>
                 <aspectratio>stretch</aspectratio>
                 <colordiffuse>textboxInactive</colordiffuse>

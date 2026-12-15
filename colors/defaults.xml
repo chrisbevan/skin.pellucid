@@ -13,17 +13,19 @@ Pellucid palette. Themes (other files here) override only highlight and highligh
 
     <color name="textActive">ffe8e8e8</color>
     <color name="textSecondary">ffa3a3a3</color>
-    <color name="textDisabled">ff7a7a7a</color>
+    <color name="textDisabled">ff858585</color>
     <color name="focusText">ffffffff</color>
 
     <color name="highlight">ffad1e4e</color>
-    <color name="highlightText">ffad1e4e</color>
+    <color name="highlightText">ffe6527f</color>
 
     <color name="scrimLight">66000000</color>
     <color name="scrimMedium">b3000000</color>
     <color name="scrimHeavy">e6000000</color>
     <color name="cardDim">99ffffff</color>
     <color name="overlay">33ffffff</color>
+    <!--surfaces: page (background), panel (panel), raised rows / chips / tracks (surfaceRaised)-->
+    <color name="surfaceRaised">1affffff</color>
 
     <color name="menuUnselected">ffa3a3a3</color>
     <color name="menuDisabled">aaf0f0f0</color>

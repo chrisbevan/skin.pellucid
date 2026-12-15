@@ -93,7 +93,7 @@
                         <posx>0</posx>
                         <posy>0</posy>
                         <width>69</width>
-                        <height>69</height>
+                        <height>68</height>
                         <aspectratio>stretch</aspectratio>
                         <texture fallback="colors/offblack.png">$INFO[listitem.icon]</texture>
                         <bordersize>0</bordersize>
@@ -114,7 +114,7 @@
                         <posx>1-col</posx>
                         <posy>0</posy>
                         <width>7-col</width>
-                        <height>69</height>
+                        <height>68</height>
                         <aspectratio>stretch</aspectratio>
                         <texture border="16">UIControls/rounded.png</texture>
                         <bordersize>0</bordersize>
@@ -124,7 +124,7 @@
                         <posx>0</posx>
                         <posy>0</posy>
                         <width>1-col</width>
-                        <height>69</height>
+                        <height>68</height>
                         <aspectratio>stretch</aspectratio>
                         <texture fallback="colors/white.png">$INFO[listitem.icon]</texture>
                         <bordersize>0</bordersize>

@@ -59,7 +59,7 @@
 			<width>1-col</width>
 			<onclick>control.setfocus(9000)</onclick>
 			<onleft>control.setfocus(9000)</onleft>
-            <ondown condition="!PVR.IsPlayingRadio">control.setfocus(2100)</ondown>
+            <ondown condition="!PVR.IsPlayingRadio">control.setfocus(3123)</ondown>
 			<oninfo>control.setfocus(9000)</oninfo>
 		</control>
         <!--debugging-->

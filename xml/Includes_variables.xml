@@ -71,9 +71,22 @@
         <value condition="!String.IsEmpty(ListItem.OriginalDate)">$INFO[ListItem.Album]$INFO[ListItem.OriginalDate, (,)]</value>
         <value>$INFO[ListItem.Album]$INFO[ListItem.ReleaseDate, (,)]</value>
     </variable>
+    <!--now playing screen: artist, or the station for radio-->
+    <variable name="nowPlayingArtist">
+        <value condition="Pvr.IsPlayingRadio">$INFO[MusicPlayer.ChannelName]</value>
+        <value>$INFO[MusicPlayer.Artist]</value>
+    </variable>
+    <!--song view: the playing track's row is a faint pink (fainter while paused); the focused row is solid pink-->
+    <variable name="songPlayingRow">
+        <value condition="Player.Paused">40ad1e4e</value>
+        <value>66ad1e4e</value>
+    </variable>
+    <!--song view cover: the album's cover first, so moving between tracks of one album keeps the same image-->
     <variable name="songViewThumb">
-        <value condition="ListItem.IsParentFolder">$INFO[ListItem(1).art(thumb)]</value>
-        <value>$INFO[ListItem.art(thumb)]</value>
+        <value condition="ListItem.IsParentFolder + !String.IsEmpty(ListItem(1).Art(album.thumb))">$INFO[ListItem(1).Art(album.thumb)]</value>
+        <value condition="ListItem.IsParentFolder">$INFO[ListItem(1).Art(thumb)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(album.thumb))">$INFO[ListItem.Art(album.thumb)]</value>
+        <value>$INFO[ListItem.Art(thumb)]</value>
     </variable>
     <!--home background location-->
     <variable name="homeBackgroundLocation">

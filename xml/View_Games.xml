@@ -125,14 +125,14 @@ Skin strings / settings used:
 					<effect type="fade" start="0" end="100" time="anim-std" delay="anim-delay" tween="sine" easing="inout"/>
 				</animation>
 
-				<!--quick link selector-->
+				<!--quick link selector: 1008 wide (search, three quick links, sort, direction), centred-->
 				<control type="group">
-					<posx>col-4-begin</posx>
+					<posx>456</posx>
 					<posy>170</posy>
 					<control type="image">
 						<posx>0</posx>
 						<posy>0</posy>
-						<width>18-col</width>
+						<width>1008</width>
 						<height>2-row</height>
 						<aspectratio>stretch</aspectratio>
 						<texture>masks/menuBar.png</texture>
@@ -141,7 +141,7 @@ Skin strings / settings used:
 					<control type="grouplist" id="9302">
 						<posx>0</posx>
 						<posy>0</posy>
-						<width>18-col</width>
+						<width>1008</width>
 						<height>2-row</height>
 						<orientation>horizontal</orientation>
 						<itemgap>0</itemgap>
@@ -236,28 +236,6 @@ Skin strings / settings used:
 							<label>$VAR[gameSortDirectionGlyph]</label>
 							<onclick>Skin.ToggleSetting(gameSortReverse)</onclick>
 							<ondown>51</ondown>
-						</control>
-						<control type="button" id="4103">
-							<description>Open ES-DE</description>
-							<width>2-col</width>
-							<texturenofocus></texturenofocus>
-							<texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
-							<font>thumbTitle</font>
-							<align>center</align>
-							<textoffsetx>0</textoffsetx>
-							<label>31267</label>
-							<onclick>RunPlugin(plugin://plugin.program.mygames/?action=launch_es)</onclick>
-						</control>
-						<control type="button" id="4104">
-							<description>Open Steam</description>
-							<width>2-col</width>
-							<texturenofocus></texturenofocus>
-							<texturefocus colordiffuse="highlight" border="24">UIControls/button.png</texturefocus>
-							<font>thumbTitle</font>
-							<align>center</align>
-							<textoffsetx>0</textoffsetx>
-							<label>31268</label>
-							<onclick>RunPlugin(plugin://plugin.program.mygames/?action=launch_steam)</onclick>
 						</control>
 					</control>
 				</control>

@@ -1,425 +1,367 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-    <!--playlist-->
+    <!--Now playing screen (music playlist window) and the queue.
+        Hero: rounded cover on the left; on the right "Now playing" with the queue position, title, artist, album (year),
+        a thin progress line with elapsed and remaining time, and pills: Artist (that artist's albums), Album (that album's
+        tracks), Queue. Choosing Queue (or anything that focuses the list) slides the hero away and the queue up.
+        Queue rows: number (equaliser / pause on the playing track), title, artist, album, duration; the playing track is
+        faint pink, the focused one solid pink.-->
     <include name="musicPlayList">
         <control type="group">
             <visible>$EXP[isMusicPlaylist]</visible>
-			<!--Track info-->
-			<control type="group">
-				<posx>col-1-begin</posx>
-				<posy>row-7-begin</posy>
-				<animation type="conditional" condition="control.hasfocus(2100) | control.hasfocus(2101) | control.hasfocus(2102)">
-					<effect type="slide" start="0,0" end="0,-146" time="anim-std" tween="sine" easing="inout"/>
-				</animation>
-				<animation type="conditional" condition="true">
-					<effect type="fade" end="90" time="0"/>
-				</animation>
-				<animation type="conditional" condition="control.hasfocus(59) | control.hasfocus(60)">
-					<effect type="slide" start="0,0" end="0,-1210" time="anim-std" tween="sine" easing="inout"/>
-				</animation>
-				<!--cover art-->
-				<control type="image">
-					<visible>!Visualisation.Enabled</visible>
-	                <posx>612</posx>
-					<posy>-60</posy>
-					<width>7-col</width>
-					<height>7-col</height>
-	                <aspectratio scalediffuse="false">stretch</aspectratio>
-	                <texture diffuse="masks/fullScreenAlbumArt.png" fallback="noAlbumCover.jpg">$INFO[MusicPlayer.Cover]</texture>
-                    <colordiffuse>ffffffff</colordiffuse>
-	            </control>
-				<!--track info-->
-				<control type="group">
-					<posx>0</posx>
-					<posy>12-row</posy>			
-					<control type="label">
-						<posx>7-col</posx>
-						<posy>50</posy>
-						<width>10-col</width>
-						<height>2-row</height>
-						<align>center</align>
-						<font>menuTitle3</font>
-						<textcolor>textActive</textcolor>
-						<scroll>true</scroll>
-						<label>$INFO[MusicPlayer.Title]</label>
-						<shadowcolor>99000000</shadowcolor>
-						<wrapmultiline>true</wrapmultiline>
-					</control>
-					<control type="label">
-						<posx>4-col</posx>
-						<posy>112</posy>
-						<width>16-col</width>
-						<height>3-row</height>
-						<align>center</align>
-						<font>buttonTitle</font>
-						<textcolor>textActive</textcolor>
-						<scroll>true</scroll>
-						<label>[B]$INFO[MusicPlayer.artist][/B][CR]$INFO[MusicPlayer.Album,, ]$INFO[MusicPlayer.year,(,)]</label>
-						<shadowcolor>99000000</shadowcolor>
-					</control>
-					<control type="label">
-                        <visible>Pvr.IsPlayingRadio</visible>
-						<posx>4-col</posx>
-						<posy>112</posy>
-						<width>16-col</width>
-						<height>3-row</height>
-						<align>center</align>
-						<font>buttonTitle</font>
-						<textcolor>textActive</textcolor>
-						<scroll>true</scroll>
-						<label>[B]$INFO[MusicPlayer.channelname][/B]</label>
-						<shadowcolor>99000000</shadowcolor>
-					</control>
-					<control type="progress">
-		                <description>Progress Bar</description>
-		                <posx>9-col</posx>
-		                <posy>230</posy>
-		                <width>6-col</width>
-		                <height>12</height>
-		                <texturebg colordiffuse="textboxInactive">colors/offblack.png</texturebg>
-		                <midtexture colordiffuse="highlight">colors/white.png</midtexture>
-		                <info>player.progress</info>
-		            </control>
-					<control type="label">
-						<posx>628</posx>
-						<posy>6-row</posy>
-						<width>4-col</width>
-						<align>right</align>
-						<font>buttonTitle2</font>
-						<textcolor>textActive</textcolor>
-						<scroll>true</scroll>
-						<label>$INFO[musicplayer.Playlistposition]$INFO[musicplayer.Playlistlength, / ]</label>
-						<shadowcolor>99000000</shadowcolor>
-					</control>
-					<control type="label">
-						<posx>1100</posx>
-						<posy>6-row</posy>
-						<width>4-col</width>
-						<align>left</align>
-						<font>buttonTitle2</font>
-						<textcolor>textActive</textcolor>
-						<scroll>true</scroll>
-						<label>$INFO[MusicPlayer.timeremaining]</label>
-						<shadowcolor>99000000</shadowcolor>
-					</control>
-				</control>
-                
-                <!--track navigation-->
-                <control type="group" id="3123">
-                    <visible>String.IsEmpty(MusicPlayer.ChannelName)</visible>
-                    <posx>540</posx>
-                    <posy>21-row</posy>
-                    
-					<control type="label">
-						<posx>287</posx>
-						<posy>-12</posy>
-						<width>1-col</width>
-						<height>1-col</height>
-						<font>symbol</font>
-						<align>center</align>
-						<aligny>center</aligny>
-						<textcolor>textActive</textcolor>
-						<shadowcolor></shadowcolor>
-						<label></label>
-					</control>
-                    
-                    <control type="grouplist">
-                        <posy>2-row</posy>
-                        <orientation>horizontal</orientation>
-                        <onup>9876</onup>
-                        <control type="button" id="2100">
-                            <align>center</align>
-                            <textoffsetx>0</textoffsetx>
-                            <label>Artist</label>
-                            <width>3-col</width>
-                            <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
-                            <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
-                            <focusedcolor>focusText</focusedcolor>
-                            <onclick>activateWindow(Music,musicdb://artists/)</onclick>
-                        </control>
-                        <control type="button" id="2101">
-                            <align>center</align>
-                            <textoffsetx>0</textoffsetx>
-                            <label>Album</label>
-                            <width>3-col</width>
-                            <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
-                            <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
-                            <focusedcolor>focusText</focusedcolor>
-                            <onclick>activateWindow(Music,musicdb://albums/)</onclick>
-                        </control>
-                        <control type="button" id="2102">
-                            <align>center</align>
-                            <textoffsetx>0</textoffsetx>
-                            <label>Queue</label>
-                            <width>3-col</width>
-                            <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
-                            <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
-                            <focusedcolor>focusText</focusedcolor>
-                            <onclick>setfocus(59)</onclick>
-                        </control>
+            <!--hero-->
+            <control type="group">
+                <visible>Player.HasAudio</visible>
+                <animation type="Conditional" condition="Control.HasFocus(59) | Control.HasFocus(60)">
+                    <effect type="slide" start="0,0" end="0,-120" time="anim-std" tween="sine" easing="inout"/>
+                    <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
+                </animation>
+                <control type="image">
+                    <visible>!Visualisation.Enabled</visible>
+                    <posx>192</posx>
+                    <posy>252</posy>
+                    <width>576</width>
+                    <height>576</height>
+                    <aspectratio>scale</aspectratio>
+                    <fadetime>anim-fast</fadetime>
+                    <texture diffuse="masks/cover.png" fallback="noAlbumCover.jpg" background="true">$INFO[MusicPlayer.Cover]</texture>
+                </control>
+                <control type="group">
+                    <posx>864</posx>
+                    <posy>0</posy>
+                    <control type="label">
+                        <posx>0</posx>
+                        <posy>268</posy>
+                        <width>644</width>
+                        <height>30</height>
+                        <aligny>center</aligny>
+                        <font>caption</font>
+                        <textcolor>highlightText</textcolor>
+                        <label>$LOCALIZE[31323]</label>
+                    </control>
+                    <control type="label">
+                        <visible>!Pvr.IsPlayingRadio</visible>
+                        <left>664</left>
+                        <posy>268</posy>
+                        <width>200</width>
+                        <height>30</height>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                        <font>caption</font>
+                        <textcolor>textSecondary</textcolor>
+                        <label>$INFO[MusicPlayer.PlaylistPosition]$INFO[MusicPlayer.PlaylistLength, / ]</label>
+                    </control>
+                    <control type="label">
+                        <posx>0</posx>
+                        <posy>306</posy>
+                        <width>864</width>
+                        <height>84</height>
+                        <aligny>center</aligny>
+                        <font>largeTitle</font>
+                        <textcolor>textActive</textcolor>
+                        <scroll>true</scroll>
+                        <label>$INFO[MusicPlayer.Title]</label>
+                    </control>
+                    <control type="label">
+                        <posx>0</posx>
+                        <posy>396</posy>
+                        <width>864</width>
+                        <height>44</height>
+                        <aligny>center</aligny>
+                        <font>regular</font>
+                        <textcolor>textActive</textcolor>
+                        <scroll>true</scroll>
+                        <label>$VAR[nowPlayingArtist]</label>
+                    </control>
+                    <control type="label">
+                        <posx>0</posx>
+                        <posy>442</posy>
+                        <width>864</width>
+                        <height>40</height>
+                        <aligny>center</aligny>
+                        <font>itemTitle</font>
+                        <textcolor>textSecondary</textcolor>
+                        <scroll>true</scroll>
+                        <label>$INFO[MusicPlayer.Album]$INFO[MusicPlayer.Year, (,)]</label>
+                    </control>
+                    <!--progress and times-->
+                    <control type="progress">
+                        <posx>0</posx>
+                        <posy>526</posy>
+                        <width>864</width>
+                        <height>6</height>
+                        <texturebg colordiffuse="overlay">colors/white.png</texturebg>
+                        <midtexture colordiffuse="highlight">colors/white.png</midtexture>
+                        <lefttexture/>
+                        <righttexture/>
+                        <info>Player.Progress</info>
+                    </control>
+                    <control type="label">
+                        <posx>0</posx>
+                        <posy>544</posy>
+                        <width>300</width>
+                        <height>36</height>
+                        <aligny>center</aligny>
+                        <font>itemSubTitle</font>
+                        <textcolor>textSecondary</textcolor>
+                        <label>$INFO[MusicPlayer.Time]</label>
+                    </control>
+                    <control type="label">
+                        <left>564</left>
+                        <posy>544</posy>
+                        <width>300</width>
+                        <height>36</height>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                        <font>itemSubTitle</font>
+                        <textcolor>textSecondary</textcolor>
+                        <label>$INFO[MusicPlayer.TimeRemaining,-]</label>
                     </control>
                 </control>
-                
+                <!--Artist, Album, Queue (not for radio)-->
+                <control type="grouplist" id="3123">
+                    <visible>String.IsEmpty(MusicPlayer.ChannelName)</visible>
+                    <posx>864</posx>
+                    <posy>776</posy>
+                    <width>864</width>
+                    <height>52</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>12</itemgap>
+                    <onup>9876</onup>
+                    <ondown>59</ondown>
+                    <onleft>9000</onleft>
+                    <onright>noop</onright>
+                    <control type="button" id="2100">
+                        <visible>!String.IsEmpty(MusicPlayer.Artist)</visible>
+                        <width min="176">auto</width>
+                        <height>52</height>
+                        <align>center</align>
+                        <textoffsetx>28</textoffsetx>
+                        <font>smallStrong</font>
+                        <textcolor>textActive</textcolor>
+                        <focusedcolor>focusText</focusedcolor>
+                        <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                        <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                        <label>$LOCALIZE[557]</label>
+                        <onclick>ActivateWindow(Music,"musicdb://albums/?albumartistsonly=false&amp;artist=$INFO[MusicPlayer.Artist]",return)</onclick>
+                    </control>
+                    <control type="button" id="2101">
+                        <visible>!String.IsEmpty(MusicPlayer.Album)</visible>
+                        <width min="176">auto</width>
+                        <height>52</height>
+                        <align>center</align>
+                        <textoffsetx>28</textoffsetx>
+                        <font>smallStrong</font>
+                        <textcolor>textActive</textcolor>
+                        <focusedcolor>focusText</focusedcolor>
+                        <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                        <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                        <label>$LOCALIZE[558]</label>
+                        <onclick>ActivateWindow(Music,"musicdb://songs/?album=$INFO[MusicPlayer.Album]",return)</onclick>
+                    </control>
+                    <control type="button" id="2102">
+                        <visible>true</visible>
+                        <width min="176">auto</width>
+                        <height>52</height>
+                        <align>center</align>
+                        <textoffsetx>28</textoffsetx>
+                        <font>smallStrong</font>
+                        <textcolor>textActive</textcolor>
+                        <focusedcolor>focusText</focusedcolor>
+                        <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                        <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                        <label>$LOCALIZE[31123]</label>
+                        <onclick>SetFocus(59)</onclick>
+                    </control>
+                </control>
+            </control>
+            <!--queue: slides up when focused (always shown when nothing is playing)-->
+            <control type="group">
+                <animation type="Conditional" condition="Player.HasAudio + ![Control.HasFocus(59) | Control.HasFocus(60)]">
+                    <effect type="slide" start="0,0" end="0,200" time="anim-std" tween="sine" easing="inout"/>
+                    <effect type="fade" start="100" end="0" time="anim-std" tween="sine" easing="inout"/>
+                </animation>
                 <control type="panel" id="59">
-                    <posx>0</posx>
-                    <posy>1140</posy>
-                    <width>24-col</width>
-                    <height>23-row</height>
+                    <posx>96</posx>
+                    <posy>216</posy>
+                    <width>1728</width>
+                    <height>816</height>
                     <onleft>9000</onleft>
                     <onright>60</onright>
-                    <onup>3123</onup>
+                    <onup condition="Control.IsVisible(3123)">2102</onup>
                     <ondown>59</ondown>
-                    <onback>3123</onback>
+                    <onback condition="Control.IsVisible(3123)">2102</onback>
                     <pagecontrol>60</pagecontrol>
-                    <scrolltime tween="sine" easing="out">400</scrolltime>
-                    <itemlayout width="23-col" height="2-row">
-        				<control type="image">
-        					<posx>0</posx>
-        					<posy>0</posy>
-        					<width>76</width>
-        					<height>69</height>
-        					<aspectratio>stretch</aspectratio>
-        					<texture diffuse="masks/iconEndCapLeft.png">colors/black.png</texture>
-        					<bordersize>0</bordersize>
-        					<colordiffuse>scrimLight</colordiffuse>
-        				</control>
-        				<control type="image">
-        					<animation type="focus">
-        						<effect type="fade" start="100" end="50" time="0"/>
-        					</animation>
-        					<animation type="conditional" condition="player.paused">
-        						<effect type="fade" start="100" end="50" time="0"/>
-        					</animation>
-        					<visible>ListItem.IsPlaying</visible>
-        					<posx>0</posx>
-        					<posy>0</posy>
-        					<width>76</width>
-        					<height>69</height>
-        					<aspectratio>stretch</aspectratio>
-        					<texture diffuse="masks/iconEndCapLeft.png">colors/white.png</texture>
-        					<bordersize>0</bordersize>
-        					<colordiffuse>highlight</colordiffuse>
-        				</control>
-        				<control type="image">
-        					<visible>ListItem.IsPlaying + !player.paused</visible>
-        					<posx>12</posx>
-        					<posy>0</posy>
-        					<width>1-col-gutter</width>
-        					<height>1-col-gutter</height>
-        					<texture>equaliser.gif</texture>
-        				</control>
-        				<control type="label">
-        					<visible>ListItem.IsPlaying + player.paused</visible>
-        					<posx>0</posx>
-        					<posy>0</posy>
-        					<width>1-col-textbox</width>
-        					<height>2-row</height>
-        					<align>center</align>
-        					<aligny>center</aligny>
-        					<font>symbolLarge</font>
-        					<textcolor>textActive</textcolor>
-        					<shadowcolor/>
-        					<label></label>
-        				</control>
-        				<control type="label">
-        					<visible>!ListItem.IsPlaying</visible>
-        					<posx>0</posx>
-        					<posy>0</posy>
-        					<width>1-col-textbox</width>
-        					<height>2-row</height>
-        					<align>center</align>
-        					<aligny>center</aligny>
-        					<font>itemTitle</font>
-        					<textcolor>textActive</textcolor>
-        					<shadowcolor/>
-        					<label>$INFO[ListItem.TrackNumber]</label>
-        				</control>	
-    					<control type="image">
-                            <posx>77</posx>
-                            <posy>0</posy>
-                            <width>1510</width>
-                            <height>69</height>
-                            <aspectratio>stretch</aspectratio>
-                            <texture>colors/black.png</texture>
-                            <colordiffuse>overlay</colordiffuse>
-                        </control>
-        				<control type="image">
-        					<animation type="conditional" condition="player.paused">
-        						<effect type="fade" start="100" end="50" time="0"/>
-        					</animation>
-        					<visible>ListItem.IsPlaying</visible>
-        					<posx>76</posx>
-        					<posy>0</posy>
-        					<width>1510</width>
-        					<height>69</height>
-        					<aspectratio>stretch</aspectratio>
-        					<texture>colors/white.png</texture>
-        					<bordersize>0</bordersize>
-        					<colordiffuse>highlight</colordiffuse>
-        				</control>
-    					<control type="image">
-                            <posx>1587</posx>
-                            <posy>0</posy>
-                            <width>141</width>
-                            <height>69</height>
-                            <aspectratio>stretch</aspectratio>
-                            <texture diffuse="masks/songList2.png">colors/black.png</texture>
-                            <colordiffuse>overlay</colordiffuse>
-                        </control>
-        				<control type="image">
-        					<animation type="conditional" condition="player.paused">
-        						<effect type="fade" start="100" end="50" time="0"/>
-        					</animation>
-        					<visible>ListItem.IsPlaying</visible>
-        					<posx>1587</posx>
-        					<posy>0</posy>
-        					<width>141</width>
-        					<height>69</height>
-        					<aspectratio>stretch</aspectratio>
-        					<texture diffuse="masks/songList2.png">colors/white.png</texture>
-        					<bordersize>0</bordersize>
-        					<colordiffuse>highlight</colordiffuse>
-        				</control>
-                        <control type="label">
-                            <posx>96</posx>
-                            <posy>0</posy>
-                            <width>6-col</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <font>itemTitle</font>
-                            <textcolor>textActive</textcolor>
-                            <shadowcolor></shadowcolor>
-                            <label>$INFO[ListItem.Title]</label>
-                        </control>
-                        <control type="label">
-                            <posx>8-col</posx>
-                            <posy>0</posy>
-                            <width>6-col-gutter</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <font>playlistSubTitle</font>
-                            <textcolor>textActive</textcolor>
-                            <shadowcolor></shadowcolor>
-                            <label>$INFO[ListItem.Artist]</label>
-                        </control>
-                        <control type="label">
-                            <posx>1026</posx>
-                            <posy>0</posy>
-                            <width>7-col-gutter</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <font>playlistSubTitle</font>
-                            <textcolor>textActive</textcolor>
-                            <shadowcolor></shadowcolor>
-                            <label>$INFO[ListItem.album]$INFO[listitem.year]</label>
-                        </control>
-                        <control type="label">
-                            <right>-36</right>
-                            <posy>0</posy>
-                            <width>3-col-gutter</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
-                            <align>right</align>
-                            <font>itemTitle</font>
-                            <textcolor>textActive</textcolor>
-                            <shadowcolor></shadowcolor>
-                            <label>$INFO[listitem.duration]</label>
-                        </control>
-                    </itemlayout>
-                    <focusedlayout width="23-col" height="2-row">
+                    <scrolltime tween="sine" easing="out">300</scrolltime>
+                    <itemlayout width="1728" height="68">
                         <control type="image">
+                            <visible>ListItem.IsPlaying</visible>
                             <posx>0</posx>
                             <posy>0</posy>
-                            <width>76</width>
-                            <height>69</height>
-                            <aspectratio scalediffuse="false">stretch</aspectratio>
-                            <texture diffuse="masks/iconEndCapLeft.png" border="0">colors/white.png</texture>
-                            <animation type="focus">
-                                <effect type="fade" start="100" end="50" time="0"/>
-                            </animation>
-                            <colordiffuse>highlight</colordiffuse>
-                        </control>
-    					<control type="image">
-                            <posx>76</posx>
-                            <posy>0</posy>
-                            <width>1510</width>
-                            <height>69</height>
-                            <aspectratio>stretch</aspectratio>
+                            <width>1728</width>
+                            <height>64</height>
                             <texture border="16">UIControls/rounded.png</texture>
-                            <colordiffuse>highlight</colordiffuse>
+                            <colordiffuse>$VAR[songPlayingRow]</colordiffuse>
                         </control>
-    					<control type="image">
-                            <posx>1587</posx>
-                            <posy>0</posy>
-                            <width>141</width>
-                            <height>69</height>
-                            <aspectratio>stretch</aspectratio>
-                            <texture diffuse="masks/songList2.png">colors/white.png</texture>
-                            <colordiffuse>highlight</colordiffuse>
+                        <control type="image">
+                            <visible>ListItem.IsPlaying + !Player.Paused</visible>
+                            <posx>16</posx>
+                            <posy>8</posy>
+                            <width>48</width>
+                            <height>48</height>
+                            <texture>equaliser.gif</texture>
                         </control>
                         <control type="label">
+                            <visible>ListItem.IsPlaying + Player.Paused</visible>
                             <posx>0</posx>
                             <posy>0</posy>
-                            <width>1-col</width>
-                            <height>2-row</height>
+                            <width>80</width>
+                            <height>64</height>
                             <align>center</align>
                             <aligny>center</aligny>
-                            <font>itemTitleFocus</font>
+                            <font>symbol</font>
                             <textcolor>textActive</textcolor>
-                            <shadowcolor></shadowcolor>
+                            <label></label>
+                        </control>
+                        <control type="label">
+                            <visible>!ListItem.IsPlaying</visible>
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>80</width>
+                            <height>64</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>itemTitle</font>
+                            <textcolor>textSecondary</textcolor>
                             <label>$INFO[ListItem.CurrentItem]</label>
                         </control>
                         <control type="label">
                             <posx>96</posx>
                             <posy>0</posy>
-                            <width>6-col</width>
-                            <height>2-row</height>
+                            <width>640</width>
+                            <height>64</height>
                             <aligny>center</aligny>
-                            <font>itemTitleFocus</font>
+                            <font>itemTitle</font>
                             <textcolor>textActive</textcolor>
-                            <shadowcolor></shadowcolor>
                             <label>$INFO[ListItem.Title]</label>
-                            <scroll>false</scroll>
                         </control>
                         <control type="label">
-                            <posx>8-col</posx>
+                            <posx>760</posx>
                             <posy>0</posy>
-                            <width>6-col-gutter</width>
-                            <height>2-row</height>
+                            <width>420</width>
+                            <height>64</height>
                             <aligny>center</aligny>
-                            <font>playlistSubTitle</font>
-                            <textcolor>textActive</textcolor>
-                            <shadowcolor></shadowcolor>
+                            <font>itemSubTitle</font>
+                            <textcolor>textSecondary</textcolor>
                             <label>$INFO[ListItem.Artist]</label>
-                            <scroll>false</scroll>
                         </control>
                         <control type="label">
-                            <posx>1026</posx>
+                            <posx>1200</posx>
                             <posy>0</posy>
-                            <width>7-col-gutter</width>
-                            <height>2-row</height>
+                            <width>360</width>
+                            <height>64</height>
                             <aligny>center</aligny>
-                            <font>playlistSubTitle</font>
-                            <textcolor>textActive</textcolor>
-                            <shadowcolor></shadowcolor>
-                            <label>$INFO[ListItem.album]</label>
-                            <scroll>false</scroll>
+                            <font>itemSubTitle</font>
+                            <textcolor>textSecondary</textcolor>
+                            <label>$INFO[ListItem.Album]</label>
                         </control>
                         <control type="label">
-                            <right>-36</right>
+                            <posx>1560</posx>
                             <posy>0</posy>
-                            <width>3-col-gutter</width>
-                            <height>2-row</height>
-                            <aligny>center</aligny>
+                            <width>144</width>
+                            <height>64</height>
                             <align>right</align>
-                            <font>itemTitleFocus</font>
-                            <textcolor>textActive</textcolor>
-                            <shadowcolor></shadowcolor>
-                            <label>$INFO[listitem.duration]</label>
+                            <aligny>center</aligny>
+                            <font>itemSubTitle</font>
+                            <textcolor>textSecondary</textcolor>
+                            <label>$INFO[ListItem.Duration]</label>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="1728" height="68">
+                        <control type="image">
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>1728</width>
+                            <height>64</height>
+                            <texture border="16">UIControls/rounded.png</texture>
+                            <colordiffuse>highlight</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <visible>ListItem.IsPlaying + !Player.Paused</visible>
+                            <posx>16</posx>
+                            <posy>8</posy>
+                            <width>48</width>
+                            <height>48</height>
+                            <texture>equaliser.gif</texture>
+                        </control>
+                        <control type="label">
+                            <visible>ListItem.IsPlaying + Player.Paused</visible>
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>80</width>
+                            <height>64</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>symbol</font>
+                            <textcolor>focusText</textcolor>
+                            <label></label>
+                        </control>
+                        <control type="label">
+                            <visible>!ListItem.IsPlaying</visible>
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>80</width>
+                            <height>64</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>itemTitle</font>
+                            <textcolor>focusText</textcolor>
+                            <label>$INFO[ListItem.CurrentItem]</label>
+                        </control>
+                        <control type="label">
+                            <posx>96</posx>
+                            <posy>0</posy>
+                            <width>640</width>
+                            <height>64</height>
+                            <aligny>center</aligny>
+                            <font>itemTitle</font>
+                            <textcolor>focusText</textcolor>
+                            <label>$INFO[ListItem.Title]</label>
+                        </control>
+                        <control type="label">
+                            <posx>760</posx>
+                            <posy>0</posy>
+                            <width>420</width>
+                            <height>64</height>
+                            <aligny>center</aligny>
+                            <font>itemSubTitle</font>
+                            <textcolor>focusText</textcolor>
+                            <label>$INFO[ListItem.Artist]</label>
+                        </control>
+                        <control type="label">
+                            <posx>1200</posx>
+                            <posy>0</posy>
+                            <width>360</width>
+                            <height>64</height>
+                            <aligny>center</aligny>
+                            <font>itemSubTitle</font>
+                            <textcolor>focusText</textcolor>
+                            <label>$INFO[ListItem.Album]</label>
+                        </control>
+                        <control type="label">
+                            <posx>1560</posx>
+                            <posy>0</posy>
+                            <width>144</width>
+                            <height>64</height>
+                            <align>right</align>
+                            <aligny>center</aligny>
+                            <font>itemSubTitle</font>
+                            <textcolor>focusText</textcolor>
+                            <label>$INFO[ListItem.Duration]</label>
                         </control>
                     </focusedlayout>
-                </control>		
-			</control>
+                </control>
+            </control>
         </control>
     </include>
 </includes>

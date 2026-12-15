@@ -192,7 +192,7 @@
 					<width>24-col</width>
 					<height>2-row</height>
 					<align>center</align>
-					<font>veryLarge</font>
+					<font>homeClock</font>
 					<textcolor>textActive</textcolor>
 					<shadowcolor>44000000</shadowcolor>
 					<label>$INFO[System.Time]</label>

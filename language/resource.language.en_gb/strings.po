@@ -29,7 +29,7 @@ msgid "Sort by"
 msgstr ""
 
 msgctxt "#31012"
-msgid "My Library"
+msgid "My library"
 msgstr ""
 
 msgctxt "#31014"
@@ -53,7 +53,7 @@ msgid "Clear playlist"
 msgstr ""
 
 msgctxt "#31022"
-msgid "Select Items"
+msgid "Select items"
 msgstr ""
 
 msgctxt "#31023"
@@ -61,19 +61,19 @@ msgid "Notification"
 msgstr ""
 
 msgctxt "#31031"
-msgid "Play Random"
+msgid "Play random"
 msgstr ""
 
 msgctxt "#31034"
-msgid "Enable Debug Grid"
+msgid "Enable debug grid"
 msgstr ""
 
 msgctxt "#31035"
-msgid "Enable Debug Information"
+msgid "Enable debug information"
 msgstr ""
 
 msgctxt "#31043"
-msgid "Reload Skin"
+msgid "Reload skin"
 msgstr ""
 
 msgctxt "#31044"
@@ -85,7 +85,7 @@ msgid "Field"
 msgstr ""
 
 msgctxt "#31048"
-msgid "Create Folder"
+msgid "Create folder"
 msgstr ""
 
 msgctxt "#31054"
@@ -93,7 +93,7 @@ msgid "by"
 msgstr ""
 
 msgctxt "#31057"
-msgid "Create Music Playlist"
+msgid "Create music playlist"
 msgstr ""
 
 msgctxt "#31061"
@@ -113,11 +113,11 @@ msgid "Communications and sharing"
 msgstr ""
 
 msgctxt "#31073"
-msgid "Channel Guide"
+msgid "Channel guide"
 msgstr ""
 
 msgctxt "#31078"
-msgid "Now and Next"
+msgid "Now and next"
 msgstr ""
 
 msgctxt "#31079"
@@ -125,7 +125,7 @@ msgid "Import your content into Kodi"
 msgstr ""
 
 msgctxt "#31081"
-msgid "Digital Television Setup"
+msgid "Digital television setup"
 msgstr ""
 
 msgctxt "#31082"
@@ -145,15 +145,15 @@ msgid "No items found"
 msgstr ""
 
 msgctxt "#31099"
-msgid "Add Group"
+msgid "Add group"
 msgstr ""
 
 msgctxt "#31100"
-msgid "Rename Group"
+msgid "Rename group"
 msgstr ""
 
 msgctxt "#31101"
-msgid "Delete Group"
+msgid "Delete group"
 msgstr ""
 
 msgctxt "#31102"
@@ -173,7 +173,7 @@ msgid "Current profile"
 msgstr ""
 
 msgctxt "#31108"
-msgid "About this Kodi Installation"
+msgid "About this Kodi installation"
 msgstr ""
 
 msgctxt "#31111"
@@ -181,7 +181,7 @@ msgid "Manage your program addons"
 msgstr ""
 
 msgctxt "#31112"
-msgid "TV Guide"
+msgid "TV guide"
 msgstr ""
 
 msgctxt "#31114"
@@ -197,11 +197,11 @@ msgid "Reset home backgrounds to default"
 msgstr ""
 
 msgctxt "#31123"
-msgid "Current Queue"
+msgid "Current queue"
 msgstr ""
 
 msgctxt "#31127"
-msgid "Continue Watching"
+msgid "Continue watching"
 msgstr ""
 
 msgctxt "#31134"
@@ -237,15 +237,15 @@ msgid "Ends"
 msgstr ""
 
 msgctxt "#31165"
-msgid "TV Recordings"
+msgid "TV recordings"
 msgstr ""
 
 msgctxt "#31176"
-msgid "New Movies"
+msgid "New movies"
 msgstr ""
 
 msgctxt "#31178"
-msgid "New TV Shows"
+msgid "New TV shows"
 msgstr ""
 
 msgctxt "#31179"
@@ -253,15 +253,15 @@ msgid "Options"
 msgstr ""
 
 msgctxt "#31180"
-msgid "New Albums"
+msgid "New albums"
 msgstr ""
 
 msgctxt "#31181"
-msgid "Random Albums"
+msgid "Random albums"
 msgstr ""
 
 msgctxt "#31187"
-msgid "Top Albums"
+msgid "Top albums"
 msgstr ""
 
 msgctxt "#31188"
@@ -273,7 +273,7 @@ msgid "episode(s)"
 msgstr ""
 
 msgctxt "#31190"
-msgid "All Episodes"
+msgid "All episodes"
 msgstr ""
 
 msgctxt "#31199"
@@ -281,7 +281,7 @@ msgid "Artists in"
 msgstr ""
 
 msgctxt "#31203"
-msgid "Smart Playlist"
+msgid "Smart playlist"
 msgstr ""
 
 msgctxt "#31205"
@@ -301,11 +301,11 @@ msgid "From"
 msgstr ""
 
 msgctxt "#31215"
-msgid "TV Channels"
+msgid "TV channels"
 msgstr ""
 
 msgctxt "#31216"
-msgid "TV Shows"
+msgid "TV shows"
 msgstr ""
 
 msgctxt "#31220"
@@ -313,23 +313,23 @@ msgid "Disable extended fanart"
 msgstr ""
 
 msgctxt "#31223"
-msgid "All Albums"
+msgid "All albums"
 msgstr ""
 
 msgctxt "#31224"
-msgid "All Movies"
+msgid "All movies"
 msgstr ""
 
 msgctxt "#31225"
-msgid "All TV Shows"
+msgid "All TV shows"
 msgstr ""
 
 msgctxt "#31226"
-msgid "LibreElec Settings"
+msgid "LibreELEC settings"
 msgstr ""
 
 msgctxt "#31230"
-msgid "Game Settings"
+msgid "Game settings"
 msgstr ""
 
 msgctxt "#31231"
@@ -345,15 +345,15 @@ msgid "Radio / TV"
 msgstr ""
 
 msgctxt "#31238"
-msgid "Disable recently added section for Movies"
+msgid "Disable recently added section for movies"
 msgstr ""
 
 msgctxt "#31239"
-msgid "Disable recently added section for TV Shows"
+msgid "Disable recently added section for TV shows"
 msgstr ""
 
 msgctxt "#31240"
-msgid "Disable recently added section for Albums"
+msgid "Disable recently added section for albums"
 msgstr ""
 
 msgctxt "#31245"
@@ -377,15 +377,15 @@ msgid "Unknown"
 msgstr ""
 
 msgctxt "#31256"
-msgid "Unwatched Episodes"
+msgid "Unwatched episodes"
 msgstr ""
 
 msgctxt "#31260"
-msgid "Recently Played"
+msgid "Recently played"
 msgstr ""
 
 msgctxt "#31261"
-msgid "Recently Added"
+msgid "Recently added"
 msgstr ""
 
 msgctxt "#31262"
@@ -393,7 +393,7 @@ msgid "Favourites"
 msgstr ""
 
 msgctxt "#31263"
-msgid "All Games"
+msgid "All games"
 msgstr ""
 
 msgctxt "#31264"
@@ -401,11 +401,11 @@ msgid "Title"
 msgstr ""
 
 msgctxt "#31265"
-msgid "Last Played"
+msgid "Last played"
 msgstr ""
 
 msgctxt "#31266"
-msgid "Date Added"
+msgid "Date added"
 msgstr ""
 
 msgctxt "#31267"
@@ -433,11 +433,11 @@ msgid "Off"
 msgstr ""
 
 msgctxt "#31273"
-msgid "Unwatched Movies"
+msgid "Unwatched movies"
 msgstr ""
 
 msgctxt "#31274"
-msgid "Unwatched TV Shows"
+msgid "Unwatched TV shows"
 msgstr ""
 
 msgctxt "#31275"
@@ -494,18 +494,6 @@ msgstr ""
 
 msgctxt "#31288"
 msgid "Updated"
-msgstr ""
-
-msgctxt "#31290"
-msgid "Platform"
-msgstr ""
-
-msgctxt "#31291"
-msgid "Developer"
-msgstr ""
-
-msgctxt "#31292"
-msgid "Publisher"
 msgstr ""
 
 msgctxt "#31293"
@@ -594,4 +582,8 @@ msgstr ""
 
 msgctxt "#31322"
 msgid "Services"
+msgstr ""
+
+msgctxt "#31323"
+msgid "Now playing"
 msgstr ""

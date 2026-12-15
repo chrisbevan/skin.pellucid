@@ -234,11 +234,33 @@
         </control>
     </include>
     <include name="menus-musicmenu">
+        <!--now playing: only while music plays; opens the full-screen now playing screen (the music playlist window)-->
+        <control type="list" id="9028">
+            <include content="hubMenuItem">
+                <param name="id" value="9028"/>
+                <param name="visible" value="Player.HasAudio"/>
+                <param name="current" value="Window.IsActive(musicplaylist)"/>
+            </include>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31323]</label>
+                    <label2></label2>
+                    <onclick condition="!Window.IsActive(musicplaylist)">ActivateWindow(musicplaylist)</onclick>
+                </item>
+            </content>
+        </control>
+        <!--Library caption: sits 20 lower when Now playing is above it-->
         <include content="hubMenuCaption">
             <param name="id" value="9020"/>
             <param name="label" value="$LOCALIZE[31280]"/>
-            <param name="visible" value="Library.HasContent(Music) | [System.HasPVRAddon + PVR.HasRadioChannels]"/>
+            <param name="visible" value="!Player.HasAudio + [Library.HasContent(Music) | [System.HasPVRAddon + PVR.HasRadioChannels]]"/>
             <param name="posy" value="0"/>
+        </include>
+        <include content="hubMenuCaption">
+            <param name="id" value="9029"/>
+            <param name="label" value="$LOCALIZE[31280]"/>
+            <param name="visible" value="Player.HasAudio + [Library.HasContent(Music) | [System.HasPVRAddon + PVR.HasRadioChannels]]"/>
+            <param name="posy" value="20"/>
         </include>
         <control type="list" id="9021">
             <include content="hubMenuItem">

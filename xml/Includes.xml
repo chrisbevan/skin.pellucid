@@ -153,6 +153,17 @@
         </control>
     </include>
     <!--Global background-->
+    <!--backdrop for settings-type dialogs: the skin background when idle, a 70% dim over playing video.
+        (Info-type dialogs use a 90% dim, playback tools such as subtitle search none.)-->
+    <include name="dialogBackdrop">
+        <include condition="!Player.HasVideo">globalBackground</include>
+        <control type="image">
+            <visible>Player.HasVideo</visible>
+            <include>dimensionsFullscreen</include>
+            <texture>colors/black.png</texture>
+            <colordiffuse>scrimMedium</colordiffuse>
+        </control>
+    </include>
     <include name="globalBackground">
 		<control type="image">
 		   <include>dimensionsFullscreen</include>

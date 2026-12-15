@@ -5,7 +5,7 @@
 <window>
     <defaultcontrol>5</defaultcontrol>
     <controls>
-        <include>globalBackground</include>
+        <include>dialogBackdrop</include>
         <include content="settingsPanel">
             <param name="glyph" value=""/>
             <param name="titleid" value="2"/>

@@ -8,13 +8,7 @@
     <defaultcontrol always="true">3</defaultcontrol>
     <include>fadeInOut</include>
     <controls>
-        <include condition="!Player.HasVideo">globalBackground</include>
-        <control type="image">
-            <visible>Player.HasVideo</visible>
-            <include>dimensionsFullscreen</include>
-            <texture>colors/black.png</texture>
-            <colordiffuse>scrimMedium</colordiffuse>
-        </control>
+        <include>dialogBackdrop</include>
         <control type="group">
             <posx>480</posx>
             <posy>184</posy>
@@ -397,7 +391,7 @@
                 <textcolor>textActive</textcolor>
             </control>
             <control type="label" id="2">
-                <posx>688</posx>
+                <left>688</left>
                 <posy>20</posy>
                 <width>224</width>
                 <height>64</height>

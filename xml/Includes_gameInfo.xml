@@ -913,7 +913,8 @@
             </control>
         </control>
 
-        <!--details column-->
+        <!--details column: side panel in the video OSD style (solid panel, soft shadow, platform line with the
+            accent edge, title, captions over values, hairlines, plot, pills on the bottom margin)-->
         <control type="group">
             <posx>1200</posx>
             <posy>0</posy>
@@ -930,167 +931,212 @@
                 <effect type="slide" start="0" end="900" time="anim-std" tween="sine" easing="inout"/>
             </animation>
             <control type="image">
+                <posx>-48</posx>
+                <posy>0</posy>
+                <width>48</width>
+                <height>fullscreenHeight</height>
+                <texture flipx="true">gradients/left.png</texture>
+                <colordiffuse>99FFFFFF</colordiffuse>
+                <aspectratio>stretch</aspectratio>
+            </control>
+            <control type="image">
                 <posx>0</posx>
                 <posy>0</posy>
-                <width>10-col</width>
+                <width>720</width>
                 <height>fullscreenHeight</height>
-                <texture>colors/black.png</texture>
-                <colordiffuse>scrimMedium</colordiffuse>
+                <texture>colors/white.png</texture>
+                <colordiffuse>panel</colordiffuse>
             </control>
-            <control type="label">
-                <posx>24</posx>
-                <posy>48</posy>
-                <width>648</width>
-                <height>115</height>
-                <aligny>center</aligny>
-                <font>largeTitle</font>
-                <textcolor>textActive</textcolor>
-                <wrapmultiline>true</wrapmultiline>
-                <label>$INFO[$PARAM[title]]</label>
-            </control>
-            <!--details: only the ones the game has-->
-            <control type="panel">
-                <posx>12</posx>
-                <posy>180</posy>
-                <width>10-col</width>
-                <height>304</height>
-                <enable>false</enable>
-                <itemlayout width="5-col-gutter" height="76">
-                    <control type="label">
-                        <posx>12</posx>
-                        <posy>0</posy>
-                        <width>320</width>
-                        <font>itemSubTitle</font>
-                        <textcolor>textSecondary</textcolor>
-                        <label>$INFO[ListItem.Label]</label>
-                    </control>
-                    <control type="label">
-                        <posx>12</posx>
-                        <posy>30</posy>
-                        <width>320</width>
-                        <font>itemSubTitle</font>
-                        <textcolor>textActive</textcolor>
-                        <label>[B]$INFO[ListItem.Label2][/B]</label>
-                    </control>
-                </itemlayout>
-                <focusedlayout/>
-                <content>
-                    <item>
-                        <visible>!String.IsEmpty($PARAM[p]platform))</visible>
-                        <label>$LOCALIZE[31290]</label>
-                        <label2>$INFO[$PARAM[p]platform)]</label2>
-                    </item>
-                    <item>
-                        <visible>!String.IsEmpty($PARAM[p]year))</visible>
-                        <label>$LOCALIZE[562]</label>
-                        <label2>$INFO[$PARAM[p]year)]</label2>
-                    </item>
-                    <item>
-                        <visible>!String.IsEmpty($PARAM[p]genre))</visible>
-                        <label>$LOCALIZE[515]</label>
-                        <label2>$INFO[$PARAM[p]genre)]</label2>
-                    </item>
-                    <item>
-                        <visible>!String.IsEmpty($PARAM[p]developer))</visible>
-                        <label>$LOCALIZE[31291]</label>
-                        <label2>$INFO[$PARAM[p]developer)]</label2>
-                    </item>
-                    <item>
-                        <visible>!String.IsEmpty($PARAM[p]publisher))</visible>
-                        <label>$LOCALIZE[31292]</label>
-                        <label2>$INFO[$PARAM[p]publisher)]</label2>
-                    </item>
-                    <item>
-                        <visible>!String.IsEmpty($PARAM[p]players))</visible>
-                        <label>$LOCALIZE[31293]</label>
-                        <label2>$INFO[$PARAM[p]players)]</label2>
-                    </item>
-                    <item>
-                        <visible>!String.IsEmpty($PARAM[p]rating))</visible>
-                        <label>$LOCALIZE[563]</label>
-                        <label2>$INFO[$PARAM[p]rating)]</label2>
-                    </item>
-                    <item>
-                        <visible>!String.IsEmpty($PARAM[p]lastplayed))</visible>
-                        <label>$LOCALIZE[568]</label>
-                        <label2>$INFO[$PARAM[p]lastplayed)]</label2>
-                    </item>
-                    <item>
-                        <visible>!String.IsEmpty($PARAM[p]playtime))</visible>
-                        <label>$LOCALIZE[31294]</label>
-                        <label2>$INFO[$PARAM[p]playtime)]</label2>
-                    </item>
-                    <item>
-                        <visible>!String.IsEmpty($PARAM[p]playcount))</visible>
-                        <label>$LOCALIZE[567]</label>
-                        <label2>$INFO[$PARAM[p]playcount)]</label2>
-                    </item>
-                </content>
-            </control>
-            <control type="textbox">
-                <posx>24</posx>
-                <posy>500</posy>
-                <width>8-col</width>
-                <height>416</height>
-                <font>textbox</font>
-                <textcolor>textActive</textcolor>
-                <pagecontrol>61</pagecontrol>
-                <autoscroll>false</autoscroll>
-                <label fallback="31205">$INFO[$PARAM[p]plot)]</label>
-            </control>
-            <control type="scrollbar" id="61">
-                <posx>12r</posx>
-                <posy>528</posy>
-                <width>6</width>
-                <height>360</height>
-                <texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
-                <texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
-                <texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
-                <onleft>8000</onleft>
-                <ondown>8000</ondown>
-            </control>
-            <control type="grouplist" id="8000">
-                <posx>24</posx>
-                <posy>948</posy>
-                <width>10-col</width>
-                <height>2-row</height>
-                <orientation>horizontal</orientation>
-                <itemgap>12</itemgap>
-                <onup>61</onup>
-                <onleft condition="Control.IsVisible(99821)">SetFocus(99831)</onleft>
-                <onleft condition="Control.IsVisible(99822)">SetFocus(99832)</onleft>
-                <onleft condition="Control.IsVisible(99823)">SetFocus(99833)</onleft>
-                <onleft condition="!Control.IsVisible(99821) + !Control.IsVisible(99822) + !Control.IsVisible(99823)">99998</onleft>
-                <control type="button" id="8001">
-                    <width>4-col</width>
-                    <font>thumbTitle</font>
-                    <align>center</align>
-                    <textoffsetx>0</textoffsetx>
-                    <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
-                    <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
-                    <focusedcolor>focusText</focusedcolor>
-                    <label>208</label>
-                    <onclick>Dialog.Close(all,true)</onclick>
-                    <onclick>RunPlugin($INFO[$PARAM[p]launch)])</onclick>
+            <control type="group">
+                <posx>48</posx>
+                <posy>0</posy>
+                <!--platform, then the title-->
+                <control type="image">
+                    <visible>!String.IsEmpty($PARAM[p]platform))</visible>
+                    <posx>-48</posx>
+                    <posy>58</posy>
+                    <width>5</width>
+                    <height>28</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>highlight</colordiffuse>
                 </control>
-                <control type="togglebutton" id="8002">
-                    <visible>!String.IsEmpty($PARAM[p]togglefavourite))</visible>
-                    <width>5-col</width>
-                    <font>thumbTitle</font>
-                    <align>center</align>
-                    <textoffsetx>0</textoffsetx>
-                    <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
-                    <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
-                    <alttexturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</alttexturefocus>
-                    <alttexturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</alttexturenofocus>
-                    <focusedcolor>focusText</focusedcolor>
-                    <label>14076</label>
-                    <altlabel>14077</altlabel>
-                    <!--favourite now = favourite when opened, flipped if toggled in this window (game.favflip)-->
-                    <usealttexture>[!String.IsEmpty($PARAM[p]favourite)) + String.IsEmpty(Window(home).Property(game.favflip))] | [String.IsEmpty($PARAM[p]favourite)) + !String.IsEmpty(Window(home).Property(game.favflip))]</usealttexture>
-                    <onclick>RunPlugin($INFO[$PARAM[p]togglefavourite)])</onclick>
-                    <onclick condition="String.IsEmpty(Window(home).Property(game.favflip))">SetProperty(game.favflip,1,home)</onclick>
-                    <onclick condition="!String.IsEmpty(Window(home).Property(game.favflip))">ClearProperty(game.favflip,home)</onclick>
+                <control type="label">
+                    <posx>0</posx>
+                    <posy>54</posy>
+                    <width>624</width>
+                    <height>36</height>
+                    <aligny>center</aligny>
+                    <font>itemSubTitle</font>
+                    <textcolor>textSecondary</textcolor>
+                    <label>$INFO[$PARAM[p]platform)]</label>
+                </control>
+                <control type="label">
+                    <posx>0</posx>
+                    <posy>100</posy>
+                    <width>624</width>
+                    <height>128</height>
+                    <aligny>top</aligny>
+                    <font>largeTitle2</font>
+                    <textcolor>textActive</textcolor>
+                    <wrapmultiline>true</wrapmultiline>
+                    <label>$INFO[$PARAM[title]]</label>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>250</posy>
+                    <width>624</width>
+                    <height>2</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <!--details: only the ones the game has, two columns-->
+                <control type="panel">
+                    <posx>0</posx>
+                    <posy>274</posy>
+                    <width>624</width>
+                    <height>240</height>
+                    <enable>false</enable>
+                    <itemlayout width="312" height="80">
+                        <control type="label">
+                            <posx>0</posx>
+                            <posy>0</posy>
+                            <width>288</width>
+                            <height>30</height>
+                            <aligny>center</aligny>
+                            <font>caption</font>
+                            <textcolor>textSecondary</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <control type="label">
+                            <posx>0</posx>
+                            <posy>34</posy>
+                            <width>288</width>
+                            <height>40</height>
+                            <aligny>center</aligny>
+                            <font>itemTitle</font>
+                            <textcolor>textActive</textcolor>
+                            <label>$INFO[ListItem.Label2]</label>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout/>
+                    <content>
+                        <item>
+                            <visible>!String.IsEmpty($PARAM[p]year))</visible>
+                            <label>$LOCALIZE[562]</label>
+                            <label2>$INFO[$PARAM[p]year)]</label2>
+                        </item>
+                        <item>
+                            <visible>!String.IsEmpty($PARAM[p]genre))</visible>
+                            <label>$LOCALIZE[515]</label>
+                            <label2>$INFO[$PARAM[p]genre)]</label2>
+                        </item>
+                        <item>
+                            <visible>!String.IsEmpty($PARAM[p]players))</visible>
+                            <label>$LOCALIZE[31293]</label>
+                            <label2>$INFO[$PARAM[p]players)]</label2>
+                        </item>
+                        <item>
+                            <visible>!String.IsEmpty($PARAM[p]playtime))</visible>
+                            <label>$LOCALIZE[31294]</label>
+                            <label2>$INFO[$PARAM[p]playtime)]</label2>
+                        </item>
+                        <item>
+                            <visible>!String.IsEmpty($PARAM[p]playcount))</visible>
+                            <label>$LOCALIZE[567]</label>
+                            <label2>$INFO[$PARAM[p]playcount)]</label2>
+                        </item>
+                    </content>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>530</posy>
+                    <width>624</width>
+                    <height>2</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <!--plot-->
+                <control type="textbox">
+                    <posx>0</posx>
+                    <posy>554</posy>
+                    <width>624</width>
+                    <height>318</height>
+                    <font>textbox</font>
+                    <textcolor>textSecondary</textcolor>
+                    <pagecontrol>61</pagecontrol>
+                    <autoscroll>false</autoscroll>
+                    <label fallback="31205">$INFO[$PARAM[p]plot)]</label>
+                </control>
+                <control type="scrollbar" id="61">
+                    <posx>645</posx>
+                    <posy>633</posy>
+                    <width>6</width>
+                    <height>160</height>
+                    <texturesliderbackground colordiffuse="overlay">colors/white.png</texturesliderbackground>
+                    <texturesliderbar colordiffuse="cardDim">colors/white.png</texturesliderbar>
+                    <texturesliderbarfocus colordiffuse="highlight">colors/white.png</texturesliderbarfocus>
+                    <onleft>8000</onleft>
+                    <onright>noop</onright>
+                    <onup>noop</onup>
+                    <ondown>8000</ondown>
+                </control>
+                <control type="image">
+                    <posx>0</posx>
+                    <posy>896</posy>
+                    <width>624</width>
+                    <height>2</height>
+                    <texture>colors/white.png</texture>
+                    <colordiffuse>overlay</colordiffuse>
+                </control>
+                <!--buttons, on the bottom margin-->
+                <control type="grouplist" id="8000">
+                    <posx>0</posx>
+                    <posy>974</posy>
+                    <width>624</width>
+                    <height>52</height>
+                    <orientation>horizontal</orientation>
+                    <itemgap>12</itemgap>
+                    <onup>61</onup>
+                    <onright>noop</onright>
+                    <onleft condition="Control.IsVisible(99821)">SetFocus(99831)</onleft>
+                    <onleft condition="Control.IsVisible(99822)">SetFocus(99832)</onleft>
+                    <onleft condition="Control.IsVisible(99823)">SetFocus(99833)</onleft>
+                    <onleft condition="!Control.IsVisible(99821) + !Control.IsVisible(99822) + !Control.IsVisible(99823)">99998</onleft>
+                    <control type="button" id="8001">
+                        <width min="176">auto</width>
+                        <height>52</height>
+                        <font>smallStrong</font>
+                        <align>center</align>
+                        <textoffsetx>28</textoffsetx>
+                        <textcolor>textActive</textcolor>
+                        <focusedcolor>focusText</focusedcolor>
+                        <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                        <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                        <label>208</label>
+                        <onclick>Dialog.Close(all,true)</onclick>
+                        <onclick>RunPlugin($INFO[$PARAM[p]launch)])</onclick>
+                    </control>
+                    <control type="togglebutton" id="8002">
+                        <visible>!String.IsEmpty($PARAM[p]togglefavourite))</visible>
+                        <width min="176">auto</width>
+                        <height>52</height>
+                        <font>smallStrong</font>
+                        <align>center</align>
+                        <textoffsetx>28</textoffsetx>
+                        <textcolor>textActive</textcolor>
+                        <focusedcolor>focusText</focusedcolor>
+                        <texturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</texturefocus>
+                        <texturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</texturenofocus>
+                        <alttexturefocus border="16" colordiffuse="highlight">UIControls/rounded.png</alttexturefocus>
+                        <alttexturenofocus border="16" colordiffuse="overlay">UIControls/rounded.png</alttexturenofocus>
+                        <label>14076</label>
+                        <altlabel>14077</altlabel>
+                        <!--favourite now = favourite when opened, flipped if toggled in this window (game.favflip)-->
+                        <usealttexture>[!String.IsEmpty($PARAM[p]favourite)) + String.IsEmpty(Window(home).Property(game.favflip))] | [String.IsEmpty($PARAM[p]favourite)) + !String.IsEmpty(Window(home).Property(game.favflip))]</usealttexture>
+                        <onclick>RunPlugin($INFO[$PARAM[p]togglefavourite)])</onclick>
+                        <onclick condition="String.IsEmpty(Window(home).Property(game.favflip))">SetProperty(game.favflip,1,home)</onclick>
+                        <onclick condition="!String.IsEmpty(Window(home).Property(game.favflip))">ClearProperty(game.favflip,home)</onclick>
+                    </control>
                 </control>
             </control>
         </control>

@@ -8,13 +8,7 @@
     <defaultcontrol>5</defaultcontrol>
     <include>fadeInOut</include>
     <controls>
-        <include condition="!Player.HasVideo">globalBackground</include>
-        <control type="image">
-            <visible>Player.HasVideo</visible>
-            <include>dimensionsFullscreen</include>
-            <texture>colors/black.png</texture>
-            <colordiffuse>scrimMedium</colordiffuse>
-        </control>
+        <include>dialogBackdrop</include>
         <control type="group">
             <posx>456</posx>
             <posy>194</posy>
@@ -73,7 +67,7 @@
                     <width>452</width>
                     <height>60</height>
                     <texture border="16">UIControls/rounded.png</texture>
-                    <colordiffuse>1affffff</colordiffuse>
+                    <colordiffuse>surfaceRaised</colordiffuse>
                 </control>
                 <control type="grouplist" id="4500">
                     <posx>4</posx>
